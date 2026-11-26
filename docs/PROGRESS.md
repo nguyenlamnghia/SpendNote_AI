@@ -10,7 +10,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 |---|---|:---:|:---:|---|
 | 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | ✅ | 4/4 | |
 | 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | ✅ | 5/5 | |
-| 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | ⬜ | 0/5 | |
+| 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | 🔵 | 1/5 | |
 | 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | ⬜ | 0/5 | |
 | E1 | OCR hóa đơn sau v1.0, tùy chọn | ⬜ | 0/3 | |
 
@@ -27,7 +27,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | S2.3 | Repository theo uid, snapshot, metadata, ViewModel, danh sách nhóm theo ngày | ✅ | 26/11/2026 · Pixel_7 API 37 x86_64, Auth/Firestore Emulator. Đã phân biệt cache trống với sổ trống do server xác nhận, hiển thị ghi chờ từng khoản và gỡ nhãn sau xác nhận. Lịch sử nhóm 27 khoản theo 25 ngày, giữ tab và vị trí cuộn khi xoay ngang. Sửa từ client thứ hai cập nhật đúng dòng và tổng. [Lịch sử trên AVD](evidence/s2.3/history.png) · [Kiểm thử Android](../app/src/androidTest/java/vn/edu/hust/spendnote/LedgerFlowTest.kt) |
 | S2.4 | CRUD offline, UUID v4 giữ qua retry, createdAt bất biến và thứ tự ổn định trong ngày | ✅ | 26/11/2026 · Pixel_7 API 37 x86_64, Auth/Firestore Emulator. Hai khoản nhập tay giống nhau có hai UUID riêng. Chạm Lưu lặp và gửi lại cùng thao tác tạo vẫn giữ một document cho bản nháp đó. Mở lại app ngoại tuyến thấy tổng 90.000 đ. Sau khi sửa một khoản và xóa khoản kia, server còn đúng một khoản 65.000 đ với UUID, nguồn nhập và thời điểm tạo ban đầu. [Form nhập tay](evidence/s2.4/manual.png) · [Kiểm thử Android](../app/src/androidTest/java/vn/edu/hust/spendnote/ManualExpenseTest.kt) |
 | S2.5 | Đồng bộ hai thiết bị qua Firebase cloud, ca xung đột và đăng xuất còn ghi chờ | ✅ | 27/11/2026 · Hai AVD x86_64 API 37 và 30 chạy cùng APK v0.1 trên Firestore cloud Singapore. Đã kiểm tra tạo offline, mở lại, tải sổ trên bản cài sạch, sửa hai chiều, sửa cùng trường, sửa sau xóa và hai lựa chọn khi đăng xuất còn ghi chờ. [Bằng chứng hai máy](evidence/s2.5/README.md) · [APK v0.1](../artifacts/SpendNote-AI-v0.1.apk) |
-| S3.1 | Mic/WAV, xử lý quyền và suy luận từ âm thanh trên thiết bị | ⬜ | |
+| S3.1 | Mic/WAV, xử lý quyền và suy luận từ âm thanh trên thiết bị | ✅ | 27/11/2026 · Pixel_7 API 37 x86_64, chế độ máy bay. Đã thử cấp/từ chối quyền, WAV mẫu, mic qua AudioRecord, Dừng sớm và tự dừng ở 15 giây, im lặng và hủy khi rời màn. Hai lượt phát WAV phở vào mic ảo đều nhận đúng câu. [Số đo và cách chạy lại](AI_REPORT.md#s31--giọng-nói-ở-trang-chủ) · [Ảnh AVD](evidence/s3.1/transcript.png) |
 | S3.2 | Classifier TFLite, so sánh baseline, kết quả Android và Python | ⬜ | |
 | S3.3 | Parser nhiều khoản, số lượng/giờ/mã hàng, thiếu đơn vị, hôm qua/hôm kia và kiểm thử với ngày tham chiếu cố định | ⬜ | |
 | S3.4 | Màn xem lại, sửa, hủy, lưu nhiều thẻ nguyên tử | ⬜ | |
@@ -78,7 +78,7 @@ Dùng hai thiết bị A, B và hai tài khoản thử riêng biệt. Ghi kết 
 |---|---|---|
 | UC1 · Tài khoản | Đăng ký, đăng nhập máy mới khi online, mở lại phiên cũ offline, đặt lại mật khẩu qua email | S2.2 · Trên AVD, đã đăng ký, yêu cầu và hoàn tất đặt lại mật khẩu bằng mã của Auth Emulator, đăng nhập sau khi xóa dữ liệu app thử, mở lại đúng phiên trong tiến trình mới khi cả hai emulator bị ngắt. Việc nhận thư tại hộp thư thật chưa được đo. |
 | UC2 · Giọng nói ngoại tuyến | Câu phở/xăng cho hai thẻ, theo thứ tự nói, sửa được, lưu tăng 105.000 đ với hai giá trị gốc. Lịch sử A/B xếp giống nhau khi trùng createdAt | |
-| UC3 · Đầu vào chưa đủ | Câu thiếu đơn vị yêu cầu xác nhận, từ chối mic vẫn nhập tay được | |
+| UC3 · Đầu vào chưa đủ | Câu thiếu đơn vị yêu cầu xác nhận, từ chối mic vẫn nhập tay được | S3.1 · Từ chối quyền mic vẫn nhập tay được. Khi không có tiếng nói, app hiện hướng dẫn thử lại. Ca thiếu đơn vị thuộc S3.3. |
 | UC4 · Sửa và xóa | Gửi lại cùng thao tác tạo chỉ có một khoản và tổng đúng. Sửa mô tả giữ vị trí trong ngày, hủy xóa giữ nguyên khoản | S2.4 · Trên AVD, hủy thêm/sửa/xóa giữ nguyên dữ liệu. Sửa mô tả giữ vị trí dòng, sửa ngày chuyển khoản sang nhóm hôm trước. Sửa mô tả trên A vẫn giữ số tiền 80.000 đ do client khác vừa ghi. Khi emulator từ chối một lượt tạo, mở **Xem lại thao tác** và lưu lại sau khi xử lý xung đột. Server có đúng một khoản 45.000 đ, giữ cả UUID và `createdAt` từ lần xác nhận đầu. |
 | UC5 · Thống kê và ngân sách | Đổi tháng, tháng trống, vượt ngân sách và sửa số tiền đều cho kết quả đúng | |
 | UC6 · Đồng bộ máy mới | A ghi ngoại tuyến, khởi động lại vẫn thấy khoản chờ. B chỉ thấy sau khi A gửi thành công. Đăng nhập lại trên bản cài sạch tải đúng sổ | S2.5 · A ghi 45.000 đ offline và dừng/mở lại tiến trình. B và cloud còn 0 khoản. A có mạng, B nhận đúng một khoản. Xóa dữ liệu app thử trên B rồi đăng nhập lại vẫn thấy 45.000 đ. |
@@ -92,7 +92,7 @@ Dùng hai thiết bị A, B và hai tài khoản thử riêng biệt. Ghi kết 
 | Chỉ số | Cách đo hoặc mục tiêu dự kiến | PoC | MVP | Release |
 |---|---|---|---|---|
 | Kích thước APK, assets và RAM đỉnh | Ghi ABI, kích thước bản cài, RAM khi suy luận | | | |
-| Tải model và độ trễ STT | Tách tải lần đầu với từ lúc dừng ghi đến lúc có chữ. Mốc tham khảo < 2 giây cho câu 5 giây sau khi tải model | Pixel_7 API 37: tải lần đầu 15.675 ms. Mic: 11.687 ms từ dừng thu đến có chữ khi nạp mới recognizer, trong đó 694 ms giải mã. | | |
+| Tải model và độ trễ STT | Tách tải lần đầu với từ lúc dừng ghi đến lúc có chữ. Mốc tham khảo < 2 giây cho câu 5 giây sau khi tải model | Pixel_7 API 37: tải lần đầu 15.675 ms. Mic: 11.687 ms từ dừng thu đến có chữ khi nạp mới recognizer, trong đó 694 ms giải mã. | S3.1 · Nạp trước mic 9.955 ms. Từ dừng tới chữ 1.148 ms khi bấm Dừng và 1.533 ms khi tự dừng với cùng engine. Hai lượt trên AVD với WAV S1.1 phát qua mic ảo. | |
 | Parser | Số câu cho đúng đáp án trên 25 câu, mục tiêu ≥ 23/25 | | | |
 | Classifier | Macro-F1 trên test giữ riêng, mục tiêu ≥ 0,85. Đặt cạnh kết quả baseline từ khóa | | | |
 | Độ trễ parser + classifier | Đo thời gian xử lý từng câu trên AVD, ghi số lần đo | | | |

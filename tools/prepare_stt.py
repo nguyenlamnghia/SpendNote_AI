@@ -1,4 +1,4 @@
-"""Prepare the pinned S1.2 debug assets from two local upstream downloads."""
+"""Prepare the pinned Vietnamese recognizer and bundled offline model for Android."""
 import argparse
 import hashlib
 import shutil

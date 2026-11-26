@@ -1,0 +1,44 @@
+{
+  "finishedUtc": "2026-11-26T21:52:29.736Z",
+  "runtime": "sherpa-onnx-1.12.35",
+  "model": "zipformer-vi-30M-int8-2026-02-09",
+  "sdk": "37",
+  "abi": "x86_64",
+  "airplaneMode": true,
+  "defaultNetwork": false,
+  "microphoneInput": "s11-1-1795692386286.wav",
+  "results": {
+    "wav": {
+      "transcript": "SÁNG ĂN PHỞ BỐN MƯƠI LĂM NGHÌN ĐỔ SANG SÁU MƯƠI NGHÌN",
+      "samples": 128000,
+      "loadMs": 9608,
+      "decodeMs": 425,
+      "captureMs": null,
+      "stopToTextMs": null
+    },
+    "wav-warm": {
+      "transcript": "ĂN PHỞ BỐN MƯƠI LĂM NGHÌN",
+      "samples": 128000,
+      "loadMs": null,
+      "decodeMs": 1067,
+      "captureMs": null,
+      "stopToTextMs": null
+    },
+    "mic-1": {
+      "transcript": "ĂN PHỞ BỐN MƯƠI LĂM NGHÌN",
+      "samples": 143360,
+      "loadMs": 9955,
+      "decodeMs": 862,
+      "captureMs": 8988,
+      "stopToTextMs": 1148
+    },
+    "mic-2": {
+      "transcript": "ĂN PHỞ BỐN MƯƠI LĂM NGHÌN",
+      "samples": 239616,
+      "loadMs": null,
+      "decodeMs": 1453,
+      "captureMs": 15013,
+      "stopToTextMs": 1533
+    }
+  }
+}

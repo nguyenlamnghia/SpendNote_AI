@@ -1,0 +1,11 @@
+Vietnamese speech recognition
+
+Model: hynt/Zipformer-30M-RNNT-6000h
+Model card: https://huggingface.co/hynt/Zipformer-30M-RNNT-6000h
+License: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+Bundled ONNX model: sherpa-onnx-zipformer-vi-30M-int8-2026-02-09
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models
+Runtime: k2-fsa/sherpa-onnx v1.12.35, Apache License 2.0
+https://github.com/k2-fsa/sherpa-onnx/blob/v1.12.35/LICENSE
