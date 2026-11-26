@@ -24,7 +24,7 @@ fun Context.vnd(value: Number): String = getString(
     R.string.currency_vnd, NumberFormat.getIntegerInstance(Locale.forLanguageTag("vi-VN")).format(value)
 )
 
-class ExpenseAdapter : ListAdapter<ExpenseRow, RecyclerView.ViewHolder>(Diff) {
+class ExpenseAdapter(private val onOpen: (Expense) -> Unit) : ListAdapter<ExpenseRow, RecyclerView.ViewHolder>(Diff) {
     private object Diff : DiffUtil.ItemCallback<ExpenseRow>() {
         override fun areItemsTheSame(oldItem: ExpenseRow, newItem: ExpenseRow) = when {
             oldItem is ExpenseRow.Item && newItem is ExpenseRow.Item -> oldItem.expense.id == newItem.expense.id
@@ -57,16 +57,8 @@ class ExpenseAdapter : ListAdapter<ExpenseRow, RecyclerView.ViewHolder>(Diff) {
             is ExpenseRow.Item -> with((holder as ItemHolder).ui) {
                 val expense = row.expense
                 description.text = expense.description
-                category.setText(when (expense.categoryId) {
-                    "food" -> R.string.category_food
-                    "transport" -> R.string.category_transport
-                    "shopping" -> R.string.category_shopping
-                    "education" -> R.string.category_education
-                    "health" -> R.string.category_health
-                    "entertainment" -> R.string.category_entertainment
-                    "housing" -> R.string.category_housing
-                    else -> R.string.category_other
-                })
+                category.setText(ExpenseCategory.fromId(expense.categoryId).label)
+                root.setOnClickListener { onOpen(expense) }
                 amount.text = root.context.vnd(expense.amountVnd)
                 pending.isVisible = expense.pending
             }

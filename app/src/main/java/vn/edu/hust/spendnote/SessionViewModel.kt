@@ -7,9 +7,11 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.FirebaseTooManyRequestsException
+import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,6 +26,8 @@ enum class LedgerTab(val title: Int) {
     HOME(R.string.home), HISTORY(R.string.history), STATS(R.string.stats), ACCOUNT(R.string.account)
 }
 
+data class FailedExpense(val draft: ExpenseDraft, val missing: Boolean)
+
 data class SessionState(
     val uid: String? = null,
     val email: String? = null,
@@ -31,7 +35,11 @@ data class SessionState(
     val tab: LedgerTab = LedgerTab.HOME,
     val busy: Boolean = false,
     val message: Int? = null,
-    val ledger: LedgerState = LedgerState.Loading
+    val ledger: LedgerState = LedgerState.Loading,
+    val editor: ExpenseDraft? = null,
+    val submitting: Boolean = false,
+    val outstandingWrites: Int = 0,
+    val failures: List<FailedExpense> = emptyList()
 )
 
 class SessionViewModel(app: Application) : AndroidViewModel(app) {
@@ -44,6 +52,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     private var generation = 0L
     private val expenses by lazy { ExpenseRepository(FirebaseFirestore.getInstance()) }
     private var ledgerJob: Job? = null
+    private var sessionVersion = 0L
 
     // Only in memory. Credentials are never written to the saved activity bundle.
     var formEmail = ""
@@ -62,6 +71,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         val user = service.currentUser
         if (user?.uid == screen.uid) return
         ledgerJob?.cancel()
+        sessionVersion++
         generation++
         formEmail = ""
         formPassword = ""
@@ -73,10 +83,20 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         ledgerJob = viewModelScope.launch {
             expenses.observe(uid)
                 .catch {
-                    if (screen.uid == uid) current.value = screen.copy(ledger = LedgerState.ReadError)
+                    if (screen.uid == uid) {
+                        val next = screen.copy(ledger = LedgerState.ReadError)
+                        current.value = if (next.submitting) next.copy(editor = null, submitting = false) else next
+                    }
                 }
-                .collect {
-                    if (screen.uid == uid) current.value = screen.copy(ledger = it)
+                .collect { snapshot ->
+                    if (screen.uid == uid) {
+                        val next = screen.copy(ledger = snapshot)
+                        val draft = next.editor
+                        current.value = if (next.submitting && draft != null && (draft.reflectedIn(snapshot) ||
+                            (draft.original != null && snapshot.expenses.none { it.id == draft.id }))) {
+                            next.copy(editor = null, submitting = false)
+                        } else next
+                    }
                 }
         }
     }
@@ -150,13 +170,75 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun selectTab(tab: LedgerTab) {
-        if (screen.uid != null && !screen.busy) current.value = screen.copy(tab = tab, message = null)
+        if (screen.uid != null && !screen.busy && screen.editor == null) current.value = screen.copy(tab = tab, message = null)
+    }
+
+    fun openExpense(original: Expense? = null) {
+        if (screen.uid == null || screen.uid != auth?.currentUser?.uid || screen.busy || screen.editor != null) return
+        val latest = original?.let { selected ->
+            (screen.ledger as? LedgerState.Snapshot)?.expenses?.find { it.id == selected.id } ?: return
+        }
+        current.value = screen.copy(editor = ExpenseDraft(latest), message = null)
+    }
+
+    fun changeDraft(id: String, edit: (ExpenseDraft) -> ExpenseDraft) {
+        val draft = screen.editor ?: return
+        if (id == draft.id && !screen.submitting) current.value = screen.copy(editor = edit(draft))
+    }
+
+    fun closeEditor() {
+        val draft = screen.editor ?: return
+        current.value = if (draft.confirmDelete && !screen.submitting) {
+            screen.copy(editor = draft.copy(confirmDelete = false))
+        } else screen.copy(editor = null, submitting = false)
+    }
+
+    fun submitExpense() {
+        val uid = screen.uid ?: return
+        val draft = screen.editor ?: return
+        if (uid != auth?.currentUser?.uid || screen.busy || screen.submitting) return
+        if (!draft.confirmDelete) {
+            if (!draft.validAmount || !draft.validDate) return
+            if (draft.original != null && draft.fields().isEmpty()) {
+                closeEditor()
+                return
+            }
+        }
+        val operation = if (draft.createdAt == null) draft.copy(createdAt = Timestamp.now()) else draft
+        val version = sessionVersion
+        current.value = screen.copy(editor = operation, submitting = true, outstandingWrites = screen.outstandingWrites + 1)
+        // The snapshot normally closes the form locally; the write task reports the later server result.
+        val write = expenses.write(uid, operation)
+        val local = screen.ledger as? LedgerState.Snapshot
+        if (screen.ledger == LedgerState.ReadError ||
+            (draft.original != null && local != null && local.expenses.none { it.id == draft.id })) closeEditor()
+        write.addOnCompleteListener { result ->
+            if (version != sessionVersion || uid != auth.currentUser?.uid) return@addOnCompleteListener
+            val state = screen.copy(outstandingWrites = screen.outstandingWrites - 1)
+            val next = if (state.submitting && state.editor === operation) {
+                state.copy(editor = null, submitting = false)
+            } else state
+            if (result.isSuccessful) {
+                current.value = next
+            } else {
+                val code = (result.exception as? FirebaseFirestoreException)?.code
+                val failure = FailedExpense(operation, code == FirebaseFirestoreException.Code.NOT_FOUND)
+                if (next.busy) generation++ // Report the rejected write before switching accounts.
+                current.value = next.copy(busy = false, message = null, failures = next.failures + failure)
+            }
+        }
+    }
+
+    fun resolveFailure(reopen: Boolean) {
+        val failure = screen.failures.firstOrNull() ?: return
+        if (screen.busy || screen.editor != null) return
+        current.value = screen.copy(failures = screen.failures.drop(1), editor = if (reopen) failure.draft else null)
     }
 
     fun signOut() {
         val service = auth ?: return
         val uid = screen.uid ?: return
-        if (screen.busy || service.currentUser?.uid != uid) return
+        if (screen.busy || screen.editor != null || service.currentUser?.uid != uid) return
         val request = ++generation
         current.value = screen.copy(busy = true, message = R.string.wait_for_sync)
         FirebaseFirestore.getInstance().waitForPendingWrites().addOnCompleteListener {
@@ -179,6 +261,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
 
     override fun onCleared() {
         generation++
+        sessionVersion++
         auth?.removeAuthStateListener(listener)
         formPassword = ""
         super.onCleared()

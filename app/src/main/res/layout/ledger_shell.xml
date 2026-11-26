@@ -16,6 +16,11 @@
                 <TextView android:id="@+id/ledger_status" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="6dp" android:textColor="@color/accent" android:accessibilityLiveRegion="polite"/>
                 <Button android:id="@+id/retry" style="@style/LinkButton" android:text="@string/retry_ledger"/>
+                <Button android:id="@+id/add_expense" style="@style/PrimaryButton" android:text="@string/manual_entry"/>
+                <TextView android:id="@+id/write_error" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite" android:textColor="#98392C"/>
+                <Button android:id="@+id/review_write" style="@style/LinkButton" android:text="@string/review_write"/>
+                <Button android:id="@+id/dismiss_write" style="@style/LinkButton" android:text="@string/dismiss_write"/>
                 <TextView android:id="@+id/message" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="12dp" android:accessibilityLiveRegion="polite"/>
                 <Button android:id="@+id/logout" style="@style/PrimaryButton" android:text="@string/logout"/>
