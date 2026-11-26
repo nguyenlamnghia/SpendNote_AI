@@ -32,3 +32,9 @@ Chạy bản Gradle debug (93.835.725 byte) trên Pixel_7, Android API 37 x86_64
 Đối chiếu với sáu câu nhắc trên màn thu sau khi bỏ khác biệt hoa/thường, dấu câu và khoảng trắng: 5/6 câu khớp toàn bộ ở cả hai lượt. Cả bảy cụm tiền trong sáu câu đều hiện đúng bằng chữ. Câu 5 nghe “xăng” thành “sang”, có thể ảnh hưởng gợi ý danh mục Di chuyển. Màn xem lại cần cho sửa mô tả. Phép thử này đánh giá STT trên sáu bản của một người, parser và classifier chưa tham gia.
 
 **Độ trễ.** Khởi tạo recognizer lần đầu mất 15.675 ms. Lần decode đầu mất 830 ms. Lượt thứ hai dùng lại recognizer, trung bình 491 ms mỗi WAV dài 8 giây (469–509 ms). Mục tiêu decode dưới 2 giây đạt trên bộ thử; thời gian khởi tạo cần cải thiện cho trải nghiệm lần đầu. Ở S3.1 nên thử nạp model khi mở tính năng và dùng lại cho các lượt ghi tiếp theo. Giữ Zipformer này làm ứng viên cho Sprint 3 vì đã chạy offline và giữ đúng cụm tiền trên bộ PoC.
+
+### Thu micro trực tiếp, ngày 26/11/2026
+
+Người dùng đọc “Ăn phở bốn mươi lăm nghìn” trên Pixel_7 khi AVD đang bật chế độ máy bay. Model trả về **ĂN PHỞ BỐN MƯƠI LĂM NGHÌN**, khớp câu nhắc sau khi chuẩn hóa hoa/thường và dấu câu. Lần thử này khởi tạo recognizer mới trong 9.971 ms, giải mã trong 694 ms. Tổng từ lúc dừng thu đến khi xử lý xong văn bản là **11.687 ms**, bao gồm cả khâu ghi/đọc WAV và chuyển màn hình. Đây là một lượt đo trực tiếp. [JSON từ lần thu mic](evidence/s1.2/s12-mic-1795695109703.json)
+
+**Quyết định S1.2.** Chọn Sherpa-ONNX 1.12.35 và Zipformer vi 30M int8 cho bước tích hợp. Ở S3.1, nạp recognizer trước khi người dùng dừng nói, dùng lại qua nhiều bản ghi và đo lại chính chỉ số từ dừng thu đến có chữ.

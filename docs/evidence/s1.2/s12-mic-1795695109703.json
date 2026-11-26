@@ -1,0 +1,18 @@
+{
+  "model": "zipformer-vi-30M-int8-2026-02-09",
+  "runtime": "sherpa-onnx-1.12.35",
+  "loadMs": 9971,
+  "abi": "x86_64",
+  "api": 37,
+  "airplaneMode": true,
+  "source": "mic",
+  "results": [
+    {
+      "file": "s11-1-1795695098155.wav",
+      "pass": 1,
+      "decodeMs": 694,
+      "text": " ĂN PHỞ BỐN MƯƠI LĂM NGHÌN",
+      "stopToTextMs": 11687
+    }
+  ]
+}
