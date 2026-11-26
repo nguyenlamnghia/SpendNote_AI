@@ -1,0 +1,92 @@
+﻿# SpendNote AI — Theo dõi tiến độ và bằng chứng bảo vệ
+
+Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). Bốn đến năm tuần là thời gian ước lượng, ngày bảo vệ chờ thông báo của giảng viên. Cập nhật trạng thái khi có bằng chứng thực tế. Các ô kết quả hiện để trống vì dự án đang ở bước thiết kế.
+
+## Quy ước và mốc bàn giao
+
+⬜ Chưa làm · 🔵 Đang làm · ✅ Đã đạt tiêu chí và giải thích được nguyên lý · 🔴 Đang vướng. Với kết quả chạy thử, ghi bản app, thiết bị, ngày đo và đường dẫn bằng chứng.
+
+| Sprint | Mốc bàn giao | Trạng thái | Đạt | Hạn thực tế |
+|---|---|:---:|:---:|---|
+| 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | ⬜ | 0/4 | |
+| 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | ⬜ | 0/5 | |
+| 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | ⬜ | 0/5 | |
+| 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | ⬜ | 0/5 | |
+| E1 | OCR hóa đơn sau v1.0, tùy chọn | ⬜ | 0/3 | |
+
+## Công việc
+
+| Mã | Việc và kết quả chính cần lưu | Trạng thái | Bằng chứng / vướng mắc |
+|---|---|:---:|---|
+| S1.1 | AVD, mic, app Kotlin trống, bộ WAV cho PoC | ⬜ | |
+| S1.2 | PoC STT mở lần đầu offline, kết quả bản chép lời, độ trễ, phiên bản model và ABI | ⬜ | |
+| S1.3 | Rà lại [DESIGN.md](DESIGN.md) sau PoC: sáu màn hình, điều hướng, bảng ID, hai mẫu document và bản nháp Rules | ⬜ | |
+| S1.4 | 8 danh mục, dataset phân nhóm, 25 câu chuẩn (gồm tám ví dụ tiền/ngày trong DESIGN.md) và 8 bản ghi giữ riêng | ⬜ | |
+| S2.1 | Firebase Spark, Auth, Firestore và test Rules cho giao dịch/ngân sách, trường bất biến và timestamp server | ⬜ | |
+| S2.2 | Đăng ký, đăng nhập, đặt lại mật khẩu, đăng xuất và đổi tài khoản | ⬜ | |
+| S2.3 | Repository theo uid, snapshot, metadata, ViewModel, danh sách nhóm theo ngày | ⬜ | |
+| S2.4 | CRUD offline, UUID v4 giữ qua retry, createdAt bất biến và thứ tự ổn định trong ngày | ⬜ | |
+| S2.5 | Đồng bộ hai thiết bị qua Firebase cloud, ca xung đột và đăng xuất còn ghi chờ | ⬜ | |
+| S3.1 | Mic/WAV, xử lý quyền và suy luận từ âm thanh trên thiết bị | ⬜ | |
+| S3.2 | Classifier TFLite, so sánh baseline, kết quả Android và Python | ⬜ | |
+| S3.3 | Parser nhiều khoản, số lượng/giờ/mã hàng, thiếu đơn vị, hôm qua/hôm kia và kiểm thử với ngày tham chiếu cố định | ⬜ | |
+| S3.4 | Màn xem lại, sửa, hủy, lưu nhiều thẻ nguyên tử | ⬜ | |
+| S3.5 | Đánh giá đầu cuối trên bản ghi giữ riêng và demo giọng nói hai máy | ⬜ | |
+| S4.1 | Lịch sử, tìm/lọc, thống kê và ngân sách tháng | ⬜ | |
+| S4.2 | Lịch nhắc buổi tối bằng WorkManager, quyền thông báo, nghiệm thu UC1–UC7 và các tình huống lỗi | ⬜ | |
+| S4.3 | TalkBack, Scanner, nhãn mic, biểu đồ và kết quả rà soát | ⬜ | |
+| S4.4 | Bản Release, kiểm tra native ABI và benchmark thực tế | ⬜ | |
+| S4.5 | README, báo cáo AI, slide, hướng dẫn bảo vệ và video | ⬜ | |
+| E1.1 | Chọn ảnh và OCR cục bộ | ⬜ | |
+| E1.2 | Bóc tổng tiền, kiểm thử 10 hóa đơn | ⬜ | |
+| E1.3 | Nối OCR vào bản nháp, lưu và đồng bộ | ⬜ | |
+
+## Hồ sơ môi trường thực nghiệm
+
+| Thành phần | Dự kiến | Thông số đã kiểm tra |
+|---|---|---|
+| Máy phát triển | Windows, AMD Ryzen 7 5700 | |
+| AVD A / thiết bị B | Pixel 7 API 33/34 x86_64, AVD thứ hai hoặc máy Android thật | |
+| Android Studio / AGP / Kotlin / Android SDK | Ghi phiên bản khi tạo app | |
+| STT / classifier | Tên và phiên bản engine, model, kích thước assets, ABI đã chạy | |
+| Firebase | Spark, Email/Password, Firestore Standard, phiên bản Android SDK và Rules | |
+
+## Nghiệm thu sản phẩm
+
+Dùng hai thiết bị A, B và hai tài khoản thử riêng biệt. Ghi kết quả quan sát được trên từng máy. Với ca kiểm tra quyền truy cập trực tiếp, ghi kết quả từ Emulator Suite.
+
+| Tình huống | Kết quả cần chứng minh | Kết quả thực tế |
+|---|---|---|
+| UC1 · Tài khoản | Đăng ký, đăng nhập máy mới khi online, mở lại phiên cũ offline, đặt lại mật khẩu qua email | |
+| UC2 · Giọng nói ngoại tuyến | Câu phở/xăng cho hai thẻ, theo thứ tự nói, sửa được, lưu tăng 105.000 đ với hai giá trị gốc. Lịch sử A/B xếp giống nhau khi trùng createdAt | |
+| UC3 · Đầu vào chưa đủ | Câu thiếu đơn vị yêu cầu xác nhận, từ chối mic vẫn nhập tay được | |
+| UC4 · Sửa và xóa | Gửi lại cùng thao tác tạo chỉ có một khoản và tổng đúng. Sửa mô tả giữ vị trí trong ngày, hủy xóa giữ nguyên khoản | |
+| UC5 · Thống kê và ngân sách | Đổi tháng, tháng trống, vượt ngân sách và sửa số tiền đều cho kết quả đúng | |
+| UC6 · Đồng bộ máy mới | A ghi ngoại tuyến, khởi động lại vẫn thấy khoản chờ. B chỉ thấy sau khi A gửi thành công. Đăng nhập lại trên bản cài sạch tải đúng sổ | |
+| UC6 · Xung đột | A và B sửa cùng trường, đối chiếu giá trị cuối. A xóa khoản rồi B gửi thao tác sửa cũ, khoản đã xóa vẫn biến mất trên cả hai máy sau đồng bộ | |
+| UC7 · Đổi tài khoản | Offline còn ghi chờ có thể hủy chờ để trở lại sổ. Sau khi xử lý xong ghi chờ, đổi chủ sổ, màn hình không hiện dữ liệu phiên trước. Cache trên đĩa có thể còn dữ liệu | |
+| Nhắc cuối ngày | Bật hai lần chỉ có một lịch. Kích hoạt worker thấy thông báo offline. Tắt nhắc hoặc đăng xuất hủy lịch, thu hồi quyền giữa hai lượt chạy thì worker bỏ qua và công tắc trở về tắt khi mở lại. Đổi tài khoản thấy nhắc tắt | |
+| Quyền trên server | Chủ sổ đọc/ghi được. Khách và tài khoản khác bị từ chối dù biết đường dẫn. Batch có một khoản sai bị từ chối toàn bộ | |
+
+## Số liệu đưa vào báo cáo
+
+| Chỉ số | Cách đo hoặc mục tiêu dự kiến | PoC | MVP | Release |
+|---|---|---|---|---|
+| Kích thước APK, assets và RAM đỉnh | Ghi ABI, kích thước bản cài, RAM khi suy luận | | | |
+| Tải model và độ trễ STT | Tách tải lần đầu với từ lúc dừng ghi đến lúc có chữ. Mốc tham khảo < 2 giây cho câu 5 giây sau khi tải model | | | |
+| Parser | Số câu cho đúng đáp án trên 25 câu, mục tiêu ≥ 23/25 | | | |
+| Classifier | Macro-F1 trên test giữ riêng, mục tiêu ≥ 0,85. Đặt cạnh kết quả baseline từ khóa | | | |
+| Độ trễ parser + classifier | Đo thời gian xử lý từng câu trên AVD, ghi số lần đo | | | |
+| Đúng đầu cuối trước khi sửa | Số bản đúng số khoản, tiền và danh mục / 8 bản ghi giữ riêng. Lưu một ca sai và tầng gây lỗi | | | |
+| Đồng bộ A → B | Từ lúc A có mạng trở lại đến lúc B nhận đúng dữ liệu, kèm điều kiện mạng và số lần thử | | | |
+| Release và khả năng tiếp cận | Số lượt chạy, crash/ANR, phát hiện từ Scanner và kết quả dùng TalkBack | | | |
+
+## Nhật ký quyết định và kiến thức bảo vệ
+
+| Ngày | Quyết định hoặc câu hỏi | Lý do / bằng chứng |
+|---|---|---|
+| 26/11/2026 | Chọn một Firebase project gói Spark | Authentication quản lý tài khoản email/mật khẩu. Firestore sở hữu bản ghi cloud, thực thi quyền và hỗ trợ Android ghi offline. |
+| 26/11/2026 | Giữ giọng nói tiếng Việt, nhập tay, xem lại, lịch sử và ngân sách trong concept v1.0 | Bao trọn hành trình từ ghi nhanh một lần đến xem lại cả tháng, kể cả khi đổi thiết bị. |
+| 26/11/2026 | Dùng kết quả PoC để chốt model, dùng mốc sản phẩm để chốt sprint | 4–5 tuần là ước lượng. Phải đo kết quả AI trên Android và chứng minh luồng sổ thực tế. |
+
+Trước buổi bảo vệ, tự vẽ lại đường đi của một khoản chi, chỉ rõ dữ liệu nào rời thiết bị, giải thích quyền theo uid, phân biệt ghi cục bộ với xác nhận của server, rồi kể lại một lỗi AI từ kết quả thực nghiệm. Lưu video chung với kịch bản demo và câu hỏi ở docs/DEFENSE_GUIDE.md.
