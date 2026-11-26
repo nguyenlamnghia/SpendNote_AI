@@ -3,6 +3,9 @@
     "providers": { "emailPassword": true }
   },
   "firestore": {
+    "database": "(default)",
+    "location": "asia-southeast1",
+    "edition": "standard",
     "rules": "firestore.rules"
   },
   "emulators": {
