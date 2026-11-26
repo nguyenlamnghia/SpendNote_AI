@@ -9,7 +9,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | Sprint | Mốc bàn giao | Trạng thái | Đạt | Hạn thực tế |
 |---|---|:---:|:---:|---|
 | 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | ✅ | 4/4 | |
-| 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | 🔵 | 4/5 | |
+| 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | ✅ | 5/5 | |
 | 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | ⬜ | 0/5 | |
 | 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | ⬜ | 0/5 | |
 | E1 | OCR hóa đơn sau v1.0, tùy chọn | ⬜ | 0/3 | |
@@ -26,7 +26,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | S2.2 | Đăng ký, đăng nhập, đặt lại mật khẩu, đăng xuất và đổi tài khoản | ✅ | 26/11/2026 · Pixel_7 API 37 x86_64, Firebase Auth/Firestore Emulator. Cả 3 ca Android đạt. A đổi mật khẩu bằng mã trong thư mô phỏng. Trên dữ liệu app sạch, mật khẩu cũ bị từ chối và mật khẩu mới mở đúng sổ A. Đổi A sang B, không khung hình được kiểm tra nào còn hiển thị email A. Debug và Release dùng cấu hình cloud đều build thành công. [Kiểm thử Android](../app/src/androidTest/java/vn/edu/hust/spendnote/AccountFlowTest.kt) · [Màn đăng nhập trên AVD](evidence/s2.2/login.png) |
 | S2.3 | Repository theo uid, snapshot, metadata, ViewModel, danh sách nhóm theo ngày | ✅ | 26/11/2026 · Pixel_7 API 37 x86_64, Auth/Firestore Emulator. Đã phân biệt cache trống với sổ trống do server xác nhận, hiển thị ghi chờ từng khoản và gỡ nhãn sau xác nhận. Lịch sử nhóm 27 khoản theo 25 ngày, giữ tab và vị trí cuộn khi xoay ngang. Sửa từ client thứ hai cập nhật đúng dòng và tổng. [Lịch sử trên AVD](evidence/s2.3/history.png) · [Kiểm thử Android](../app/src/androidTest/java/vn/edu/hust/spendnote/LedgerFlowTest.kt) |
 | S2.4 | CRUD offline, UUID v4 giữ qua retry, createdAt bất biến và thứ tự ổn định trong ngày | ✅ | 26/11/2026 · Pixel_7 API 37 x86_64, Auth/Firestore Emulator. Hai khoản nhập tay giống nhau có hai UUID riêng. Chạm Lưu lặp và gửi lại cùng thao tác tạo vẫn giữ một document cho bản nháp đó. Mở lại app ngoại tuyến thấy tổng 90.000 đ. Sau khi sửa một khoản và xóa khoản kia, server còn đúng một khoản 65.000 đ với UUID, nguồn nhập và thời điểm tạo ban đầu. [Form nhập tay](evidence/s2.4/manual.png) · [Kiểm thử Android](../app/src/androidTest/java/vn/edu/hust/spendnote/ManualExpenseTest.kt) |
-| S2.5 | Đồng bộ hai thiết bị qua Firebase cloud, ca xung đột và đăng xuất còn ghi chờ | ⬜ | |
+| S2.5 | Đồng bộ hai thiết bị qua Firebase cloud, ca xung đột và đăng xuất còn ghi chờ | ✅ | 27/11/2026 · Hai AVD x86_64 API 37 và 30 chạy cùng APK v0.1 trên Firestore cloud Singapore. Đã kiểm tra tạo offline, mở lại, tải sổ trên bản cài sạch, sửa hai chiều, sửa cùng trường, sửa sau xóa và hai lựa chọn khi đăng xuất còn ghi chờ. [Bằng chứng hai máy](evidence/s2.5/README.md) · [APK v0.1](../artifacts/SpendNote-AI-v0.1.apk) |
 | S3.1 | Mic/WAV, xử lý quyền và suy luận từ âm thanh trên thiết bị | ⬜ | |
 | S3.2 | Classifier TFLite, so sánh baseline, kết quả Android và Python | ⬜ | |
 | S3.3 | Parser nhiều khoản, số lượng/giờ/mã hàng, thiếu đơn vị, hôm qua/hôm kia và kiểm thử với ngày tham chiếu cố định | ⬜ | |
@@ -46,7 +46,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | Thành phần | Dự kiến | Thông số đã kiểm tra |
 |---|---|---|
 | Máy phát triển | Windows, AMD Ryzen 7 5700 | |
-| AVD A / thiết bị B | Pixel 7 API 33/34 x86_64, AVD thứ hai hoặc máy Android thật | S1.1 chạy trên Pixel_7 API 37 x86_64 với WHPX. Android báo MemTotal 4.006.188 kB. ADB xác nhận PocRecorderActivity ở foreground và đọc được sáu bản thu. |
+| AVD A / thiết bị B | Pixel 7 API 33/34 x86_64, AVD thứ hai hoặc máy Android thật | S1.1 chạy trên Pixel_7 API 37 x86_64 với WHPX. Android báo MemTotal 4.006.188 kB. ADB xác nhận PocRecorderActivity ở foreground và đọc được sáu bản thu. S2.5 dùng thêm AVD SpendNote_B_API30, Android 11 x86_64, dữ liệu riêng. |
 | Android Studio / AGP / Kotlin / Android SDK | Ghi phiên bản khi tạo app | Android Studio build AI-262.10968.63.2622.16975389, SDK ở D:\Android\Sdk, Build Tools 36.0.0. AGP 9.3.0 (Kotlin tích hợp), Gradle 9.5.0, compileSdk 37, targetSdk 34. Đã đối chiếu app/build/intermediates/apk/debug/app-debug.apk với APK cài trên máy ảo bằng SHA-256. |
 | STT / classifier | Tên và phiên bản engine, model, kích thước assets, ABI đã chạy | |
 | Firebase | Spark, Email/Password, Firestore Standard, phiên bản Android SDK và Rules | Emulator Suite trên Windows, Node 24.14.1, JDK 21, Firebase CLI 15.37.0, Firestore Emulator 1.22.0 Standard, SDK JavaScript 13.4.0. Android BoM 34.14.0 (Auth 24.1.0, Firestore 26.3.0) build được với Kotlin tích hợp của AGP 9.3.0. |
@@ -81,9 +81,9 @@ Dùng hai thiết bị A, B và hai tài khoản thử riêng biệt. Ghi kết 
 | UC3 · Đầu vào chưa đủ | Câu thiếu đơn vị yêu cầu xác nhận, từ chối mic vẫn nhập tay được | |
 | UC4 · Sửa và xóa | Gửi lại cùng thao tác tạo chỉ có một khoản và tổng đúng. Sửa mô tả giữ vị trí trong ngày, hủy xóa giữ nguyên khoản | S2.4 · Trên AVD, hủy thêm/sửa/xóa giữ nguyên dữ liệu. Sửa mô tả giữ vị trí dòng, sửa ngày chuyển khoản sang nhóm hôm trước. Sửa mô tả trên A vẫn giữ số tiền 80.000 đ do client khác vừa ghi. Khi emulator từ chối một lượt tạo, mở **Xem lại thao tác** và lưu lại sau khi xử lý xung đột. Server có đúng một khoản 45.000 đ, giữ cả UUID và `createdAt` từ lần xác nhận đầu. |
 | UC5 · Thống kê và ngân sách | Đổi tháng, tháng trống, vượt ngân sách và sửa số tiền đều cho kết quả đúng | |
-| UC6 · Đồng bộ máy mới | A ghi ngoại tuyến, khởi động lại vẫn thấy khoản chờ. B chỉ thấy sau khi A gửi thành công. Đăng nhập lại trên bản cài sạch tải đúng sổ | |
-| UC6 · Xung đột | A và B sửa cùng trường, đối chiếu giá trị cuối. A xóa khoản rồi B gửi thao tác sửa cũ, khoản đã xóa vẫn biến mất trên cả hai máy sau đồng bộ | |
-| UC7 · Đổi tài khoản | Offline còn ghi chờ có thể hủy chờ để trở lại sổ. Sau khi xử lý xong ghi chờ, đổi chủ sổ, màn hình không hiện dữ liệu phiên trước. Cache trên đĩa có thể còn dữ liệu | S2.2 · Hủy chờ đăng xuất, đồng bộ rồi đổi từ A sang B và thấy đúng email B. S2.3 · Khi sổ A có 27 khoản với tổng hôm nay 150.000 đ, đăng xuất và đăng nhập B. B có danh sách trống và tổng hôm nay 0 đ sau snapshot server. |
+| UC6 · Đồng bộ máy mới | A ghi ngoại tuyến, khởi động lại vẫn thấy khoản chờ. B chỉ thấy sau khi A gửi thành công. Đăng nhập lại trên bản cài sạch tải đúng sổ | S2.5 · A ghi 45.000 đ offline và dừng/mở lại tiến trình. B và cloud còn 0 khoản. A có mạng, B nhận đúng một khoản. Xóa dữ liệu app thử trên B rồi đăng nhập lại vẫn thấy 45.000 đ. |
+| UC6 · Xung đột | A và B sửa cùng trường, đối chiếu giá trị cuối. A xóa khoản rồi B gửi thao tác sửa cũ, khoản đã xóa vẫn biến mất trên cả hai máy sau đồng bộ | S2.5 · B ghi 80.000 đ, A gửi 70.000 đ sau. A, B và cloud hội tụ ở 70.000 đ. Sau khi A xóa, bản sửa 90.000 đ từ B bị từ chối, B hiện thông báo khoản đã bị xóa và cloud còn 0 document. |
+| UC7 · Đổi tài khoản | Offline còn ghi chờ có thể hủy chờ để trở lại sổ. Sau khi xử lý xong ghi chờ, đổi chủ sổ, màn hình không hiện dữ liệu phiên trước. Cache trên đĩa có thể còn dữ liệu | S2.2 · Hủy chờ đăng xuất, đồng bộ rồi đổi từ A sang B và thấy đúng email B. S2.3 · Khi sổ A có 27 khoản với tổng hôm nay 150.000 đ, đăng xuất và đăng nhập B. B có danh sách trống và tổng hôm nay 0 đ sau snapshot server. S2.5 · Trên cloud, hủy chờ giữ đúng phiên A. Chờ tới khi A có mạng hoàn tất đăng xuất và B nhận khoản 12.000 đ. |
 | Nhắc cuối ngày | Bật hai lần chỉ có một lịch. Kích hoạt worker thấy thông báo offline. Tắt nhắc hoặc đăng xuất hủy lịch, thu hồi quyền giữa hai lượt chạy thì worker bỏ qua và công tắc trở về tắt khi mở lại. Đổi tài khoản thấy nhắc tắt | |
 | Quyền trên server | Chủ sổ đọc/ghi được. Khách và tài khoản khác bị từ chối dù biết đường dẫn. Batch có một khoản sai bị từ chối toàn bộ | |
 
@@ -97,7 +97,7 @@ Dùng hai thiết bị A, B và hai tài khoản thử riêng biệt. Ghi kết 
 | Classifier | Macro-F1 trên test giữ riêng, mục tiêu ≥ 0,85. Đặt cạnh kết quả baseline từ khóa | | | |
 | Độ trễ parser + classifier | Đo thời gian xử lý từng câu trên AVD, ghi số lần đo | | | |
 | Đúng đầu cuối trước khi sửa | Số bản đúng số khoản, tiền và danh mục / 8 bản ghi giữ riêng. Lưu một ca sai và tầng gây lỗi | | | |
-| Đồng bộ A → B | Từ lúc A có mạng trở lại đến lúc B nhận đúng dữ liệu, kèm điều kiện mạng và số lần thử | | | |
+| Đồng bộ A → B | Từ lúc A có mạng trở lại đến lúc B nhận đúng dữ liệu, kèm điều kiện mạng và số lần thử | | S2.5 · Hai lượt lần lượt mất 4,422 và 3,875 giây từ lệnh bật mạng của A đến khi ADB đọc được khoản đã đồng bộ trên B. Hai AVD dùng Firebase cloud Singapore. [Điều kiện đo](evidence/s2.5/README.md) | |
 | Release và khả năng tiếp cận | Số lượt chạy, crash/ANR, phát hiện từ Scanner và kết quả dùng TalkBack | | | |
 
 ## Nhật ký quyết định và kiến thức bảo vệ

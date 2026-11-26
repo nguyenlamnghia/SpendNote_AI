@@ -18,8 +18,8 @@ android {
         applicationId = "vn.edu.hust.spendnote"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1-dev"
+        versionCode = 2
+        versionName = "0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

@@ -1,0 +1,69 @@
+{
+  "startedUtc": "2026-11-26T17:26:03.228267+00:00",
+  "project": "spendnote-ai-hust-261126",
+  "devices": {
+    "emulator-5554": {
+      "avd": "Pixel_7",
+      "api": "37",
+      "abi": "x86_64"
+    },
+    "emulator-5556": {
+      "avd": "SpendNote_B_API30",
+      "api": "30",
+      "abi": "x86_64"
+    }
+  },
+  "apkSha256": "8b19be09448ae7df8a8cc1a686fc5d389fbafe19a0a1424d09a1d262ad9261ab",
+  "cases": [
+    {
+      "case": "both_online_empty",
+      "documents": 0
+    },
+    {
+      "case": "offline_restart",
+      "aVnd": 45000,
+      "bRows": 0,
+      "cloudRows": 0
+    },
+    {
+      "case": "cancel_wait",
+      "sameSession": true
+    },
+    {
+      "case": "a_to_b",
+      "rows": 1,
+      "amountVnd": 45000,
+      "documentId": "1d4875be-6849-4a9d-9599-5cbc5759d683",
+      "observedMs": 3875
+    },
+    {
+      "case": "clean_b_login",
+      "rows": 1,
+      "amountVnd": 45000
+    },
+    {
+      "case": "b_to_a_edit",
+      "bothVnd": 60000
+    },
+    {
+      "case": "same_field",
+      "bCommittedFirstVnd": 80000,
+      "aQueuedLastVnd": 70000,
+      "bothFinalVnd": 70000
+    },
+    {
+      "case": "edit_after_delete",
+      "staleVnd": 90000,
+      "bothRows": 0,
+      "cloudRows": 0,
+      "reportedDeleted": true
+    },
+    {
+      "case": "finish_wait",
+      "aSignedOut": true,
+      "bVnd": 12000
+    }
+  ],
+  "cloudFixtureRemoved": true,
+  "finishedUtc": "2026-11-26T17:32:32.307381+00:00"
+}
