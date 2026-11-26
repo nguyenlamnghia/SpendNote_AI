@@ -8,9 +8,9 @@ import java.time.LocalDate
 import java.time.YearMonth
 
 /** One adapter per signed-in shell. Never reuse a previous user's diff or scroll state. */
-class LedgerContent(private val ui: LedgerShellBinding) {
+class LedgerContent(private val ui: LedgerShellBinding, onOpen: (Expense) -> Unit) {
     private val context = ui.root.context
-    private val adapter = ExpenseAdapter()
+    private val adapter = ExpenseAdapter(onOpen)
     private val layout = LinearLayoutManager(context)
     var restorePosition: Parcelable? = null
     fun savePosition(): Parcelable? = layout.onSaveInstanceState()

@@ -14,6 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.launch
 import vn.edu.hust.spendnote.databinding.AuthFormBinding
+import vn.edu.hust.spendnote.databinding.ExpenseEditorBinding
 import vn.edu.hust.spendnote.databinding.LedgerShellBinding
 
 class MainActivity : ComponentActivity() {
@@ -23,6 +24,7 @@ class MainActivity : ComponentActivity() {
     private var visibleUid: String? = null
     private var visibleForm: AuthForm? = null
     private var ledgerContent: LedgerContent? = null
+    private var editor: ExpenseEditor? = null
     private var historyOwner: String? = null
     private var historyPosition: Parcelable? = null
 
@@ -30,6 +32,7 @@ class MainActivity : ComponentActivity() {
         override fun handleOnBackPressed() {
             val state = session.state.value
             when {
+                state.editor != null -> if (!state.submitting) session.closeEditor()
                 state.busy -> session.cancelSignOut()
                 state.uid != null -> session.selectTab(LedgerTab.HOME)
                 else -> session.changeForm(AuthForm.LOGIN, form?.email?.text.toString())
@@ -47,7 +50,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 session.state.collect { state ->
-                    back.isEnabled = state.busy || state.form != AuthForm.LOGIN || state.tab != LedgerTab.HOME
+                    back.isEnabled = state.editor != null || state.busy || state.form != AuthForm.LOGIN || state.tab != LedgerTab.HOME
                     if (state.uid == null) showAuth(state) else showLedger(state)
                 }
             }
@@ -69,6 +72,7 @@ class MainActivity : ComponentActivity() {
     private fun showAuth(state: SessionState) {
         val rebuild = form == null || visibleForm != state.form
         if (rebuild) {
+            editor = null
             shell = null
             ledgerContent = null
             historyOwner = null
@@ -116,6 +120,7 @@ class MainActivity : ComponentActivity() {
 
     private fun showLedger(state: SessionState) {
         if (shell == null || state.uid != visibleUid) {
+            editor = null
             form = null
             visibleForm = null
             visibleUid = state.uid
@@ -129,7 +134,10 @@ class MainActivity : ComponentActivity() {
                 ui.logout.setOnClickListener { session.signOut() }
                 ui.cancel.setOnClickListener { session.cancelSignOut() }
                 ui.retry.setOnClickListener { session.retryLedger() }
-                ledgerContent = LedgerContent(ui).also {
+                ui.addExpense.setOnClickListener { session.openExpense() }
+                ui.reviewWrite.setOnClickListener { session.resolveFailure(true) }
+                ui.dismissWrite.setOnClickListener { session.resolveFailure(false) }
+                ledgerContent = LedgerContent(ui, session::openExpense).also {
                     if (historyOwner == state.uid && state.tab == LedgerTab.HISTORY) it.restorePosition = historyPosition
                 }
                 historyOwner = null
@@ -137,6 +145,33 @@ class MainActivity : ComponentActivity() {
             }
         }
         val ui = checkNotNull(shell)
+        val draft = state.editor
+        if (draft != null) {
+            val activeEditor = editor?.takeIf { it.id == draft.id } ?: ExpenseEditor(
+                ExpenseEditorBinding.inflate(layoutInflater), draft, session
+            ).also {
+                editor = it
+                setContentView(it.ui.root)
+            }
+            activeEditor.show(draft, state.submitting)
+            return
+        }
+        if (editor != null) {
+            getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(editor?.ui?.root?.windowToken, 0)
+            editor = null
+            setContentView(ui.root)
+        }
+        ui.addExpense.isVisible = state.tab == LedgerTab.HOME && !state.busy
+        val failure = state.failures.firstOrNull()
+        val snapshot = state.ledger as? LedgerState.Snapshot
+        val missing = failure?.let { it.missing || (it.draft.original != null && snapshot?.confirmed == true &&
+            snapshot.expenses.none { row -> row.id == it.draft.id }) } == true
+        ui.writeError.isVisible = failure != null
+        ui.reviewWrite.isVisible = failure != null && !missing && !state.busy
+        ui.dismissWrite.isVisible = failure != null && !state.busy
+        if (failure != null) ui.writeError.text = getString(
+            if (missing) R.string.expense_missing else R.string.write_error,
+            failure.draft.description.ifBlank { getString(failure.draft.category.label) })
         ui.title.setText(state.tab.title)
         val active = when (state.tab) {
             LedgerTab.HOME -> ui.home
@@ -154,6 +189,8 @@ class MainActivity : ComponentActivity() {
         ui.cancel.isVisible = account && state.busy
         ui.message.isVisible = state.message != null
         state.message?.let(ui.message::setText)
-        ledgerContent?.show(state.tab, state.ledger)
+        // A locally deleted document no longer has a row on which to display pending metadata.
+        val ledger = if (state.outstandingWrites > 0 && snapshot != null) snapshot.copy(pending = true) else state.ledger
+        ledgerContent?.show(state.tab, ledger)
     }
 }

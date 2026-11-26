@@ -1,5 +1,5 @@
 # Invoked by Firebase emulators:exec after installing the isolated Android test build.
-param([string]$Serial = $env:ANDROID_SERIAL, [string]$Adb = 'adb', [switch]$Ledger)
+param([string]$Serial = $env:ANDROID_SERIAL, [string]$Adb = 'adb', [switch]$Ledger, [switch]$Manual)
 $ErrorActionPreference = 'Stop'
 $package = 'vn.edu.hust.spendnote.authtest'
 $runId = [Guid]::NewGuid().ToString('N')
@@ -31,13 +31,26 @@ function Clear-TestApp {
 
 if ((Invoke-Adb @('shell', 'getprop', 'ro.kernel.qemu')) -ne '1') { throw 'Select an Android Virtual Device' }
 $ports = @()
-try {
+function Connect-Emulators {
     foreach ($port in @('tcp:9099', 'tcp:8080')) {
         Invoke-Adb @('reverse', '--no-rebind', $port, $port)
-        $ports += $port
+        $script:ports += $port
     }
+}
+function Disconnect-Emulators {
+    foreach ($port in $script:ports) { Invoke-Adb @('reverse', '--remove', $port) }
+    $script:ports = @()
+}
+try {
+    Connect-Emulators
     Clear-TestApp
-    if ($Ledger) {
+    if ($Manual) {
+        Test-AndroidFlow 'ManualExpenseTest' 'createOffline'
+        Disconnect-Emulators
+        Test-AndroidFlow 'ManualExpenseTest' 'reopenEditAndDeleteOffline'
+        Connect-Emulators
+        Test-AndroidFlow 'ManualExpenseTest' 'verifyServerAndConcurrentEdit'
+    } elseif ($Ledger) {
         Test-AndroidFlow 'LedgerFlowTest' 'cachedEmptyPendingAckAndRollback'
         Test-AndroidFlow 'LedgerFlowTest' 'orderedHistoryRotationRemoteChangesAndAccountSwitch'
     } else {
@@ -46,6 +59,6 @@ try {
         Test-AndroidFlow 'AccountFlowTest' 'loginOnCleanInstall'
     }
 } finally {
-    foreach ($port in $ports) { Invoke-Adb @('reverse', '--remove', $port) }
+    Disconnect-Emulators
 }
-if (!$Ledger) { Test-AndroidFlow 'AccountFlowTest' 'reopenOffline' }
+if (!$Ledger -and !$Manual) { Test-AndroidFlow 'AccountFlowTest' 'reopenOffline' }

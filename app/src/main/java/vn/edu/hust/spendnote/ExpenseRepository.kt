@@ -1,6 +1,8 @@
 package vn.edu.hust.spendnote
 
 import com.google.firebase.Timestamp
+import com.google.android.gms.tasks.Task
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.MetadataChanges
@@ -34,8 +36,25 @@ sealed interface LedgerState {
 }
 
 class ExpenseRepository(private val db: FirebaseFirestore) {
+    private fun transactions(uid: String) = db.collection("users").document(uid).collection("transactions")
+
+    fun write(uid: String, draft: ExpenseDraft): Task<Void> {
+        val doc = transactions(uid).document(draft.id)
+        if (draft.confirmDelete) {
+            require(draft.original != null)
+            return doc.delete()
+        }
+        require(draft.validAmount && draft.validDate)
+        val fields = draft.fields() + ("updatedAt" to FieldValue.serverTimestamp())
+        return if (draft.original == null) {
+            doc.set(fields + mapOf("createdAt" to requireNotNull(draft.createdAt), "inputSource" to "manual"))
+        } else {
+            doc.update(fields)
+        }
+    }
+
     fun observe(uid: String): Flow<LedgerState.Snapshot> =
-        db.collection("users").document(uid).collection("transactions")
+        transactions(uid)
             .snapshots(MetadataChanges.INCLUDE)
             .map { snapshot ->
                 val expenses = snapshot.documents.map(::readExpense).sortedWith(

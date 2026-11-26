@@ -9,7 +9,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | Sprint | Mốc bàn giao | Trạng thái | Đạt | Hạn thực tế |
 |---|---|:---:|:---:|---|
 | 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | ✅ | 4/4 | |
-| 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | 🔵 | 3/5 | |
+| 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | 🔵 | 4/5 | |
 | 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | ⬜ | 0/5 | |
 | 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | ⬜ | 0/5 | |
 | E1 | OCR hóa đơn sau v1.0, tùy chọn | ⬜ | 0/3 | |
@@ -25,7 +25,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | S2.1 | Firebase Spark, Auth, Firestore và test Rules cho giao dịch/ngân sách, trường bất biến và timestamp server | ✅ | 26/11/2026 · Project Spark `spendnote-ai-hust-261126` có `billingEnabled=false`. Đã xác minh Email/Password và Firestore Native Standard `(default)` ở Singapore (`asia-southeast1`). Rules đang phát hành khớp với repo, ruleset `6b486a62-c3c0-4502-8605-6fd53f844b05`. 57/57 kiểm thử đạt trên Auth và Firestore Emulator. Cả Debug và Release đã build với đúng project ID và Android app ID. [Firebase Console](https://console.firebase.google.com/project/spendnote-ai-hust-261126/overview) · [Rules](../firestore.rules) · [Kiểm thử](../tests/firebase.test.mjs) |
 | S2.2 | Đăng ký, đăng nhập, đặt lại mật khẩu, đăng xuất và đổi tài khoản | ✅ | 26/11/2026 · Pixel_7 API 37 x86_64, Firebase Auth/Firestore Emulator. Cả 3 ca Android đạt. A đổi mật khẩu bằng mã trong thư mô phỏng. Trên dữ liệu app sạch, mật khẩu cũ bị từ chối và mật khẩu mới mở đúng sổ A. Đổi A sang B, không khung hình được kiểm tra nào còn hiển thị email A. Debug và Release dùng cấu hình cloud đều build thành công. [Kiểm thử Android](../app/src/androidTest/java/vn/edu/hust/spendnote/AccountFlowTest.kt) · [Màn đăng nhập trên AVD](evidence/s2.2/login.png) |
 | S2.3 | Repository theo uid, snapshot, metadata, ViewModel, danh sách nhóm theo ngày | ✅ | 26/11/2026 · Pixel_7 API 37 x86_64, Auth/Firestore Emulator. Đã phân biệt cache trống với sổ trống do server xác nhận, hiển thị ghi chờ từng khoản và gỡ nhãn sau xác nhận. Lịch sử nhóm 27 khoản theo 25 ngày, giữ tab và vị trí cuộn khi xoay ngang. Sửa từ client thứ hai cập nhật đúng dòng và tổng. [Lịch sử trên AVD](evidence/s2.3/history.png) · [Kiểm thử Android](../app/src/androidTest/java/vn/edu/hust/spendnote/LedgerFlowTest.kt) |
-| S2.4 | CRUD offline, UUID v4 giữ qua retry, createdAt bất biến và thứ tự ổn định trong ngày | ⬜ | |
+| S2.4 | CRUD offline, UUID v4 giữ qua retry, createdAt bất biến và thứ tự ổn định trong ngày | ✅ | 26/11/2026 · Pixel_7 API 37 x86_64, Auth/Firestore Emulator. Hai khoản nhập tay giống nhau có hai UUID riêng. Chạm Lưu lặp và gửi lại cùng thao tác tạo vẫn giữ một document cho bản nháp đó. Mở lại app ngoại tuyến thấy tổng 90.000 đ. Sau khi sửa một khoản và xóa khoản kia, server còn đúng một khoản 65.000 đ với UUID, nguồn nhập và thời điểm tạo ban đầu. [Form nhập tay](evidence/s2.4/manual.png) · [Kiểm thử Android](../app/src/androidTest/java/vn/edu/hust/spendnote/ManualExpenseTest.kt) |
 | S2.5 | Đồng bộ hai thiết bị qua Firebase cloud, ca xung đột và đăng xuất còn ghi chờ | ⬜ | |
 | S3.1 | Mic/WAV, xử lý quyền và suy luận từ âm thanh trên thiết bị | ⬜ | |
 | S3.2 | Classifier TFLite, so sánh baseline, kết quả Android và Python | ⬜ | |
@@ -68,6 +68,8 @@ npm.cmd run test:accounts
 
 **Chạy lại S2.3.** Dùng cùng AVD và hai APK thử nghiệm ở S2.2, chạy `npm.cmd run test:ledger`. Ca đầu kiểm tra nhãn nguồn dữ liệu, số tiền hôm nay và tháng hiện tại. Ghi thêm 12.000 đ khi offline làm tổng tăng từ 45.000 lên 57.000 đ. Sau đó một cập nhật sai Rules làm tổng tạm tăng lên 102.000 đ rồi trở về 57.000 đ sau khi kết nối lại. Ca thứ hai kiểm tra thứ tự ngày, thời điểm tạo và UUID, xoay dọc/ngang, sửa từ một client Firebase độc lập và chuyển sang sổ rỗng của tài khoản B. Dữ liệu kiểm thử chỉ được ghi vào project emulator `demo-spendnote`.
 
+**Chạy lại S2.4.** Dùng AVD và các APK thử nghiệm như S2.2, chạy `npm.cmd run test:manual`. Script chia phép thử thành ba tiến trình Android. Tiến trình đầu nhập hai khoản khi Firestore ngắt mạng. Tiến trình thứ hai mở lại, sửa, hủy và xác nhận xóa trong khi cả hai kết nối ADB tới emulator đã ngắt. Tiến trình cuối kết nối lại và đối chiếu document trên server. Hai client cùng tài khoản được dùng để kiểm tra cập nhật từng trường và báo lỗi khi sửa một khoản đã bị xóa.
+
 ## Nghiệm thu sản phẩm
 
 Dùng hai thiết bị A, B và hai tài khoản thử riêng biệt. Ghi kết quả quan sát được trên từng máy. Với ca kiểm tra quyền truy cập trực tiếp, ghi kết quả từ Emulator Suite.
@@ -77,7 +79,7 @@ Dùng hai thiết bị A, B và hai tài khoản thử riêng biệt. Ghi kết 
 | UC1 · Tài khoản | Đăng ký, đăng nhập máy mới khi online, mở lại phiên cũ offline, đặt lại mật khẩu qua email | S2.2 · Trên AVD, đã đăng ký, yêu cầu và hoàn tất đặt lại mật khẩu bằng mã của Auth Emulator, đăng nhập sau khi xóa dữ liệu app thử, mở lại đúng phiên trong tiến trình mới khi cả hai emulator bị ngắt. Việc nhận thư tại hộp thư thật chưa được đo. |
 | UC2 · Giọng nói ngoại tuyến | Câu phở/xăng cho hai thẻ, theo thứ tự nói, sửa được, lưu tăng 105.000 đ với hai giá trị gốc. Lịch sử A/B xếp giống nhau khi trùng createdAt | |
 | UC3 · Đầu vào chưa đủ | Câu thiếu đơn vị yêu cầu xác nhận, từ chối mic vẫn nhập tay được | |
-| UC4 · Sửa và xóa | Gửi lại cùng thao tác tạo chỉ có một khoản và tổng đúng. Sửa mô tả giữ vị trí trong ngày, hủy xóa giữ nguyên khoản | |
+| UC4 · Sửa và xóa | Gửi lại cùng thao tác tạo chỉ có một khoản và tổng đúng. Sửa mô tả giữ vị trí trong ngày, hủy xóa giữ nguyên khoản | S2.4 · Trên AVD, hủy thêm/sửa/xóa giữ nguyên dữ liệu. Sửa mô tả giữ vị trí dòng, sửa ngày chuyển khoản sang nhóm hôm trước. Sửa mô tả trên A vẫn giữ số tiền 80.000 đ do client khác vừa ghi. Khi emulator từ chối một lượt tạo, mở **Xem lại thao tác** và lưu lại sau khi xử lý xung đột. Server có đúng một khoản 45.000 đ, giữ cả UUID và `createdAt` từ lần xác nhận đầu. |
 | UC5 · Thống kê và ngân sách | Đổi tháng, tháng trống, vượt ngân sách và sửa số tiền đều cho kết quả đúng | |
 | UC6 · Đồng bộ máy mới | A ghi ngoại tuyến, khởi động lại vẫn thấy khoản chờ. B chỉ thấy sau khi A gửi thành công. Đăng nhập lại trên bản cài sạch tải đúng sổ | |
 | UC6 · Xung đột | A và B sửa cùng trường, đối chiếu giá trị cuối. A xóa khoản rồi B gửi thao tác sửa cũ, khoản đã xóa vẫn biến mất trên cả hai máy sau đồng bộ | |

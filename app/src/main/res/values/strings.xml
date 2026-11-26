@@ -50,4 +50,24 @@
     <string name="category_entertainment">Giải trí</string>
     <string name="category_housing">Nhà ở</string>
     <string name="category_other">Khác</string>
+    <string name="manual_entry">Nhập tay</string>
+    <string name="new_expense">Thêm khoản chi</string>
+    <string name="edit_expense">Sửa khoản chi</string>
+    <string name="expense_amount">Số tiền (đồng)</string>
+    <string name="expense_description">Mô tả</string>
+    <string name="expense_category">Danh mục</string>
+    <string name="expense_date">Ngày chi (năm-tháng-ngày)</string>
+    <string name="save_expense">Lưu khoản chi</string>
+    <string name="cancel_expense">Hủy</string>
+    <string name="delete_expense">Xóa khoản chi</string>
+    <string name="confirm_delete">Xác nhận xóa</string>
+    <string name="keep_expense">Giữ khoản chi</string>
+    <string name="delete_question">Xóa khoản %1$s (%2$s) ngày %3$s?</string>
+    <string name="saving_expense">Đang ghi vào sổ…</string>
+    <string name="invalid_amount">Nhập số nguyên dương theo đơn vị đồng.</string>
+    <string name="invalid_date">Nhập ngày hợp lệ theo mẫu năm-tháng-ngày.</string>
+    <string name="write_error">Chưa lưu được thay đổi cho khoản %1$s.</string>
+    <string name="expense_missing">Khoản %1$s đã bị xóa.</string>
+    <string name="review_write">Xem lại thao tác</string>
+    <string name="dismiss_write">Đóng thông báo</string>
 </resources>
