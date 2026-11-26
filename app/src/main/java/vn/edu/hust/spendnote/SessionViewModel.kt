@@ -36,6 +36,7 @@ data class SessionState(
     val busy: Boolean = false,
     val message: Int? = null,
     val ledger: LedgerState = LedgerState.Loading,
+    val voice: VoiceState = VoiceState.Idle,
     val editor: ExpenseDraft? = null,
     val submitting: Boolean = false,
     val outstandingWrites: Int = 0,
@@ -53,6 +54,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     private val expenses by lazy { ExpenseRepository(FirebaseFirestore.getInstance()) }
     private var ledgerJob: Job? = null
     private var sessionVersion = 0L
+    private var voiceInput: VoiceInput? = null
 
     // Only in memory. Credentials are never written to the saved activity bundle.
     var formEmail = ""
@@ -71,6 +73,8 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         val user = service.currentUser
         if (user?.uid == screen.uid) return
         ledgerJob?.cancel()
+        voiceInput?.close()
+        voiceInput = null
         sessionVersion++
         generation++
         formEmail = ""
@@ -170,7 +174,54 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun selectTab(tab: LedgerTab) {
-        if (screen.uid != null && !screen.busy && screen.editor == null) current.value = screen.copy(tab = tab, message = null)
+        if (screen.uid != null && !screen.busy && screen.editor == null) {
+            if (tab != screen.tab) cancelVoice()
+            current.value = screen.copy(tab = tab, message = null)
+        }
+    }
+
+    private fun canStartVoice() = screen.uid != null && screen.uid == auth?.currentUser?.uid &&
+        screen.tab == LedgerTab.HOME && screen.editor == null && !screen.busy &&
+        (screen.voice == VoiceState.Idle || screen.voice is VoiceState.Text || screen.voice is VoiceState.Problem)
+
+    fun requestMic(granted: Boolean): Boolean {
+        if (!canStartVoice()) return false
+        if (granted) startVoice(null) else current.value = screen.copy(voice = VoiceState.Permission)
+        return !granted
+    }
+
+    fun micPermission(granted: Boolean) {
+        if (screen.voice != VoiceState.Permission || screen.uid != auth?.currentUser?.uid) return
+        if (granted) startVoice(null)
+        else current.value = screen.copy(voice = VoiceState.Problem(R.string.voice_permission_denied))
+    }
+
+    fun sampleVoice(file: String) {
+        if (canStartVoice()) startVoice(file)
+    }
+
+    private fun startVoice(file: String?) {
+        val input = voiceInput ?: VoiceInput(getApplication()) { state ->
+            current.value = screen.copy(voice = state)
+        }.also { voiceInput = it }
+        input.start(file)
+    }
+
+    fun stopMic() {
+        if (screen.voice == VoiceState.Recording) {
+            voiceInput?.stop()
+            current.value = screen.copy(voice = VoiceState.Recognizing)
+        }
+    }
+
+    fun cancelVoice() {
+        voiceInput?.cancel()
+        if (screen.voice != VoiceState.Idle) current.value = screen.copy(voice = VoiceState.Idle)
+    }
+
+    fun leaveForeground() {
+        if (screen.voice == VoiceState.Preparing || screen.voice == VoiceState.Recording ||
+            screen.voice == VoiceState.Recognizing || screen.voice == VoiceState.Permission) cancelVoice()
     }
 
     fun openExpense(original: Expense? = null) {
@@ -178,6 +229,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         val latest = original?.let { selected ->
             (screen.ledger as? LedgerState.Snapshot)?.expenses?.find { it.id == selected.id } ?: return
         }
+        cancelVoice()
         current.value = screen.copy(editor = ExpenseDraft(latest), message = null)
     }
 
@@ -260,6 +312,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     override fun onCleared() {
+        voiceInput?.close()
         generation++
         sessionVersion++
         auth?.removeAuthStateListener(listener)

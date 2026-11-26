@@ -1,6 +1,9 @@
 package vn.edu.hust.spendnote
 
 import android.os.Bundle
+import android.Manifest
+import android.content.pm.PackageManager
+import android.widget.PopupMenu
 import android.os.Parcelable
 import androidx.core.os.BundleCompat
 import android.view.inputmethod.EditorInfo
@@ -8,6 +11,7 @@ import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -19,6 +23,9 @@ import vn.edu.hust.spendnote.databinding.LedgerShellBinding
 
 class MainActivity : ComponentActivity() {
     private val session: SessionViewModel by viewModels()
+    private val micPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        session.micPermission(it)
+    }
     private var form: AuthFormBinding? = null
     private var shell: LedgerShellBinding? = null
     private var visibleUid: String? = null
@@ -33,6 +40,7 @@ class MainActivity : ComponentActivity() {
             val state = session.state.value
             when {
                 state.editor != null -> if (!state.submitting) session.closeEditor()
+                state.voice != VoiceState.Idle -> session.cancelVoice()
                 state.busy -> session.cancelSignOut()
                 state.uid != null -> session.selectTab(LedgerTab.HOME)
                 else -> session.changeForm(AuthForm.LOGIN, form?.email?.text.toString())
@@ -50,11 +58,17 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 session.state.collect { state ->
-                    back.isEnabled = state.editor != null || state.busy || state.form != AuthForm.LOGIN || state.tab != LedgerTab.HOME
+                    back.isEnabled = state.editor != null || state.voice != VoiceState.Idle || state.busy ||
+                        state.form != AuthForm.LOGIN || state.tab != LedgerTab.HOME
                     if (state.uid == null) showAuth(state) else showLedger(state)
                 }
             }
         }
+    }
+
+    override fun onStop() {
+        if (!isChangingConfigurations) session.leaveForeground()
+        super.onStop()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -135,6 +149,27 @@ class MainActivity : ComponentActivity() {
                 ui.cancel.setOnClickListener { session.cancelSignOut() }
                 ui.retry.setOnClickListener { session.retryLedger() }
                 ui.addExpense.setOnClickListener { session.openExpense() }
+                ui.mic.setOnClickListener {
+                    if (session.state.value.voice == VoiceState.Recording) session.stopMic()
+                    else if (session.requestMic(checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)) {
+                        micPermission.launch(Manifest.permission.RECORD_AUDIO)
+                    }
+                }
+                ui.cancelVoice.setOnClickListener { session.cancelVoice() }
+                ui.sampleWav.setOnClickListener {
+                    val titles = resources.getStringArray(R.array.voice_sample_titles)
+                    val popup = PopupMenu(this, ui.sampleWav)
+                    val files = assets.list("").orEmpty().filter { it.matches(Regex("s11-[1-6]-[0-9]+\\.wav")) }.sorted()
+                    for ((i, file) in files.withIndex()) {
+                        val number = file.substringAfter("s11-").substringBefore('-').toInt()
+                        popup.menu.add(0, i, i, titles[number - 1])
+                    }
+                    popup.setOnMenuItemClickListener { item ->
+                        if (session.state.value.uid == state.uid) session.sampleVoice(files[item.itemId])
+                        true
+                    }
+                    popup.show()
+                }
                 ui.reviewWrite.setOnClickListener { session.resolveFailure(true) }
                 ui.dismissWrite.setOnClickListener { session.resolveFailure(false) }
                 ledgerContent = LedgerContent(ui, session::openExpense).also {
@@ -162,6 +197,22 @@ class MainActivity : ComponentActivity() {
             setContentView(ui.root)
         }
         ui.addExpense.isVisible = state.tab == LedgerTab.HOME && !state.busy
+        ui.voiceControls.isVisible = ui.addExpense.isVisible
+        val voice = state.voice
+        val ready = voice == VoiceState.Idle || voice is VoiceState.Text || voice is VoiceState.Problem
+        ui.mic.isEnabled = ready || voice == VoiceState.Recording
+        ui.mic.setText(if (voice == VoiceState.Recording) R.string.voice_stop else R.string.voice_mic)
+        ui.sampleWav.isEnabled = ready
+        ui.cancelVoice.isVisible = !ready && voice != VoiceState.Permission
+        ui.voiceStatus.text = when (voice) {
+            VoiceState.Idle, VoiceState.Permission -> null
+            VoiceState.Preparing -> getString(R.string.voice_preparing)
+            VoiceState.Recording -> getString(R.string.voice_recording)
+            VoiceState.Recognizing -> getString(R.string.voice_recognizing)
+            is VoiceState.Text -> getString(R.string.voice_transcript, voice.transcript)
+            is VoiceState.Problem -> getString(voice.message)
+        }
+        ui.voiceStatus.isVisible = !ui.voiceStatus.text.isNullOrEmpty()
         val failure = state.failures.firstOrNull()
         val snapshot = state.ledger as? LedgerState.Snapshot
         val missing = failure?.let { it.missing || (it.draft.original != null && snapshot?.confirmed == true &&

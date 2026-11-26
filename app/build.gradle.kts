@@ -19,7 +19,7 @@ android {
         minSdk = 26
         targetSdk = 34
         versionCode = 2
-        versionName = "0.1"
+        versionName = "0.5-dev"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -28,9 +28,8 @@ android {
         buildTypes.getByName("debug").applicationIdSuffix = ".authtest"
         sourceSets["debug"].setRoot("src/localAuthTest")
         sourceSets["debug"].kotlin.setSrcDirs(listOf("src/localAuthTest/java"))
-    } else {
-        sourceSets["debug"].assets.srcDirs(rootProject.file("local-poc/assets"), rootProject.file("datasets/audio_samples"))
     }
+    sourceSets["main"].assets.srcDirs(rootProject.file("local-poc/assets"), rootProject.file("datasets/audio_samples"))
     packaging.jniLibs.excludes += setOf("lib/x86/**", "lib/armeabi-v7a/**")
 }
 
@@ -40,12 +39,25 @@ androidComponents.beforeVariants(androidComponents.selector().withBuildType("rel
 
 dependencies {
     implementation("androidx.activity:activity-ktx:1.10.1")
+    implementation("androidx.fragment:fragment:1.8.6")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
     implementation(platform("com.google.firebase:firebase-bom:34.14.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
-    if (!localAuthTest) debugImplementation(files(rootProject.file("local-poc/sherpa-onnx-1.12.35.aar")))
+    implementation(files(rootProject.file("local-poc/sherpa-onnx-1.12.35.aar")))
 }
+
+val verifySpeechModel by tasks.registering {
+    val directory = rootProject.file("local-poc/assets/zipformer-vi")
+    val required = listOf("encoder.int8.onnx", "decoder.onnx", "joiner.int8.onnx", "tokens.txt")
+    doLast {
+        check(required.all { directory.resolve(it).length() > 0 }) {
+            "Missing offline Zipformer assets. Run python tools/prepare_stt.py (see docs/AI_REPORT.md)."
+        }
+    }
+}
+tasks.named("preBuild") { dependsOn(verifySpeechModel) }

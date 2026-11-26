@@ -70,4 +70,22 @@
     <string name="expense_missing">Khoản %1$s đã bị xóa.</string>
     <string name="review_write">Xem lại thao tác</string>
     <string name="dismiss_write">Đóng thông báo</string>
+    <string name="voice_mic">Ghi bằng mic</string>
+    <string name="voice_wav">Nạp WAV mẫu</string>
+    <string name="voice_stop">Dừng thu</string>
+    <string name="voice_cancel">Hủy lượt nhận dạng</string>
+    <string name="voice_preparing">Đang chuẩn bị giọng nói…</string>
+    <string name="voice_recording">Đang thu. Hãy nói khoản chi rồi bấm Dừng thu (tối đa 15 giây).</string>
+    <string name="voice_recognizing">Đang nhận dạng…</string>
+    <string name="voice_permission_denied">Cần quyền mic để thu âm. Bạn có thể cấp quyền trong Cài đặt hoặc chọn Nhập tay.</string>
+    <string name="voice_model_error">Chưa mở được mô hình giọng nói. Hãy thử lại hoặc chọn Nhập tay.</string>
+    <string name="voice_mic_error">Không thu được âm thanh từ mic. Hãy thử lại hoặc chọn Nhập tay.</string>
+    <string name="voice_decode_error">Chưa nhận dạng được câu nói. Hãy thử lại hoặc chọn Nhập tay.</string>
+    <string name="voice_no_speech">Chưa nghe rõ lời nói. Hãy thử lại hoặc chọn Nhập tay.</string>
+    <string name="voice_sample_error">Chưa đọc được WAV mẫu. Hãy thử lại hoặc chọn Nhập tay.</string>
+    <string name="voice_transcript">Bản chép lời\n%1$s</string>
+    <string-array name="voice_sample_titles">
+        <item>Ăn phở</item><item>Trà sữa</item><item>Đổ xăng</item>
+        <item>Mua sách</item><item>Phở và xăng</item><item>Tiền nhà</item>
+    </string-array>
 </resources>

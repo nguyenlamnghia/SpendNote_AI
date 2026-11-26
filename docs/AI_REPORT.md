@@ -38,3 +38,37 @@ Chạy bản Gradle debug (93.835.725 byte) trên Pixel_7, Android API 37 x86_64
 Người dùng đọc “Ăn phở bốn mươi lăm nghìn” trên Pixel_7 khi AVD đang bật chế độ máy bay. Model trả về **ĂN PHỞ BỐN MƯƠI LĂM NGHÌN**, khớp câu nhắc sau khi chuẩn hóa hoa/thường và dấu câu. Lần thử này khởi tạo recognizer mới trong 9.971 ms, giải mã trong 694 ms. Tổng từ lúc dừng thu đến khi xử lý xong văn bản là **11.687 ms**, bao gồm cả khâu ghi/đọc WAV và chuyển màn hình. Đây là một lượt đo trực tiếp. [JSON từ lần thu mic](evidence/s1.2/s12-mic-1795695109703.json)
 
 **Quyết định S1.2.** Chọn Sherpa-ONNX 1.12.35 và Zipformer vi 30M int8 cho bước tích hợp. Ở S3.1, nạp recognizer trước khi người dùng dừng nói, dùng lại qua nhiều bản ghi và đo lại chính chỉ số từ dừng thu đến có chữ.
+
+## S3.1 — Giọng nói ở Trang chủ
+
+Từ Trang chủ của phiên đã đăng nhập, chọn **Ghi bằng mic**, cấp quyền và nói khi thấy **Đang thu**. Bấm **Dừng thu** hoặc đợi app tự dừng sau tối đa 15 giây. **Nạp WAV mẫu** mở sáu bản S1.1 để chọn và chạy cùng bộ nhận dạng. Bản chép lời nằm trong bộ nhớ của phiên. Người dùng có thể hủy hoặc chuyển sang **Nhập tay** trong khi nạp model, thu hay giải mã. Parser, classifier và bước duyệt các khoản chi thuộc S3.2–S3.4.
+
+Debug và Release đều cần AAR và model đã chuẩn bị bằng `python tools/prepare_stt.py` từ hai gói có checksum ở mục **Chuẩn bị PoC**. APK đóng gói model, JNI và các WAV mẫu. `AudioRecord` thu PCM16 mono 16 kHz vào RAM. Luồng nền dùng lại recognizer trong cùng phiên, tạo stream mới cho từng câu và giải phóng mic sau mỗi lượt. Chuyển sang phiên khác giải phóng recognizer cũ. [Mã thu và suy luận](../app/src/main/java/vn/edu/hust/spendnote/VoiceInput.kt)
+
+**Chạy lại trên Windows.** Cần AVD đã khởi động, Android SDK có Emulator hỗ trợ gRPC `injectAudio`, model cục bộ như trên và `npm ci` tại gốc repo. Ví dụ cho Pixel_7:
+
+```powershell
+$env:ANDROID_HOME = 'D:\Android\Sdk'
+$env:ANDROID_SERIAL = 'emulator-5554'
+.\gradlew.bat -PlocalAuthTest=true :app:installDebug :app:installDebugAndroidTest
+npm.cmd run test:voice
+```
+
+Bộ thử tạo phiên Email/Password trên Auth Emulator trong package `vn.edu.hust.spendnote.authtest`, bật chế độ máy bay, tắt Wi-Fi và kiểm tra Android đã mất mạng mặc định. Đường WAV đọc asset trực tiếp. Ở đường mic, host phát lại bản S1.1 “Ăn phở bốn mươi lăm nghìn” vào micro ảo của emulator, app vẫn thu bằng `AudioRecord`. Script khôi phục kết nối và chế độ micro của AVD khi kết thúc. Các WAV giữ riêng ở S1.4 vẫn dành cho S3.5. [Kịch bản host](../tools/check_s31_voice.cjs) · [Kiểm thử Android](../app/src/androidTest/java/vn/edu/hust/spendnote/VoiceFlowTest.kt)
+
+### Số đo ngày 27/11/2026
+
+Đã build Debug (102.791.221 byte) và Release (99.485.727 byte), kiểm tra bốn file model và sáu WAV trong từng APK khớp từng byte với đầu vào, cùng JNI cho x86_64 và arm64-v8a. Cả tám ca hồi quy Android của S2.2–S2.4 đạt trên package thử nghiệm.
+
+Pixel_7 API 37 x86_64, bản thử Android 0.5-dev, CPU hai luồng. Mỗi dòng là một lượt. Tải model được đo khi tạo recognizer. Giải mã được đo từ lúc tạo stream đến lúc lấy chữ. Độ trễ mic bắt đầu khi người dùng bấm Dừng hoặc bộ thu chạm giới hạn và kết thúc khi kết quả được đưa về luồng giao diện.
+
+| Đầu vào | Tải model | Số mẫu PCM | Giải mã | Dừng thu → có chữ |
+|---|---:|---:|---:|---:|
+| WAV phở/xăng 8 giây | 9.608 ms | 128.000 | 425 ms | — |
+| WAV phở 8 giây, cùng recognizer | Dùng lại | 128.000 | 1.067 ms | — |
+| Mic ảo, bấm Dừng | 9.955 ms trước khi thu | 143.360 | 862 ms | **1.148 ms** |
+| Mic ảo, tự dừng | Dùng lại | 239.616 | 1.453 ms | **1.533 ms** |
+
+Cả hai lượt mic trả về “ĂN PHỞ BỐN MƯƠI LĂM NGHÌN”. Lượt tự dừng có 14,976 giây PCM, đồng hồ của vòng thu ghi 15,013 giây. So với lượt PoC S1.2 mất 11,687 giây từ dừng đến có chữ, S3.1 đã đưa bước nạp model lên trước khi thu. Đầu vào và cách thu của hai phép thử khác nhau. Máy ARM thật và độ trễ trên nhiều người nói sẽ được đo ở các bước đánh giá tiếp theo.
+
+Từ chối quyền trong hộp thoại Android vẫn mở được form nhập tay và nhận dạng WAV. Sau khi cấp quyền qua hộp thoại, app thu được mic. Im lặng cho thông báo thử lại, chuyển sang nhập tay hoặc đưa app xuống nền hủy lượt thu. WAV phở/xăng vẫn có lỗi “đổ sang” đã ghi ở S1.2. [Kết quả gốc](evidence/s3.1/results.json) · [Bản chép lời trên AVD](evidence/s3.1/transcript.png)
