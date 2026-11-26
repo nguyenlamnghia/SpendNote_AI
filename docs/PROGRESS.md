@@ -9,7 +9,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | Sprint | Mốc bàn giao | Trạng thái | Đạt | Hạn thực tế |
 |---|---|:---:|:---:|---|
 | 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | ✅ | 4/4 | |
-| 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | 🔵 | 2/5 | |
+| 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | 🔵 | 3/5 | |
 | 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | ⬜ | 0/5 | |
 | 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | ⬜ | 0/5 | |
 | E1 | OCR hóa đơn sau v1.0, tùy chọn | ⬜ | 0/3 | |
@@ -24,7 +24,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | S1.4 | 8 danh mục, dataset phân nhóm, 25 câu chuẩn (gồm tám ví dụ tiền/ngày trong DESIGN.md) và 8 bản ghi giữ riêng | ✅ | 26/11/2026 · Đã kiểm tra 800 mô tả thuộc 200 nhóm (544 train, 128 val, 128 test), cân bằng cả 8 danh mục. Đủ 25 câu parser và tám ví dụ thiết kế. Đã thu trên Windows 8 WAV mới, PCM 16-bit mono 16 kHz, dài 4,00–5,73 giây. Cả 8 có tín hiệu, dữ liệu PCM riêng biệt và khác 6 bản PoC. Dành bộ WAV và đáp án cho S3.5. [Bộ dữ liệu và cách chấm](../datasets/README.md) · [Bản thu và đáp án](../datasets/holdout/) |
 | S2.1 | Firebase Spark, Auth, Firestore và test Rules cho giao dịch/ngân sách, trường bất biến và timestamp server | ✅ | 26/11/2026 · Project Spark `spendnote-ai-hust-261126` có `billingEnabled=false`. Đã xác minh Email/Password và Firestore Native Standard `(default)` ở Singapore (`asia-southeast1`). Rules đang phát hành khớp với repo, ruleset `6b486a62-c3c0-4502-8605-6fd53f844b05`. 57/57 kiểm thử đạt trên Auth và Firestore Emulator. Cả Debug và Release đã build với đúng project ID và Android app ID. [Firebase Console](https://console.firebase.google.com/project/spendnote-ai-hust-261126/overview) · [Rules](../firestore.rules) · [Kiểm thử](../tests/firebase.test.mjs) |
 | S2.2 | Đăng ký, đăng nhập, đặt lại mật khẩu, đăng xuất và đổi tài khoản | ✅ | 26/11/2026 · Pixel_7 API 37 x86_64, Firebase Auth/Firestore Emulator. Cả 3 ca Android đạt. A đổi mật khẩu bằng mã trong thư mô phỏng. Trên dữ liệu app sạch, mật khẩu cũ bị từ chối và mật khẩu mới mở đúng sổ A. Đổi A sang B, không khung hình được kiểm tra nào còn hiển thị email A. Debug và Release dùng cấu hình cloud đều build thành công. [Kiểm thử Android](../app/src/androidTest/java/vn/edu/hust/spendnote/AccountFlowTest.kt) · [Màn đăng nhập trên AVD](evidence/s2.2/login.png) |
-| S2.3 | Repository theo uid, snapshot, metadata, ViewModel, danh sách nhóm theo ngày | ⬜ | |
+| S2.3 | Repository theo uid, snapshot, metadata, ViewModel, danh sách nhóm theo ngày | ✅ | 26/11/2026 · Pixel_7 API 37 x86_64, Auth/Firestore Emulator. Đã phân biệt cache trống với sổ trống do server xác nhận, hiển thị ghi chờ từng khoản và gỡ nhãn sau xác nhận. Lịch sử nhóm 27 khoản theo 25 ngày, giữ tab và vị trí cuộn khi xoay ngang. Sửa từ client thứ hai cập nhật đúng dòng và tổng. [Lịch sử trên AVD](evidence/s2.3/history.png) · [Kiểm thử Android](../app/src/androidTest/java/vn/edu/hust/spendnote/LedgerFlowTest.kt) |
 | S2.4 | CRUD offline, UUID v4 giữ qua retry, createdAt bất biến và thứ tự ổn định trong ngày | ⬜ | |
 | S2.5 | Đồng bộ hai thiết bị qua Firebase cloud, ca xung đột và đăng xuất còn ghi chờ | ⬜ | |
 | S3.1 | Mic/WAV, xử lý quyền và suy luận từ âm thanh trên thiết bị | ⬜ | |
@@ -66,6 +66,8 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 npm.cmd run test:accounts
 ```
 
+**Chạy lại S2.3.** Dùng cùng AVD và hai APK thử nghiệm ở S2.2, chạy `npm.cmd run test:ledger`. Ca đầu kiểm tra nhãn nguồn dữ liệu, số tiền hôm nay và tháng hiện tại. Ghi thêm 12.000 đ khi offline làm tổng tăng từ 45.000 lên 57.000 đ. Sau đó một cập nhật sai Rules làm tổng tạm tăng lên 102.000 đ rồi trở về 57.000 đ sau khi kết nối lại. Ca thứ hai kiểm tra thứ tự ngày, thời điểm tạo và UUID, xoay dọc/ngang, sửa từ một client Firebase độc lập và chuyển sang sổ rỗng của tài khoản B. Dữ liệu kiểm thử chỉ được ghi vào project emulator `demo-spendnote`.
+
 ## Nghiệm thu sản phẩm
 
 Dùng hai thiết bị A, B và hai tài khoản thử riêng biệt. Ghi kết quả quan sát được trên từng máy. Với ca kiểm tra quyền truy cập trực tiếp, ghi kết quả từ Emulator Suite.
@@ -79,7 +81,7 @@ Dùng hai thiết bị A, B và hai tài khoản thử riêng biệt. Ghi kết 
 | UC5 · Thống kê và ngân sách | Đổi tháng, tháng trống, vượt ngân sách và sửa số tiền đều cho kết quả đúng | |
 | UC6 · Đồng bộ máy mới | A ghi ngoại tuyến, khởi động lại vẫn thấy khoản chờ. B chỉ thấy sau khi A gửi thành công. Đăng nhập lại trên bản cài sạch tải đúng sổ | |
 | UC6 · Xung đột | A và B sửa cùng trường, đối chiếu giá trị cuối. A xóa khoản rồi B gửi thao tác sửa cũ, khoản đã xóa vẫn biến mất trên cả hai máy sau đồng bộ | |
-| UC7 · Đổi tài khoản | Offline còn ghi chờ có thể hủy chờ để trở lại sổ. Sau khi xử lý xong ghi chờ, đổi chủ sổ, màn hình không hiện dữ liệu phiên trước. Cache trên đĩa có thể còn dữ liệu | S2.2 · Đã tạo một giao dịch chờ qua SDK, tạo lại Activity khi chờ đăng xuất, hủy chờ, đồng bộ rồi chuyển A sang B. Màn Tài khoản hiện đúng email B. Kiểm tra nội dung giao dịch và tổng tiền theo uid ở các bước triển khai sổ sau. |
+| UC7 · Đổi tài khoản | Offline còn ghi chờ có thể hủy chờ để trở lại sổ. Sau khi xử lý xong ghi chờ, đổi chủ sổ, màn hình không hiện dữ liệu phiên trước. Cache trên đĩa có thể còn dữ liệu | S2.2 · Hủy chờ đăng xuất, đồng bộ rồi đổi từ A sang B và thấy đúng email B. S2.3 · Khi sổ A có 27 khoản với tổng hôm nay 150.000 đ, đăng xuất và đăng nhập B. B có danh sách trống và tổng hôm nay 0 đ sau snapshot server. |
 | Nhắc cuối ngày | Bật hai lần chỉ có một lịch. Kích hoạt worker thấy thông báo offline. Tắt nhắc hoặc đăng xuất hủy lịch, thu hồi quyền giữa hai lượt chạy thì worker bỏ qua và công tắc trở về tắt khi mở lại. Đổi tài khoản thấy nhắc tắt | |
 | Quyền trên server | Chủ sổ đọc/ghi được. Khách và tài khoản khác bị từ chối dù biết đường dẫn. Batch có một khoản sai bị từ chối toàn bộ | |
 

@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="10dp">
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp" android:orientation="vertical">
+        <TextView android:id="@+id/description" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/ink" android:textSize="17sp"/>
+        <TextView android:id="@+id/category" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="14sp"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:gravity="end" android:orientation="vertical">
+        <TextView android:id="@+id/amount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/ink" android:fontFamily="sans-serif-medium" android:textSize="17sp"/>
+        <TextView android:id="@+id/pending" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/accent" android:textSize="13sp" android:text="@string/ledger_pending"/>
+    </LinearLayout>
+</LinearLayout>

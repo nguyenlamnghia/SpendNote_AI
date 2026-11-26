@@ -31,4 +31,23 @@
     <string name="wait_for_sync">Đang chờ xử lý các thay đổi trước khi đăng xuất…</string>
     <string name="cancel_wait">Hủy chờ</string>
     <string name="sync_failed">Chưa thể hoàn tất đồng bộ. Bạn có thể thử đăng xuất lại.</string>
+    <string name="ledger_loading">Đang tải sổ…</string>
+    <string name="ledger_error">Chưa đọc được dữ liệu sổ.</string>
+    <string name="retry_ledger">Thử tải lại</string>
+    <string name="ledger_cached">Dữ liệu trên máy</string>
+    <string name="ledger_cache_empty">Chưa có dữ liệu trên máy</string>
+    <string name="ledger_empty">Sổ chưa có khoản chi.</string>
+    <string name="ledger_pending">Chờ đồng bộ</string>
+    <string name="ledger_confirmed">Đã đồng bộ</string>
+    <string name="ledger_today">Hôm nay · %1$s</string>
+    <string name="ledger_month">Tháng %1$02d/%2$d · %3$s</string>
+    <string name="currency_vnd">%1$s đ</string>
+    <string name="category_food">Ăn uống</string>
+    <string name="category_transport">Di chuyển</string>
+    <string name="category_shopping">Mua sắm</string>
+    <string name="category_education">Học tập</string>
+    <string name="category_health">Sức khỏe</string>
+    <string name="category_entertainment">Giải trí</string>
+    <string name="category_housing">Nhà ở</string>
+    <string name="category_other">Khác</string>
 </resources>

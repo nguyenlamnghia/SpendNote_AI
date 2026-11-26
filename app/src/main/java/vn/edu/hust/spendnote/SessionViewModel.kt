@@ -3,14 +3,18 @@ package vn.edu.hust.spendnote
 import android.app.Application
 import android.util.Patterns
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.launch
 
 enum class AuthForm(val title: Int) {
     LOGIN(R.string.login), REGISTER(R.string.register), RESET(R.string.reset_password)
@@ -26,17 +30,20 @@ data class SessionState(
     val form: AuthForm = AuthForm.LOGIN,
     val tab: LedgerTab = LedgerTab.HOME,
     val busy: Boolean = false,
-    val message: Int? = null
+    val message: Int? = null,
+    val ledger: LedgerState = LedgerState.Loading
 )
 
 class SessionViewModel(app: Application) : AndroidViewModel(app) {
     private val auth = FirebaseApp.getApps(app)
         .find { it.name == FirebaseApp.DEFAULT_APP_NAME }?.let { FirebaseAuth.getInstance(it) }
     val configured = auth != null
-    private val current = MutableLiveData(SessionState())
-    val state: LiveData<SessionState> = current
-    private val screen get() = checkNotNull(current.value)
+    private val current = MutableStateFlow(SessionState())
+    val state = current.asStateFlow()
+    private val screen get() = current.value
     private var generation = 0L
+    private val expenses by lazy { ExpenseRepository(FirebaseFirestore.getInstance()) }
+    private var ledgerJob: Job? = null
 
     // Only in memory. Credentials are never written to the saved activity bundle.
     var formEmail = ""
@@ -54,10 +61,32 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     private fun syncUser(service: FirebaseAuth) {
         val user = service.currentUser
         if (user?.uid == screen.uid) return
+        ledgerJob?.cancel()
         generation++
         formEmail = ""
         formPassword = ""
         current.value = SessionState(uid = user?.uid, email = user?.email)
+        if (user != null) observeLedger(user.uid)
+    }
+
+    private fun observeLedger(uid: String) {
+        ledgerJob = viewModelScope.launch {
+            expenses.observe(uid)
+                .catch {
+                    if (screen.uid == uid) current.value = screen.copy(ledger = LedgerState.ReadError)
+                }
+                .collect {
+                    if (screen.uid == uid) current.value = screen.copy(ledger = it)
+                }
+        }
+    }
+
+    fun retryLedger() {
+        val uid = screen.uid ?: return
+        if (screen.ledger != LedgerState.ReadError) return
+        ledgerJob?.cancel()
+        current.value = screen.copy(ledger = LedgerState.Loading)
+        observeLedger(uid)
     }
 
     fun changeForm(form: AuthForm, email: String) {

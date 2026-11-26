@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "test": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"node --test tests/firebase.test.mjs\"",
-    "test:accounts": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"powershell -NoProfile -ExecutionPolicy Bypass -File tools/check_s22.ps1\""
+    "test:accounts": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"powershell -NoProfile -ExecutionPolicy Bypass -File tools/check_s22.ps1\"",
+    "test:ledger": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"powershell -NoProfile -ExecutionPolicy Bypass -File tools/check_s22.ps1 -Ledger\""
   },
   "devDependencies": {
     "firebase": "13.4.0",

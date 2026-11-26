@@ -1,5 +1,5 @@
 # Invoked by Firebase emulators:exec after installing the isolated Android test build.
-param([string]$Serial = $env:ANDROID_SERIAL, [string]$Adb = 'adb')
+param([string]$Serial = $env:ANDROID_SERIAL, [string]$Adb = 'adb', [switch]$Ledger)
 $ErrorActionPreference = 'Stop'
 $package = 'vn.edu.hust.spendnote.authtest'
 $runId = [Guid]::NewGuid().ToString('N')
@@ -15,8 +15,8 @@ function Invoke-Adb([string[]]$Arguments) {
     return $result
 }
 
-function Test-AccountFlow([string]$Method) {
-    $case = "vn.edu.hust.spendnote.AccountFlowTest#$Method"
+function Test-AndroidFlow([string]$Class, [string]$Method) {
+    $case = "vn.edu.hust.spendnote.${Class}#$Method"
     $result = Invoke-Adb @('shell', 'am', 'instrument', '-w', '-e', 'class', $case,
         '-e', 'runId', $runId, "$package.test/androidx.test.runner.AndroidJUnitRunner")
     $result | Write-Output
@@ -37,10 +37,15 @@ try {
         $ports += $port
     }
     Clear-TestApp
-    Test-AccountFlow 'registerSwitchAndReset'
-    Clear-TestApp
-    Test-AccountFlow 'loginOnCleanInstall'
+    if ($Ledger) {
+        Test-AndroidFlow 'LedgerFlowTest' 'cachedEmptyPendingAckAndRollback'
+        Test-AndroidFlow 'LedgerFlowTest' 'orderedHistoryRotationRemoteChangesAndAccountSwitch'
+    } else {
+        Test-AndroidFlow 'AccountFlowTest' 'registerSwitchAndReset'
+        Clear-TestApp
+        Test-AndroidFlow 'AccountFlowTest' 'loginOnCleanInstall'
+    }
 } finally {
     foreach ($port in $ports) { Invoke-Adb @('reverse', '--remove', $port) }
 }
-Test-AccountFlow 'reopenOffline'
+if (!$Ledger) { Test-AndroidFlow 'AccountFlowTest' 'reopenOffline' }
