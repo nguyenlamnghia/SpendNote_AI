@@ -8,7 +8,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 
 | Sprint | Mốc bàn giao | Trạng thái | Đạt | Hạn thực tế |
 |---|---|:---:|:---:|---|
-| 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | 🔵 | 0/4 | |
+| 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | 🔵 | 1/4 | |
 | 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | ⬜ | 0/5 | |
 | 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | ⬜ | 0/5 | |
 | 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | ⬜ | 0/5 | |
@@ -18,7 +18,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 
 | Mã | Việc và kết quả chính cần lưu | Trạng thái | Bằng chứng / vướng mắc |
 |---|---|:---:|---|
-| S1.1 | AVD, mic, app Kotlin trống, bộ WAV cho PoC | 🔵 | Branch `sprint/s1.1-android-setup`. Đã biên dịch màn chính và màn thu debug bằng SDK cục bộ, kiểm tra chữ ký APK. Còn xác nhận build Gradle, mở app trên AVD và nghe sáu WAV thu qua mic. [Hướng dẫn thu](../datasets/audio_samples/README.md) |
+| S1.1 | AVD, mic, app Kotlin trống, bộ WAV cho PoC | ✅ | 26/11/2026 · AVD Pixel_7 API 37 x86_64 chạy màn thu debug. SHA-256 của APK trên AVD khớp bản Gradle. Người dùng đã thu đủ 6 câu. Cả 6 WAV trong repo khớp từng byte với file trên AVD, mỗi file 8 giây, PCM 16-bit mono 16 kHz, có tín hiệu và không chạm biên biên độ. Nội dung phiên âm sẽ được đối chiếu ở S1.2. [Bộ WAV PoC](../datasets/audio_samples/) |
 | S1.2 | PoC STT mở lần đầu offline, kết quả bản chép lời, độ trễ, phiên bản model và ABI | ⬜ | |
 | S1.3 | Rà lại [DESIGN.md](DESIGN.md) sau PoC: sáu màn hình, điều hướng, bảng ID, hai mẫu document và bản nháp Rules | ⬜ | |
 | S1.4 | 8 danh mục, dataset phân nhóm, 25 câu chuẩn (gồm tám ví dụ tiền/ngày trong DESIGN.md) và 8 bản ghi giữ riêng | ⬜ | |
@@ -46,8 +46,8 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | Thành phần | Dự kiến | Thông số đã kiểm tra |
 |---|---|---|
 | Máy phát triển | Windows, AMD Ryzen 7 5700 | |
-| AVD A / thiết bị B | Pixel 7 API 33/34 x86_64, AVD thứ hai hoặc máy Android thật | WHPX dùng được. Máy có Medium Phone API 37 x86_64 (2 GB). Đã khởi động tiến trình thử riêng với image API 37 x86_64, RAM 4096 MB. ADB trong sandbox lỗi tạo thư mục hồ sơ, chưa kiểm tra màn hình/mic. Image API 33/34 chưa cài. |
-| Android Studio / AGP / Kotlin / Android SDK | Ghi phiên bản khi tạo app | Android Studio build AI-262.10968.63.2622.16975389, SDK ở D:\Android\Sdk, Build Tools 36.0.0, JDK 21. Project cấu hình AGP 9.3.0 (Kotlin tích hợp), Gradle wrapper 9.5.0, compileSdk 37, targetSdk 34. Gradle trong sandbox chưa tải được AGP. |
+| AVD A / thiết bị B | Pixel 7 API 33/34 x86_64, AVD thứ hai hoặc máy Android thật | S1.1 chạy trên Pixel_7 API 37 x86_64 với WHPX. Android báo MemTotal 4.006.188 kB. ADB xác nhận PocRecorderActivity ở foreground và đọc được sáu bản thu. |
+| Android Studio / AGP / Kotlin / Android SDK | Ghi phiên bản khi tạo app | Android Studio build AI-262.10968.63.2622.16975389, SDK ở D:\Android\Sdk, Build Tools 36.0.0. AGP 9.3.0 (Kotlin tích hợp), Gradle 9.5.0, compileSdk 37, targetSdk 34. Đã đối chiếu app/build/intermediates/apk/debug/app-debug.apk với APK cài trên máy ảo bằng SHA-256. |
 | STT / classifier | Tên và phiên bản engine, model, kích thước assets, ABI đã chạy | |
 | Firebase | Spark, Email/Password, Firestore Standard, phiên bản Android SDK và Rules | |
 
