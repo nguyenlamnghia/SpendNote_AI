@@ -152,56 +152,13 @@ Ví dụ giao dịch tại `users/{uid}/transactions/5bef2cab-2634-4a94-bd4f-e43
 }
 ```
 
-## Bản nháp Firestore Security Rules cho S2.1
+## Firestore Security Rules
 
-Quyền đọc/xóa phụ thuộc chủ sổ. Khi tạo hoặc sửa, Rules kiểm tra toàn bộ document sau ghi. Riêng khi sửa giao dịch, tập trường thay đổi chỉ gồm tiền, mô tả, danh mục, ngày chi và thời điểm cập nhật. Điều này giữ nguyên nguồn ghi và thời điểm tạo. Dấu thời gian cập nhật phải bằng thời gian server nhận yêu cầu, kể cả với khoản được gửi sau một quãng offline. Android kiểm tra ngày lịch hợp lệ bằng LocalDate; Rules bên dưới kiểm tra định dạng và khoảng tháng/ngày. [Kiểm soát trường thay đổi](https://firebase.google.com/docs/firestore/security/rules-fields) · [request.time](https://firebase.google.com/docs/reference/rules/rules.firestore.Request)
+Quyền đọc/xóa phụ thuộc chủ sổ. Khi tạo hoặc sửa, Rules kiểm tra toàn bộ document sau ghi. Riêng khi sửa giao dịch, tập trường thay đổi chỉ gồm tiền, mô tả, danh mục, ngày chi và thời điểm cập nhật. Điều này giữ nguyên nguồn ghi và thời điểm tạo. Dấu thời gian cập nhật phải bằng thời gian server nhận yêu cầu, kể cả với khoản được gửi sau một quãng offline. Android kiểm tra ngày lịch hợp lệ bằng LocalDate. Rules kiểm tra định dạng và khoảng tháng/ngày. [Kiểm soát trường thay đổi](https://firebase.google.com/docs/firestore/security/rules-fields) · [request.time](https://firebase.google.com/docs/reference/rules/rules.firestore.Request)
 
-```text
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    function owner(uid) {
-      return request.auth != null && request.auth.uid == uid;
-    }
+Firebase CLI dùng cùng một [tệp Rules](../firestore.rules) để chạy emulator và triển khai cloud. [Bộ kiểm thử S2.1](../tests/firebase.test.mjs) tạo hai tài khoản Email/Password, một phiên khách và một phiên thứ hai cùng uid để đối chiếu dữ liệu sau đồng bộ.
 
-    function validTransaction(d) {
-      let fields = ['amountVnd', 'description', 'categoryId', 'expenseDate',
-                    'inputSource', 'createdAt', 'updatedAt'];
-      return d.keys().hasAll(fields) && d.keys().hasOnly(fields)
-          && d.amountVnd is int && d.amountVnd > 0
-          && d.description is string
-          && d.categoryId in ['food', 'transport', 'shopping', 'education',
-                              'health', 'entertainment', 'housing', 'other']
-          && d.expenseDate is string
-          && d.expenseDate.matches('[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])')
-          && d.inputSource in ['voice', 'manual']
-          && d.createdAt is timestamp && d.updatedAt == request.time;
-    }
-
-    match /users/{uid}/transactions/{id} {
-      allow read, delete: if owner(uid);
-      allow create: if owner(uid)
-          && id.matches('[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}')
-          && validTransaction(request.resource.data);
-      allow update: if owner(uid) && validTransaction(request.resource.data)
-          && request.resource.data.diff(resource.data).affectedKeys()
-              .hasOnly(['amountVnd', 'description', 'categoryId', 'expenseDate', 'updatedAt']);
-    }
-
-    match /users/{uid}/budgets/{month} {
-      allow read, delete: if owner(uid);
-      allow create, update: if owner(uid)
-          && month.matches('[0-9]{4}-(0[1-9]|1[0-2])')
-          && request.resource.data.keys().hasAll(['limitVnd', 'updatedAt'])
-          && request.resource.data.keys().hasOnly(['limitVnd', 'updatedAt'])
-          && request.resource.data.limitVnd is int && request.resource.data.limitVnd > 0
-          && request.resource.data.updatedAt == request.time;
-    }
-  }
-}
-```
-
-### Ca nghiệm thu Rules dự kiến ở S2.1
+### Ca nghiệm thu Rules ở S2.1
 
 | Yêu cầu | Kết quả mong đợi |
 |---|---|
