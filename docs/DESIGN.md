@@ -1,6 +1,14 @@
 # SpendNote AI — Quyết định thiết kế v1.0
 
-Các quyết định dưới đây dùng để triển khai và kiểm thử. Sơ đồ tổng thể và UC1–UC7 nằm trong [ROADMAP.md](ROADMAP.md). S1.3 đối chiếu luồng ghi âm và xem lại với kết quả PoC. Bản nháp Rules ở cuối tài liệu được thử trên Emulator Suite tại S2.1.
+S1.3 chốt thiết kế ngày 26/11/2026 sau PoC nhận dạng giọng nói. Các luồng dưới đây là đặc tả cho Sprint 2–4. Kết quả chạy Android hiện có ở [báo cáo S1.2](AI_REPORT.md), các tình huống UC1–UC7 ở [lộ trình](ROADMAP.md).
+
+## Quyết định từ PoC giọng nói
+
+| Quan sát trên Pixel_7 API 37 x86_64, chế độ máy bay | Quyết định cho luồng ghi chi |
+|---|---|
+| Nạp recognizer lần đầu mất 15.675 ms. Khi dùng lại recognizer, lượt giải mã thứ hai trung bình 491 ms cho mỗi WAV dài 8 giây. [Hai lượt chạy trên sáu WAV](evidence/s1.2/s12-wav-1795694574278.json) | S3.1 dùng Sherpa-ONNX 1.12.35 với Zipformer vi 30M int8 cục bộ. Khi người dùng chọn mic và đã cấp quyền, nạp model ngoài luồng UI, hiện “Đang chuẩn bị giọng nói” và cho phép chuyển sang nhập tay. Dùng lại recognizer cho các lượt thu tiếp theo trong cùng phiên. |
+| Một lượt mic mất 11.687 ms từ dừng thu đến có chữ, gồm 9.971 ms nạp recognizer mới và 694 ms giải mã. [Lượt thu mic](evidence/s1.2/s12-mic-1795695109703.json) | Sau khi dừng, hiện “Đang nhận dạng” và khóa nút thu lặp. Ở S3.1 đo lại từ lúc dừng đến có chữ cho cả lượt đầu và lượt dùng lại model. |
+| Cả 7 cụm tiền đúng trên 6 WAV của một người. Câu hai khoản được chép liền, với “đổ xăng” thành “đổ sang”. Parser và classifier thuộc Sprint 3. [Đối chiếu từng câu](AI_REPORT.md) | Parser cần xử lý cả câu thiếu dấu phân cách. Màn xem lại giữ nguyên câu nhận được để đối chiếu với từng thẻ. Người dùng sửa được mô tả “đổ sang”, chọn lại Di chuyển và kiểm tra 60.000 đ trước khi lưu. |
 
 ## Nhắc ghi chi tiêu cuối ngày
 
@@ -52,8 +60,9 @@ Khi bắt đầu đăng xuất, khóa ghi mới và gọi `waitForPendingWrites(
 ```mermaid
 flowchart TD
     Start{"Có phiên đăng nhập?"} -->|Chưa| Auth["Đăng nhập"]
-    Start -->|Có| Tabs["Sổ cá nhân · bốn tab"]
-    Auth -->|Thành công| Tabs
+    Start -->|Có| Home
+    Auth -->|Thành công| Home
+    Tabs["Thanh điều hướng sổ"]
     Tabs --- Home["Trang chủ"]
     Tabs --- History["Lịch sử"]
     Tabs --- Stats["Thống kê"]
@@ -66,13 +75,43 @@ flowchart TD
 | Màn | Thành phần và hành vi |
 |---|---|
 | Đăng nhập | Email, mật khẩu, đăng ký và quên mật khẩu. Khóa nút gửi khi yêu cầu đang chạy. Sai thông tin hoặc mất mạng thì giữ form và hiện lý do có thể xử lý. Khi đổi phiên, xóa ngăn xếp điều hướng của sổ cũ. |
-| Trang chủ | Tổng hôm nay, các khoản gần nhất, nút mic và nhập tay. Khi ghi âm hiện nút dừng. Khi suy luận hiện trạng thái xử lý. Kết quả rỗng hoặc từ chối mic cho phép thử lại hay nhập tay. |
-| Xem lại bản nháp | Hiện câu gốc nếu nhập giọng nói và các thẻ theo thứ tự phát hiện. Sửa/bỏ từng thẻ. Cho lưu khi còn ít nhất một thẻ và các trường hợp lệ. Sau khi batch vào hàng đợi cục bộ, về Trang chủ để thấy khoản chờ gửi. Hủy bỏ các thẻ nháp. |
+| Trang chủ | Tổng hôm nay, các khoản gần nhất, nút mic và nhập tay. Luồng mic đi qua xin quyền, chuẩn bị model, thu (hiện nút Dừng), nhận dạng, rồi mở bản nháp khi có chữ. Nếu thiếu quyền, lỗi model hoặc kết quả rỗng, hiện lý do cùng lựa chọn thử lại hoặc nhập tay. Nhập tay mở một thẻ trống ngay. Khi người dùng đã chuyển sang nhập tay, bỏ qua kết quả mic đến muộn. |
+| Xem lại bản nháp | Hiện câu nhận được và các thẻ theo thứ tự nói. Sửa tiền, mô tả, ngày, danh mục hoặc bỏ từng thẻ. Xoay màn hình giữ nội dung, thứ tự và UUID. Bật **Lưu tất cả** khi còn thẻ, từng số tiền là số nguyên VND dương, ngày và danh mục hợp lệ, các trường mơ hồ đã được xác nhận. Chạm Lưu khóa nút để tránh gửi lặp. Về Trang chủ khi snapshot cục bộ phản ánh cả nhóm. Hủy hoặc Quay lại bỏ bản nháp và giữ nguyên tổng chi. |
 | Lịch sử | Danh sách nhóm theo ngày, tìm mô tả và lọc tháng/danh mục. Chạm dòng mở form sửa hoặc xác nhận xóa. Xóa bộ lọc nếu truy vấn không có kết quả. |
 | Thống kê | Bộ chọn tháng, tổng, phân bổ danh mục và ngân sách. Tháng trống hiện tổng 0 khi dữ liệu đã xác nhận đầy đủ. Có thể đặt ngân sách từ màn này. |
 | Tài khoản | Email phiên hiện tại, trạng thái đồng bộ, công tắc nhắc và đăng xuất. Khi còn ghi chờ, cho phép hủy chờ để dùng tiếp sổ. |
 
-Trang chủ, Lịch sử và Thống kê hiển thị đang tải cho tới snapshot đầu. Nếu snapshot đến từ cache, hiển thị “Dữ liệu trên máy”; cache trống khi offline hiện “Chưa có dữ liệu trên máy”. Snapshot đã xác nhận từ server mới đủ căn cứ kết luận sổ trống. Khoản có ghi chờ mang nhãn “Chờ đồng bộ”. Nếu server từ chối, báo lỗi thao tác và phản ánh dữ liệu đã hoàn nguyên vào danh sách và tổng tiền.
+Trang chủ, Lịch sử và Thống kê hiển thị đang tải cho tới snapshot đầu. Listener nhận cả thay đổi metadata. Nếu `isFromCache` bật, hiển thị “Dữ liệu trên máy”. Cache trống khi offline hiện “Chưa có dữ liệu trên máy”. Chỉ kết luận sổ trống khi snapshot từ server, hết ghi chờ và danh sách rỗng. Khoản có `hasPendingWrites` mang nhãn “Chờ đồng bộ”. [Metadata trên Android](https://firebase.google.com/docs/reference/android/com/google/firebase/firestore/SnapshotMetadata)
+
+### Từ một câu nói trên máy A đến sổ trên máy B
+
+Hai máy đăng nhập cùng uid. Ví dụ sau dùng câu phở/xăng của PoC và số tiền người dùng đã xác nhận. Âm thanh, câu STT và gợi ý trung gian chỉ được xử lý trên A.
+
+```mermaid
+sequenceDiagram
+    participant A as Trang chủ A
+    participant AI as STT, parser và classifier trên A
+    participant D as Xem lại trên A
+    participant SDK as Repository và SDK trên A
+    participant F as Firestore và Rules
+    participant B as Sổ trên B
+    A->>AI: Âm thanh mono 16 kHz
+    AI->>D: Câu STT và hai thẻ gợi ý theo thứ tự nói
+    D->>SDK: Lưu hai khoản đã duyệt, 45.000 và 60.000 đ, mỗi khoản một UUID
+    SDK-->>A: Snapshot cục bộ, tổng tăng 105.000 đ khi A offline
+    SDK->>F: A có mạng, gửi một batch gồm hai document theo uid
+    alt Rules chấp nhận cả batch
+        F-->>SDK: Xác nhận ghi và trả timestamp server
+        SDK-->>A: Snapshot hết ghi chờ
+        F-->>B: Listener của B đang online nhận hai khoản, tổng tăng 105.000 đ
+    else Một khoản sai Rules
+        F-->>SDK: Từ chối cả batch
+        SDK-->>A: Hoàn nguyên hai khoản và tổng, báo lỗi để người dùng sửa
+        Note over B: Sổ trên B giữ nguyên
+    end
+```
+
+Nếu B sửa số tiền sau đồng bộ, repository gửi `update` các trường đổi cùng `updatedAt`. Listener trên A nhận giá trị mới và tính lại tổng. Nếu khoản đã bị xóa trước lúc server nhận yêu cầu sửa, báo khoản đã bị xóa. [Ghi theo batch](https://firebase.google.com/docs/firestore/manage-data/transactions) · [Lắng nghe snapshot](https://firebase.google.com/docs/firestore/query-data/listen)
 
 ## ID dùng chung và ví dụ document
 
@@ -83,7 +122,14 @@ Trang chủ, Lịch sử và Thống kê hiển thị đang tải cho tới snap
 | health | Sức khỏe | entertainment | Giải trí |
 | housing | Nhà ở | other | Khác |
 
-Kotlin, dataset Python và Rules cùng dùng các ID này. Khi xuất model, lưu thứ tự lớp trong labels.txt để Android ánh xạ đúng chỉ số đầu ra. `inputSource` nhận `voice` hoặc `manual` trong v1.0. Tên `ocr` dành cho E1 và chỉ mở trong Rules khi triển khai tính năng đó.
+Kotlin, dataset Python và Rules cùng dùng tám ID này. Khi xuất model, ghi các ID vào `labels.txt` theo đúng thứ tự lớp đầu ra. Android tra ID bằng chỉ số lớp rồi mới đổi sang nhãn tiếng Việt.
+
+| `inputSource` | Khi gán cho thẻ |
+|---|---|
+| `voice` | Thẻ sinh từ câu STT. Sửa mô tả, tiền hoặc danh mục vẫn giữ nguồn này. |
+| `manual` | Người dùng chọn Nhập tay, kể cả sau khi từ chối quyền mic. |
+
+Tên `ocr` dành cho E1. Rules v1.0 chỉ chấp nhận hai giá trị trong bảng.
 
 Ví dụ giao dịch tại `users/{uid}/transactions/5bef2cab-2634-4a94-bd4f-e43e333ee117` và ngân sách tại `users/{uid}/budgets/2026-11`. Hai mẫu JSON biểu diễn timestamp bằng ISO 8601 cho dễ đọc. Khi ghi bằng SDK, `createdAt` dùng Timestamp từ thiết bị và `updatedAt` dùng `FieldValue.serverTimestamp()`. Riêng `expenseDate` là chuỗi ngày địa phương.
 
@@ -134,7 +180,9 @@ service cloud.firestore {
 
     match /users/{uid}/transactions/{id} {
       allow read, delete: if owner(uid);
-      allow create: if owner(uid) && validTransaction(request.resource.data);
+      allow create: if owner(uid)
+          && id.matches('[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}')
+          && validTransaction(request.resource.data);
       allow update: if owner(uid) && validTransaction(request.resource.data)
           && request.resource.data.diff(resource.data).affectedKeys()
               .hasOnly(['amountVnd', 'description', 'categoryId', 'expenseDate', 'updatedAt']);
@@ -144,6 +192,7 @@ service cloud.firestore {
       allow read, delete: if owner(uid);
       allow create, update: if owner(uid)
           && month.matches('[0-9]{4}-(0[1-9]|1[0-2])')
+          && request.resource.data.keys().hasAll(['limitVnd', 'updatedAt'])
           && request.resource.data.keys().hasOnly(['limitVnd', 'updatedAt'])
           && request.resource.data.limitVnd is int && request.resource.data.limitVnd > 0
           && request.resource.data.updatedAt == request.time;
@@ -152,4 +201,13 @@ service cloud.firestore {
 }
 ```
 
-**Nghiệm thu trên Emulator Suite.** Thử tạo/đọc/sửa/xóa giao dịch và ngân sách của chủ sổ. Kiểm tra khách và tài khoản khác bị từ chối trên cả hai đường dẫn. Thử sửa mô tả kèm server timestamp, đổi createdAt/inputSource, giữ updatedAt cũ, thiếu trường, thêm trường, số tiền âm, nguồn ocr, ngân sách sai tháng và batch có một khoản sai. Chỉ trường hợp sửa hợp lệ được chấp nhận trong nhóm thử sửa này.
+### Ca nghiệm thu Rules dự kiến ở S2.1
+
+| Yêu cầu | Kết quả mong đợi |
+|---|---|
+| Chủ sổ tạo hai document mẫu bằng kiểu SDK, đọc từng document, liệt kê collection theo uid, sửa mô tả hoặc hạn mức kèm server timestamp, rồi xóa | Cho phép từng thao tác. |
+| Khách chưa đăng nhập hoặc tài khoản B đọc, liệt kê, tạo, sửa hay xóa trong hai collection của A | Từ chối từng thao tác. |
+| Tạo giao dịch với ID sai UUID v4, thiếu/thừa trường, tiền 0/âm/số lẻ, ngày sai định dạng, danh mục lạ, hoặc nguồn `ocr` | Từ chối từng biến thể. |
+| Chủ sổ sửa `createdAt`, đổi `inputSource` hoặc giữ `updatedAt` cũ, thử riêng từng ca khi online và khi gửi lại từ hàng đợi offline | Server từ chối. Máy A hoàn nguyên sau khi nhận kết quả. |
+| Ghi ngân sách tháng `2026-13`, hạn mức 0, thiếu `limitVnd`, thừa trường hoặc dùng timestamp cũ | Từ chối từng biến thể. |
+| A lưu hai khoản offline, một khoản sai danh mục, sau đó kết nối lại | Server từ chối cả batch. Tổng trên A trở về giá trị ban đầu, B giữ nguyên sổ. |
