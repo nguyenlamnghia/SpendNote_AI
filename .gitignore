@@ -5,3 +5,7 @@
 local.properties
 /local-poc/
 *.iml
+/node_modules/
+/.firebase/
+/*-debug.log*
+/app/google-services.json

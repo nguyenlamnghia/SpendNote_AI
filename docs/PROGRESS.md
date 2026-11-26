@@ -1,4 +1,4 @@
-﻿# SpendNote AI — Theo dõi tiến độ và bằng chứng bảo vệ
+# SpendNote AI — Theo dõi tiến độ và bằng chứng bảo vệ
 
 Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). Bốn đến năm tuần là thời gian ước lượng, ngày bảo vệ chờ thông báo của giảng viên. Mỗi đầu việc Sx.y bắt đầu trên một branch riêng. Sau khi đạt tiêu chí nghiệm thu, merge branch đó vào main rồi mới tách branch cho đầu việc tiếp theo.
 
@@ -9,7 +9,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | Sprint | Mốc bàn giao | Trạng thái | Đạt | Hạn thực tế |
 |---|---|:---:|:---:|---|
 | 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | ✅ | 4/4 | |
-| 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | ⬜ | 0/5 | |
+| 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | 🔵 | 1/5 | |
 | 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | ⬜ | 0/5 | |
 | 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | ⬜ | 0/5 | |
 | E1 | OCR hóa đơn sau v1.0, tùy chọn | ⬜ | 0/3 | |
@@ -22,7 +22,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | S1.2 | PoC STT mở lần đầu offline, kết quả bản chép lời, độ trễ, phiên bản model và ABI | ✅ | Đã build và chạy trên Pixel_7 x86_64 ở chế độ máy bay. Sáu WAV, hai lượt, 7/7 cụm tiền đúng. Model load 15.675 ms, lượt decode thứ hai trung bình 491 ms. Mic offline đúng câu phở 45 nghìn, 694 ms giải mã và 11.687 ms từ dừng thu đến có chữ. [Báo cáo PoC](AI_REPORT.md) |
 | S1.3 | Rà lại [DESIGN.md](DESIGN.md) sau PoC: sáu màn hình, điều hướng, bảng ID, hai mẫu document và bản nháp Rules | ✅ | 26/11/2026 · Đã đối chiếu độ trễ và lỗi “đổ sang” với luồng mic và xem lại. Thiết kế mô tả đường đi của hai khoản từ A đến B, gồm cả trường hợp server từ chối. Đã rà tám ID danh mục, hai nguồn nhập, mẫu giao dịch/ngân sách và các ca Rules dành cho S2.1. [Thiết kế sau PoC](DESIGN.md#quyết-định-từ-poc-giọng-nói) |
 | S1.4 | 8 danh mục, dataset phân nhóm, 25 câu chuẩn (gồm tám ví dụ tiền/ngày trong DESIGN.md) và 8 bản ghi giữ riêng | ✅ | 26/11/2026 · Đã kiểm tra 800 mô tả thuộc 200 nhóm (544 train, 128 val, 128 test), cân bằng cả 8 danh mục. Đủ 25 câu parser và tám ví dụ thiết kế. Đã thu trên Windows 8 WAV mới, PCM 16-bit mono 16 kHz, dài 4,00–5,73 giây. Cả 8 có tín hiệu, dữ liệu PCM riêng biệt và khác 6 bản PoC. Dành bộ WAV và đáp án cho S3.5. [Bộ dữ liệu và cách chấm](../datasets/README.md) · [Bản thu và đáp án](../datasets/holdout/) |
-| S2.1 | Firebase Spark, Auth, Firestore và test Rules cho giao dịch/ngân sách, trường bất biến và timestamp server | ⬜ | |
+| S2.1 | Firebase Spark, Auth, Firestore và test Rules cho giao dịch/ngân sách, trường bất biến và timestamp server | ✅ | 26/11/2026 · Project Spark `spendnote-ai-hust-261126` có `billingEnabled=false`. Đã xác minh Email/Password và Firestore Native Standard `(default)` ở Singapore (`asia-southeast1`). Rules đang phát hành khớp với repo, ruleset `6b486a62-c3c0-4502-8605-6fd53f844b05`. 57/57 kiểm thử đạt trên Auth và Firestore Emulator. Cả Debug và Release đã build với đúng project ID và Android app ID. [Firebase Console](https://console.firebase.google.com/project/spendnote-ai-hust-261126/overview) · [Rules](../firestore.rules) · [Kiểm thử](../tests/firebase.test.mjs) |
 | S2.2 | Đăng ký, đăng nhập, đặt lại mật khẩu, đăng xuất và đổi tài khoản | ⬜ | |
 | S2.3 | Repository theo uid, snapshot, metadata, ViewModel, danh sách nhóm theo ngày | ⬜ | |
 | S2.4 | CRUD offline, UUID v4 giữ qua retry, createdAt bất biến và thứ tự ổn định trong ngày | ⬜ | |
@@ -49,7 +49,15 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | AVD A / thiết bị B | Pixel 7 API 33/34 x86_64, AVD thứ hai hoặc máy Android thật | S1.1 chạy trên Pixel_7 API 37 x86_64 với WHPX. Android báo MemTotal 4.006.188 kB. ADB xác nhận PocRecorderActivity ở foreground và đọc được sáu bản thu. |
 | Android Studio / AGP / Kotlin / Android SDK | Ghi phiên bản khi tạo app | Android Studio build AI-262.10968.63.2622.16975389, SDK ở D:\Android\Sdk, Build Tools 36.0.0. AGP 9.3.0 (Kotlin tích hợp), Gradle 9.5.0, compileSdk 37, targetSdk 34. Đã đối chiếu app/build/intermediates/apk/debug/app-debug.apk với APK cài trên máy ảo bằng SHA-256. |
 | STT / classifier | Tên và phiên bản engine, model, kích thước assets, ABI đã chạy | |
-| Firebase | Spark, Email/Password, Firestore Standard, phiên bản Android SDK và Rules | |
+| Firebase | Spark, Email/Password, Firestore Standard, phiên bản Android SDK và Rules | Emulator Suite trên Windows, Node 24.14.1, JDK 21, Firebase CLI 15.37.0, Firestore Emulator 1.22.0 Standard, SDK JavaScript 13.4.0. Android BoM 34.14.0 (Auth 24.1.0, Firestore 26.3.0) build được với Kotlin tích hợp của AGP 9.3.0. |
+
+**Chạy lại S2.1.** Từ gốc repo chạy `npm ci` rồi `npm test` (trên PowerShell có thể dùng `npm.cmd`). CLI khởi động hai emulator cho project `demo-spendnote`, chạy kiểm thử rồi tắt. Bộ thử đăng ký hai tài khoản Email/Password, đăng nhập lại cùng uid ở client thứ hai, kiểm tra cả quyền của khách. Với batch hai khoản 45.000 và 60.000 đ, client thứ hai thấy tổng tăng 105.000 đ sau khi server chấp nhận. Một danh mục sai khiến cả hai khoản bị hoàn nguyên. [Cấu hình emulator](../firebase.json) · [Kịch bản](../tests/firebase.test.mjs)
+
+**Kết nối Android trên máy phát triển mới.** Sau `npm ci` và đăng nhập bằng tài khoản có quyền đọc cấu hình project, chạy lệnh dưới đây tại gốc repo để lấy cấu hình cho package `vn.edu.hust.spendnote`. Gradle đọc `app/google-services.json` khi build.
+
+```powershell
+.\node_modules\.bin\firebase.cmd apps:sdkconfig ANDROID 1:422769651875:android:32d0f4bce15a5613230f16 --project spendnote-ai-hust-261126 --out app/google-services.json
+```
 
 ## Nghiệm thu sản phẩm
 
