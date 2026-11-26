@@ -3,8 +3,10 @@ plugins {
     id("com.google.gms.google-services") apply false
 }
 
+val localAuthTest = providers.gradleProperty("localAuthTest").orNull == "true"
+
 // The offline speech PoC also builds on machines without a Firebase project.
-if (file("google-services.json").isFile) {
+if (!localAuthTest && file("google-services.json").isFile) {
     apply(plugin = "com.google.gms.google-services")
 }
 
@@ -18,15 +20,31 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "0.1-dev"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    sourceSets["debug"].assets.srcDirs(rootProject.file("local-poc/assets"), rootProject.file("datasets/audio_samples"))
+    buildFeatures.viewBinding = true
+    if (localAuthTest) {
+        buildTypes.getByName("debug").applicationIdSuffix = ".authtest"
+        sourceSets["debug"].setRoot("src/localAuthTest")
+        sourceSets["debug"].kotlin.setSrcDirs(listOf("src/localAuthTest/java"))
+    } else {
+        sourceSets["debug"].assets.srcDirs(rootProject.file("local-poc/assets"), rootProject.file("datasets/audio_samples"))
+    }
     packaging.jniLibs.excludes += setOf("lib/x86/**", "lib/armeabi-v7a/**")
 }
 
+androidComponents.beforeVariants(androidComponents.selector().withBuildType("release")) {
+    if (localAuthTest) it.enable = false
+}
+
 dependencies {
+    implementation("androidx.activity:activity-ktx:1.10.1")
+    implementation("androidx.lifecycle:lifecycle-livedata-core:2.8.7")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.test:runner:1.6.2")
     implementation(platform("com.google.firebase:firebase-bom:34.14.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
-    debugImplementation(files(rootProject.file("local-poc/sherpa-onnx-1.12.35.aar")))
+    if (!localAuthTest) debugImplementation(files(rootProject.file("local-poc/sherpa-onnx-1.12.35.aar")))
 }

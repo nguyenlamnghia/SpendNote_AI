@@ -2,7 +2,8 @@
   "name": "spendnote-firebase-tests",
   "private": true,
   "scripts": {
-    "test": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"node --test tests/firebase.test.mjs\""
+    "test": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"node --test tests/firebase.test.mjs\"",
+    "test:accounts": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"powershell -NoProfile -ExecutionPolicy Bypass -File tools/check_s22.ps1\""
   },
   "devDependencies": {
     "firebase": "13.4.0",

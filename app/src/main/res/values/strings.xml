@@ -1,3 +1,34 @@
 <resources>
     <string name="app_name">SpendNote AI</string>
+    <string name="login">Đăng nhập</string>
+    <string name="register">Đăng ký</string>
+    <string name="reset_password">Đặt lại mật khẩu</string>
+    <string name="forgot_password">Quên mật khẩu?</string>
+    <string name="send_reset">Gửi liên kết</string>
+    <string name="back_to_login">Quay lại đăng nhập</string>
+    <string name="email">Email</string>
+    <string name="password">Mật khẩu</string>
+    <string name="register_hint">Dùng ít nhất 6 ký tự cho mật khẩu.</string>
+    <string name="reset_hint">Nhập email của tài khoản để nhận liên kết đặt lại mật khẩu.</string>
+    <string name="reset_sent">Nếu email đã đăng ký, bạn sẽ nhận được liên kết đặt lại mật khẩu. Hãy kiểm tra cả thư rác.</string>
+    <string name="invalid_email">Nhập một địa chỉ email hợp lệ.</string>
+    <string name="enter_password">Nhập mật khẩu để tiếp tục.</string>
+    <string name="weak_password">Dùng mật khẩu mạnh hơn, ít nhất 6 ký tự.</string>
+    <string name="network_error">Chưa kết nối được với Firebase. Kiểm tra mạng rồi thử lại.</string>
+    <string name="too_many_requests">Đã thử quá nhiều lần. Vui lòng thử lại sau.</string>
+    <string name="invalid_login">Email hoặc mật khẩu chưa đúng.</string>
+    <string name="disabled_account">Tài khoản này đã bị vô hiệu hóa.</string>
+    <string name="email_used">Email đã được đăng ký. Hãy đăng nhập hoặc đặt lại mật khẩu.</string>
+    <string name="auth_failed">Yêu cầu chưa thành công. Vui lòng thử lại.</string>
+    <string name="not_configured">Bản cài này chưa có cấu hình Firebase.</string>
+    <string name="home">Trang chủ</string>
+    <string name="history">Lịch sử</string>
+    <string name="stats">Thống kê</string>
+    <string name="account">Tài khoản</string>
+    <string name="ledger">Sổ cá nhân</string>
+    <string name="signed_in_email">Email đăng nhập</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="wait_for_sync">Đang chờ xử lý các thay đổi trước khi đăng xuất…</string>
+    <string name="cancel_wait">Hủy chờ</string>
+    <string name="sync_failed">Chưa thể hoàn tất đồng bộ. Bạn có thể thử đăng xuất lại.</string>
 </resources>
