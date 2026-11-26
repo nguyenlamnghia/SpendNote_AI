@@ -8,7 +8,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 
 | Sprint | Mốc bàn giao | Trạng thái | Đạt | Hạn thực tế |
 |---|---|:---:|:---:|---|
-| 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | 🔵 | 1/4 | |
+| 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | 🔵 | 2/4 | |
 | 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | ⬜ | 0/5 | |
 | 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | ⬜ | 0/5 | |
 | 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | ⬜ | 0/5 | |
@@ -19,7 +19,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | Mã | Việc và kết quả chính cần lưu | Trạng thái | Bằng chứng / vướng mắc |
 |---|---|:---:|---|
 | S1.1 | AVD, mic, app Kotlin trống, bộ WAV cho PoC | ✅ | 26/11/2026 · AVD Pixel_7 API 37 x86_64 chạy màn thu debug. SHA-256 của APK trên AVD khớp bản Gradle. Người dùng đã thu đủ 6 câu. Cả 6 WAV trong repo khớp từng byte với file trên AVD, mỗi file 8 giây, PCM 16-bit mono 16 kHz, có tín hiệu và không chạm biên biên độ. Nội dung phiên âm sẽ được đối chiếu ở S1.2. [Bộ WAV PoC](../datasets/audio_samples/) |
-| S1.2 | PoC STT mở lần đầu offline, kết quả bản chép lời, độ trễ, phiên bản model và ABI | ⬜ | |
+| S1.2 | PoC STT mở lần đầu offline, kết quả bản chép lời, độ trễ, phiên bản model và ABI | ✅ | Đã build và chạy trên Pixel_7 x86_64 ở chế độ máy bay. Sáu WAV, hai lượt, 7/7 cụm tiền đúng. Model load 15.675 ms, lượt decode thứ hai trung bình 491 ms. Mic offline đúng câu phở 45 nghìn, 694 ms giải mã và 11.687 ms từ dừng thu đến có chữ. [Báo cáo PoC](AI_REPORT.md) |
 | S1.3 | Rà lại [DESIGN.md](DESIGN.md) sau PoC: sáu màn hình, điều hướng, bảng ID, hai mẫu document và bản nháp Rules | ⬜ | |
 | S1.4 | 8 danh mục, dataset phân nhóm, 25 câu chuẩn (gồm tám ví dụ tiền/ngày trong DESIGN.md) và 8 bản ghi giữ riêng | ⬜ | |
 | S2.1 | Firebase Spark, Auth, Firestore và test Rules cho giao dịch/ngân sách, trường bất biến và timestamp server | ⬜ | |
@@ -73,7 +73,7 @@ Dùng hai thiết bị A, B và hai tài khoản thử riêng biệt. Ghi kết 
 | Chỉ số | Cách đo hoặc mục tiêu dự kiến | PoC | MVP | Release |
 |---|---|---|---|---|
 | Kích thước APK, assets và RAM đỉnh | Ghi ABI, kích thước bản cài, RAM khi suy luận | | | |
-| Tải model và độ trễ STT | Tách tải lần đầu với từ lúc dừng ghi đến lúc có chữ. Mốc tham khảo < 2 giây cho câu 5 giây sau khi tải model | | | |
+| Tải model và độ trễ STT | Tách tải lần đầu với từ lúc dừng ghi đến lúc có chữ. Mốc tham khảo < 2 giây cho câu 5 giây sau khi tải model | Pixel_7 API 37: tải lần đầu 15.675 ms. Mic: 11.687 ms từ dừng thu đến có chữ khi nạp mới recognizer, trong đó 694 ms giải mã. | | |
 | Parser | Số câu cho đúng đáp án trên 25 câu, mục tiêu ≥ 23/25 | | | |
 | Classifier | Macro-F1 trên test giữ riêng, mục tiêu ≥ 0,85. Đặt cạnh kết quả baseline từ khóa | | | |
 | Độ trễ parser + classifier | Đo thời gian xử lý từng câu trên AVD, ghi số lần đo | | | |

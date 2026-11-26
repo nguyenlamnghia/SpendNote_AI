@@ -1,0 +1,83 @@
+{
+  "model": "zipformer-vi-30M-int8-2026-02-09",
+  "runtime": "sherpa-onnx-1.12.35",
+  "loadMs": 15675,
+  "abi": "x86_64",
+  "api": 37,
+  "airplaneMode": true,
+  "source": "wav",
+  "results": [
+    {
+      "file": "s11-1-1795692386286.wav",
+      "pass": 1,
+      "decodeMs": 830,
+      "text": " ĂN PHỞ BỐN MƯƠI LĂM NGHÌN"
+    },
+    {
+      "file": "s11-2-1795692421428.wav",
+      "pass": 1,
+      "decodeMs": 799,
+      "text": " MUA HAI LY TRÀ SỮA BẢY MƯƠI NGHÌN"
+    },
+    {
+      "file": "s11-3-1795692436026.wav",
+      "pass": 1,
+      "decodeMs": 608,
+      "text": " ĐỔ XĂNG A CHÍN LĂM SÁU MƯƠI NGÀN"
+    },
+    {
+      "file": "s11-4-1795692450726.wav",
+      "pass": 1,
+      "decodeMs": 625,
+      "text": " HÔM QUA MUA SÁCH MỘT TRĂM HAI MƯƠI NGHÌN"
+    },
+    {
+      "file": "s11-5-1795692481121.wav",
+      "pass": 1,
+      "decodeMs": 825,
+      "text": " SÁNG ĂN PHỞ BỐN MƯƠI LĂM NGHÌN ĐỔ SANG SÁU MƯƠI NGHÌN"
+    },
+    {
+      "file": "s11-6-1795692497411.wav",
+      "pass": 1,
+      "decodeMs": 805,
+      "text": " HÔM KIA TRẢ TIỀN NHÀ MỘT CỦ"
+    },
+    {
+      "file": "s11-1-1795692386286.wav",
+      "pass": 2,
+      "decodeMs": 504,
+      "text": " ĂN PHỞ BỐN MƯƠI LĂM NGHÌN"
+    },
+    {
+      "file": "s11-2-1795692421428.wav",
+      "pass": 2,
+      "decodeMs": 509,
+      "text": " MUA HAI LY TRÀ SỮA BẢY MƯƠI NGHÌN"
+    },
+    {
+      "file": "s11-3-1795692436026.wav",
+      "pass": 2,
+      "decodeMs": 469,
+      "text": " ĐỔ XĂNG A CHÍN LĂM SÁU MƯƠI NGÀN"
+    },
+    {
+      "file": "s11-4-1795692450726.wav",
+      "pass": 2,
+      "decodeMs": 487,
+      "text": " HÔM QUA MUA SÁCH MỘT TRĂM HAI MƯƠI NGHÌN"
+    },
+    {
+      "file": "s11-5-1795692481121.wav",
+      "pass": 2,
+      "decodeMs": 500,
+      "text": " SÁNG ĂN PHỞ BỐN MƯƠI LĂM NGHÌN ĐỔ SANG SÁU MƯƠI NGHÌN"
+    },
+    {
+      "file": "s11-6-1795692497411.wav",
+      "pass": 2,
+      "decodeMs": 479,
+      "text": " HÔM KIA TRẢ TIỀN NHÀ MỘT CỦ"
+    }
+  ]
+}

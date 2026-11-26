@@ -2,6 +2,7 @@ package vn.edu.hust.spendnote
 
 import android.Manifest
 import android.app.Activity
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.AudioFormat
 import android.media.AudioRecord
@@ -32,6 +33,7 @@ class PocRecorderActivity : Activity() {
     private lateinit var status: TextView
     private val recording = AtomicBoolean(false)
     private var worker: Thread? = null
+    private var recordingEndedMs = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,6 +56,10 @@ class PocRecorderActivity : Activity() {
             addView(selector)
             addView(record)
             addView(status)
+            addView(Button(context).apply {
+                text = "Nhận dạng offline 6 WAV"
+                setOnClickListener { startActivity(Intent(context, OfflineSttActivity::class.java)) }
+            })
         })
     }
 
@@ -84,8 +90,14 @@ class PocRecorderActivity : Activity() {
                 if (!isDestroyed) {
                     record.isEnabled = true
                     selector.isEnabled = true
-                    status.text = result.fold({ "Đã lưu ${it.name}. Chọn câu tiếp theo." },
-                        { it.message ?: "Không thu được âm thanh." })
+                    result.onSuccess { file ->
+                        status.text = "Đã lưu ${file.name}."
+                        if (!isFinishing && recording.get()) {
+                            startActivity(Intent(this, OfflineSttActivity::class.java)
+                                .putExtra("wav", file.name)
+                                .putExtra("recordingEndedMs", recordingEndedMs))
+                        }
+                    }.onFailure { status.text = it.message ?: "Không thu được âm thanh." }
                 }
             }
         }.also { it.start() }
@@ -111,6 +123,7 @@ class PocRecorderActivity : Activity() {
                 offset += count
             }
             check(recording.get()) { "Đã hủy bản thu khi rời màn hình." }
+            recordingEndedMs = android.os.SystemClock.elapsedRealtime()
         } finally {
             mic.release()
         }
