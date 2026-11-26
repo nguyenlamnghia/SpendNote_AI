@@ -1,0 +1,191 @@
+{
+  "referenceDate": "2026-03-01",
+  "timeZone": "Asia/Ho_Chi_Minh",
+  "cases": [
+    {
+      "id": "p01",
+      "input": "Mua 2 ly trà sữa 70k",
+      "expected": [
+        {"description":"2 ly trà sữa","amountVnd":70000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p02",
+      "input": "Ăn cơm trưa lúc 12 giờ hết 40 nghìn",
+      "expected": [
+        {"description":"cơm trưa lúc 12 giờ","amountVnd":40000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p03",
+      "input": "Đổ xăng A95 60 nghìn",
+      "expected": [
+        {"description":"xăng A95","amountVnd":60000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p04",
+      "input": "Cà phê hai mươi lăm",
+      "expected": [
+        {"description":"cà phê","amountVnd":null,"expenseDate":"2026-03-01","needsConfirmation":["amountVnd"]}
+      ]
+    },
+    {
+      "id": "p05",
+      "input": "Hôm qua mua sách 120k",
+      "expected": [
+        {"description":"sách","amountVnd":120000,"expenseDate":"2026-02-28","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p06",
+      "input": "Hôm kia ăn lẩu 250 nghìn",
+      "expected": [
+        {"description":"lẩu","amountVnd":250000,"expenseDate":"2026-02-27","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p07",
+      "input": "Hôm qua ăn phở 45k, uống cà phê 30k",
+      "expected": [
+        {"description":"phở","amountVnd":45000,"expenseDate":"2026-02-28","needsConfirmation":[]},
+        {"description":"cà phê","amountVnd":30000,"expenseDate":"2026-02-28","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p08",
+      "input": "Hôm qua ăn phở 45k, hôm nay uống cà phê 30k",
+      "expected": [
+        {"description":"phở","amountVnd":45000,"expenseDate":"2026-02-28","needsConfirmation":[]},
+        {"description":"cà phê","amountVnd":30000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p09",
+      "input": "Trả tiền nhà một củ",
+      "expected": [
+        {"description":"tiền nhà","amountVnd":1000000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p10",
+      "input": "Đổ xăng A chín lăm sáu mươi ngàn",
+      "expected": [
+        {"description":"xăng A chín lăm","amountVnd":60000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p11",
+      "input": "Mua vé triển lãm 85000đ",
+      "expected": [
+        {"description":"vé triển lãm","amountVnd":85000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p12",
+      "input": "Sáng ăn phở bốn mươi lăm nghìn đổ sang sáu mươi nghìn",
+      "expected": [
+        {"description":"phở","amountVnd":45000,"expenseDate":"2026-03-01","needsConfirmation":[]},
+        {"description":"đổ sang","amountVnd":60000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p13",
+      "input": "Mua 3 quả táo hết bốn mươi hai nghìn đồng",
+      "expected": [
+        {"description":"3 quả táo","amountVnd":42000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p14",
+      "input": "Hôm kia mua thuốc ho 35k, hôm qua mua bánh bao 18k",
+      "expected": [
+        {"description":"thuốc ho","amountVnd":35000,"expenseDate":"2026-02-27","needsConfirmation":[]},
+        {"description":"bánh bao","amountVnd":18000,"expenseDate":"2026-02-28","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p15",
+      "input": "Ăn bánh đa",
+      "expected": [
+        {"description":"bánh đa","amountVnd":null,"expenseDate":"2026-03-01","needsConfirmation":["amountVnd"]}
+      ]
+    },
+    {
+      "id": "p16",
+      "input": "Hôm nay uống trà đào ba mươi lăm k",
+      "expected": [
+        {"description":"trà đào","amountVnd":35000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p17",
+      "input": "Mua vé xe tuyến 08 hết bảy nghìn",
+      "expected": [
+        {"description":"vé xe tuyến 08","amountVnd":7000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p18",
+      "input": "Mua sổ 15k, mua bút 8k, mua thước 6k",
+      "expected": [
+        {"description":"sổ","amountVnd":15000,"expenseDate":"2026-03-01","needsConfirmation":[]},
+        {"description":"bút","amountVnd":8000,"expenseDate":"2026-03-01","needsConfirmation":[]},
+        {"description":"thước","amountVnd":6000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p19",
+      "input": "Bữa trưa ba mươi lăm nghìn, trà đá chưa nhớ giá",
+      "expected": [
+        {"description":"bữa trưa","amountVnd":35000,"expenseDate":"2026-03-01","needsConfirmation":[]},
+        {"description":"trà đá","amountVnd":null,"expenseDate":"2026-03-01","needsConfirmation":["amountVnd"]}
+      ]
+    },
+    {
+      "id": "p20",
+      "input": "Tuần trước sửa quạt hết 90 nghìn",
+      "expected": [
+        {"description":"sửa quạt","amountVnd":90000,"expenseDate":null,"needsConfirmation":["expenseDate"]}
+      ]
+    },
+    {
+      "id": "p21",
+      "input": "Trả tiền phòng hai triệu ba trăm nghìn",
+      "expected": [
+        {"description":"tiền phòng","amountVnd":2300000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p22",
+      "input": "Mua cáp USB 3.0 hết 55k",
+      "expected": [
+        {"description":"cáp USB 3.0","amountVnd":55000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p23",
+      "input": "Hôm kia trả phí gửi đồ 10k, mua kẹo 5k, hôm nay đi chợ 90k",
+      "expected": [
+        {"description":"phí gửi đồ","amountVnd":10000,"expenseDate":"2026-02-27","needsConfirmation":[]},
+        {"description":"kẹo","amountVnd":5000,"expenseDate":"2026-02-27","needsConfirmation":[]},
+        {"description":"đi chợ","amountVnd":90000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p24",
+      "input": "Mua hai vé trận đấu hết một trăm nghìn",
+      "expected": [
+        {"description":"hai vé trận đấu","amountVnd":100000,"expenseDate":"2026-03-01","needsConfirmation":[]}
+      ]
+    },
+    {
+      "id": "p25",
+      "input": "Hôm qua lúc 7 giờ mua bánh 12 nghìn, lúc 8 giờ gửi xe 5 nghìn",
+      "expected": [
+        {"description":"bánh lúc 7 giờ","amountVnd":12000,"expenseDate":"2026-02-28","needsConfirmation":[]},
+        {"description":"gửi xe lúc 8 giờ","amountVnd":5000,"expenseDate":"2026-02-28","needsConfirmation":[]}
+      ]
+    }
+  ]
+}

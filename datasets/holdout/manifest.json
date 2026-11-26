@@ -1,0 +1,86 @@
+[
+  {
+    "file": "h01.wav",
+    "prompt": "Một suất bánh cuốn ba mươi hai nghìn.",
+    "expected": [
+      {
+        "categoryId": "food",
+        "amountVnd": 32000
+      }
+    ]
+  },
+  {
+    "file": "h02.wav",
+    "prompt": "Đi phà qua sông mười lăm ngàn.",
+    "expected": [
+      {
+        "categoryId": "transport",
+        "amountVnd": 15000
+      }
+    ]
+  },
+  {
+    "file": "h03.wav",
+    "prompt": "Mua khăn choàng cổ chín mươi nghìn.",
+    "expected": [
+      {
+        "categoryId": "shopping",
+        "amountVnd": 90000
+      }
+    ]
+  },
+  {
+    "file": "h04.wav",
+    "prompt": "Hôm qua đóng phí thi thử tám mươi nghìn.",
+    "expected": [
+      {
+        "categoryId": "education",
+        "amountVnd": 80000
+      }
+    ]
+  },
+  {
+    "file": "h05.wav",
+    "prompt": "Đo mắt hết năm mươi nghìn.",
+    "expected": [
+      {
+        "categoryId": "health",
+        "amountVnd": 50000
+      }
+    ]
+  },
+  {
+    "file": "h06.wav",
+    "prompt": "Vé xem múa rối nước một trăm nghìn.",
+    "expected": [
+      {
+        "categoryId": "entertainment",
+        "amountVnd": 100000
+      }
+    ]
+  },
+  {
+    "file": "h07.wav",
+    "prompt": "Thay khóa cửa phòng trọ hai trăm nghìn.",
+    "expected": [
+      {
+        "categoryId": "housing",
+        "amountVnd": 200000
+      }
+    ]
+  },
+  {
+    "file": "h08.wav",
+    "prompt": "Mừng tân gia ba trăm nghìn, ăn bánh giò hai mươi nghìn.",
+    "expected": [
+      {
+        "categoryId": "other",
+        "amountVnd": 300000
+      },
+      {
+        "categoryId": "food",
+        "amountVnd": 20000
+      }
+    ]
+  }
+]

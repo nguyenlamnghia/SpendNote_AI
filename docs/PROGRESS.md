@@ -8,7 +8,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 
 | Sprint | Mốc bàn giao | Trạng thái | Đạt | Hạn thực tế |
 |---|---|:---:|:---:|---|
-| 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | 🔵 | 3/4 | |
+| 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | ✅ | 4/4 | |
 | 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | ⬜ | 0/5 | |
 | 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | ⬜ | 0/5 | |
 | 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | ⬜ | 0/5 | |
@@ -21,7 +21,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | S1.1 | AVD, mic, app Kotlin trống, bộ WAV cho PoC | ✅ | 26/11/2026 · AVD Pixel_7 API 37 x86_64 chạy màn thu debug. SHA-256 của APK trên AVD khớp bản Gradle. Người dùng đã thu đủ 6 câu. Cả 6 WAV trong repo khớp từng byte với file trên AVD, mỗi file 8 giây, PCM 16-bit mono 16 kHz, có tín hiệu và không chạm biên biên độ. Nội dung phiên âm sẽ được đối chiếu ở S1.2. [Bộ WAV PoC](../datasets/audio_samples/) |
 | S1.2 | PoC STT mở lần đầu offline, kết quả bản chép lời, độ trễ, phiên bản model và ABI | ✅ | Đã build và chạy trên Pixel_7 x86_64 ở chế độ máy bay. Sáu WAV, hai lượt, 7/7 cụm tiền đúng. Model load 15.675 ms, lượt decode thứ hai trung bình 491 ms. Mic offline đúng câu phở 45 nghìn, 694 ms giải mã và 11.687 ms từ dừng thu đến có chữ. [Báo cáo PoC](AI_REPORT.md) |
 | S1.3 | Rà lại [DESIGN.md](DESIGN.md) sau PoC: sáu màn hình, điều hướng, bảng ID, hai mẫu document và bản nháp Rules | ✅ | 26/11/2026 · Đã đối chiếu độ trễ và lỗi “đổ sang” với luồng mic và xem lại. Thiết kế mô tả đường đi của hai khoản từ A đến B, gồm cả trường hợp server từ chối. Đã rà tám ID danh mục, hai nguồn nhập, mẫu giao dịch/ngân sách và các ca Rules dành cho S2.1. [Thiết kế sau PoC](DESIGN.md#quyết-định-từ-poc-giọng-nói) |
-| S1.4 | 8 danh mục, dataset phân nhóm, 25 câu chuẩn (gồm tám ví dụ tiền/ngày trong DESIGN.md) và 8 bản ghi giữ riêng | ⬜ | |
+| S1.4 | 8 danh mục, dataset phân nhóm, 25 câu chuẩn (gồm tám ví dụ tiền/ngày trong DESIGN.md) và 8 bản ghi giữ riêng | ✅ | 26/11/2026 · Đã kiểm tra 800 mô tả thuộc 200 nhóm (544 train, 128 val, 128 test), cân bằng cả 8 danh mục. Đủ 25 câu parser và tám ví dụ thiết kế. Đã thu trên Windows 8 WAV mới, PCM 16-bit mono 16 kHz, dài 4,00–5,73 giây. Cả 8 có tín hiệu, dữ liệu PCM riêng biệt và khác 6 bản PoC. Dành bộ WAV và đáp án cho S3.5. [Bộ dữ liệu và cách chấm](../datasets/README.md) · [Bản thu và đáp án](../datasets/holdout/) |
 | S2.1 | Firebase Spark, Auth, Firestore và test Rules cho giao dịch/ngân sách, trường bất biến và timestamp server | ⬜ | |
 | S2.2 | Đăng ký, đăng nhập, đặt lại mật khẩu, đăng xuất và đổi tài khoản | ⬜ | |
 | S2.3 | Repository theo uid, snapshot, metadata, ViewModel, danh sách nhóm theo ngày | ⬜ | |
