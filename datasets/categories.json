@@ -1,0 +1,34 @@
+[
+  {
+    "id": "food",
+    "label": "Ăn uống"
+  },
+  {
+    "id": "transport",
+    "label": "Di chuyển"
+  },
+  {
+    "id": "shopping",
+    "label": "Mua sắm"
+  },
+  {
+    "id": "education",
+    "label": "Học tập"
+  },
+  {
+    "id": "health",
+    "label": "Sức khỏe"
+  },
+  {
+    "id": "entertainment",
+    "label": "Giải trí"
+  },
+  {
+    "id": "housing",
+    "label": "Nhà ở"
+  },
+  {
+    "id": "other",
+    "label": "Khác"
+  }
+]

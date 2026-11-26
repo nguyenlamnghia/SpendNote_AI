@@ -1,0 +1,801 @@
+group_id,split,category_id,text
+food-01,train,food,Bát bún riêu đầu ngõ
+food-01,train,food,Gọi tô bún riêu cua
+food-01,train,food,Ăn bún riêu ở chợ
+food-01,train,food,Bữa sáng có bún riêu
+food-02,train,food,Ổ bánh mì trứng
+food-02,train,food,Ghé xe bánh mì
+food-02,train,food,Bánh mì kẹp chả mang đi
+food-02,train,food,Mua bánh mì cho bữa sáng
+food-03,train,food,Sữa chua nếp cẩm
+food-03,train,food,Ăn sữa chua sau bữa tối
+food-03,train,food,Hũ sữa chua có đường
+food-03,train,food,Gọi sữa chua đánh đá
+food-04,test,food,Mua thịt ba chỉ
+food-04,test,food,Thịt heo ngoài chợ
+food-04,test,food,Lạng thịt nạc để kho
+food-04,test,food,Ghé hàng thịt mua ba rọi
+food-05,train,food,Gọi cơm gà xối mỡ
+food-05,train,food,Đĩa cơm gà ở căng tin
+food-05,train,food,Ăn tiệm cơm gà
+food-05,train,food,Cơm gà mang về phòng
+food-06,train,food,Ly nước mía
+food-06,train,food,Ghé xe nước mía
+food-06,train,food,Mía ép thêm tắc
+food-06,train,food,Mua nước mía mang về
+food-07,val,food,Canh cá nấu chua
+food-07,val,food,Ăn canh chua ở quán
+food-07,val,food,Tô canh cá ăn trưa
+food-07,val,food,Gọi thêm canh chua
+food-08,test,food,Bịch hạt điều rang
+food-08,test,food,Hạt điều ăn vặt
+food-08,test,food,Mua hạt điều ở siêu thị
+food-08,test,food,Gói điều rang muối
+food-09,train,food,Rổ rau muống
+food-09,train,food,Mua rau xanh nấu cơm
+food-09,train,food,Bó rau ở chợ chiều
+food-09,train,food,Rau cải để xào
+food-10,train,food,Ly sinh tố bơ
+food-10,train,food,Gọi sinh tố xoài
+food-10,train,food,Sinh tố trái cây ở quầy
+food-10,train,food,Bữa xế uống sinh tố
+food-11,val,food,Ăn chè đậu đỏ
+food-11,val,food,Cốc chè thập cẩm
+food-11,val,food,Mua chè bưởi đem về
+food-11,val,food,Chén chè sau bữa cơm
+food-12,train,food,Gọi phần gà rán
+food-12,train,food,Cánh gà chiên giòn
+food-12,train,food,Mua gà rán ăn tối
+food-12,train,food,Suất gà chiên ở quầy
+food-13,train,food,Thùng sữa tươi
+food-13,train,food,Mua sữa hộp để uống
+food-13,train,food,Vỉ sữa tươi ít đường
+food-13,train,food,Lốc sữa cho bữa sáng
+food-14,train,food,Bữa tối ăn pizza
+food-14,train,food,Bánh pizza hải sản
+food-14,train,food,Đặt pizza giao tận phòng
+food-14,train,food,Phần pizza phô mai
+food-15,test,food,Gói mì tôm
+food-15,test,food,Thùng mì ăn liền
+food-15,test,food,Mua mì gói dự trữ
+food-15,test,food,Mì ly ăn khuya
+food-16,train,food,Đi ăn buffet nướng
+food-16,train,food,Suất buffet tối
+food-16,train,food,Vé buffet hải sản
+food-16,train,food,Bữa trưa tự chọn buffet
+food-17,train,food,Trái cây tráng miệng
+food-17,train,food,Mua một cân xoài
+food-17,train,food,Túi trái cây ở chợ
+food-17,train,food,Mua ổi ăn xế
+food-18,val,food,Ăn cháo sườn
+food-18,val,food,Bát cháo buổi sáng
+food-18,val,food,Cháo thịt băm mang về
+food-18,val,food,Gọi thêm tô cháo
+food-19,train,food,Mua dầu ăn
+food-19,train,food,Chai dầu hướng dương để chiên
+food-19,train,food,Dầu thực vật nấu bếp
+food-19,train,food,Dầu ăn ở siêu thị
+food-20,train,food,Gọi mì Ý sốt bò
+food-20,train,food,Đĩa mì spaghetti
+food-20,train,food,Ăn pasta ở tiệm
+food-20,train,food,Suất mì Ý bữa tối
+food-21,train,food,Mua gạo nấu cơm
+food-21,train,food,Bao gạo tám thơm
+food-21,train,food,Gạo tẻ ở cửa hàng
+food-21,train,food,Đong gạo đem về
+food-22,test,food,Trứng vịt ngoài chợ
+food-22,test,food,Vỉ trứng gà
+food-22,test,food,Mua trứng để rán
+food-22,test,food,Hộp trứng cho bữa sáng
+food-23,train,food,Tách cacao nóng
+food-23,train,food,Cacao đá mang đi
+food-23,train,food,Uống ca cao ở quán
+food-23,train,food,Gọi ly cacao sữa
+food-24,train,food,Ăn bánh xèo
+food-24,train,food,Đĩa bánh xèo nóng
+food-24,train,food,Bánh xèo miền Trung
+food-24,train,food,Gọi phần bánh xèo
+food-25,val,food,Nước suối đóng chai
+food-25,val,food,Thùng nước khoáng để uống
+food-25,val,food,Mua chai nước lọc
+food-25,val,food,Bình nước uống tinh khiết
+transport-01,train,transport,Nạp thẻ xe buýt
+transport-01,train,transport,Mua vé buýt tháng
+transport-01,train,transport,Đi xe bus đến trường
+transport-01,train,transport,Tiền vé buýt lượt
+transport-02,train,transport,Vé tàu hỏa về quê
+transport-02,train,transport,Giường nằm trên tàu
+transport-02,train,transport,Vé đường sắt ra Huế
+transport-02,train,transport,Đổi vé tàu Thống Nhất
+transport-03,val,transport,Gọi xe ôm công nghệ
+transport-03,val,transport,Cuốc xe ôm về nhà
+transport-03,val,transport,Đi xe ôm tới bến
+transport-03,val,transport,Trả tiền bác xe ôm
+transport-04,train,transport,Phí gửi xe máy
+transport-04,train,transport,Vé giữ xe ở trường
+transport-04,train,transport,Gửi xe tầng hầm
+transport-04,train,transport,Trả tiền bãi giữ xe
+transport-05,train,transport,Bơm vá săm xe đạp
+transport-05,train,transport,Vá lốp bị đinh đâm
+transport-05,train,transport,Tiền vá ruột bánh xe
+transport-05,train,transport,Dán săm thủng ngoài đường
+transport-06,train,transport,Thay dầu máy xe số
+transport-06,train,transport,Thay nhớt ở tiệm xe
+transport-06,train,transport,Dầu nhớt cho xe tay ga
+transport-06,train,transport,Bảo dưỡng thay dầu động cơ xe
+transport-07,test,transport,Vé máy bay về nhà
+transport-07,test,transport,Đặt chuyến bay sáng
+transport-07,test,transport,Mua vé bay nội địa
+transport-07,test,transport,Tiền vé phi cơ khứ hồi
+transport-08,train,transport,Nạp tài khoản qua trạm
+transport-08,train,transport,Phí đường cao tốc
+transport-08,train,transport,Trừ tiền qua trạm ETC
+transport-08,train,transport,Phí cầu đường chuyến về
+transport-09,train,transport,Thuê xe máy theo ngày
+transport-09,train,transport,Mướn xe tay ga ở Đà Lạt
+transport-09,train,transport,Tiền thuê xe số
+transport-09,train,transport,Thuê xe máy chạy trong phố
+transport-10,val,transport,Xe khách liên tỉnh
+transport-10,val,transport,Vé ô tô giường nằm
+transport-10,val,transport,Tiền đi xe khách về quê
+transport-10,val,transport,Đặt chỗ nhà xe tuyến tỉnh
+transport-11,test,transport,Đi tàu điện trên cao
+transport-11,test,transport,Vé metro đến ga cuối
+transport-11,test,transport,Nạp thẻ tàu điện
+transport-11,test,transport,Vé lượt đường sắt đô thị
+transport-12,train,transport,Rửa xe máy
+transport-12,train,transport,Xịt rửa xe ở tiệm
+transport-12,train,transport,Tiền làm sạch xe tay ga
+transport-12,train,transport,Mang xe đi rửa bùn
+transport-13,train,transport,Phí đăng kiểm ô tô
+transport-13,train,transport,Kiểm định xe con
+transport-13,train,transport,Lệ phí kiểm định phương tiện
+transport-13,train,transport,Đưa xe đi đăng kiểm
+transport-14,val,transport,Sạc pin xe điện
+transport-14,val,transport,Tiền trạm sạc xe
+transport-14,val,transport,Nạp điện cho xe máy điện
+transport-14,val,transport,Sạc ô tô ở bãi
+transport-15,train,transport,Thay má phanh xe
+transport-15,train,transport,Sửa thắng xe đạp
+transport-15,train,transport,Tiền thay bố thắng xe máy
+transport-15,train,transport,Chỉnh phanh sau xe số
+transport-16,train,transport,Cuốc taxi từ sân bay
+transport-16,train,transport,Bắt taxi về ký túc
+transport-16,train,transport,Thanh toán đồng hồ taxi
+transport-16,train,transport,Tiền taxi đến ga
+transport-17,train,transport,Cứu hộ xe chết máy
+transport-17,train,transport,Kéo xe hỏng về xưởng
+transport-17,train,transport,Phí xe cứu hộ dọc đường
+transport-17,train,transport,Gọi cứu hộ ô tô
+transport-18,test,transport,Thay gương xe máy
+transport-18,test,transport,Lắp kính chiếu hậu cho xe
+transport-18,test,transport,Mua gương trái xe số
+transport-18,test,transport,Sửa kính hậu xe tay ga
+transport-19,train,transport,Thuê xe đạp công cộng
+transport-19,train,transport,Mở khóa xe đạp ở trạm
+transport-19,train,transport,Tiền chuyến xe đạp thuê
+transport-19,train,transport,Mướn xe đạp đi học
+transport-20,train,transport,Lắp bình ắc quy xe
+transport-20,train,transport,Thay ắc quy ô tô
+transport-20,train,transport,Bình điện mới cho xe máy
+transport-20,train,transport,Tiền sửa ắc quy xe
+transport-21,val,transport,Đổi bằng lái xe
+transport-21,val,transport,Lệ phí cấp lại bằng lái
+transport-21,val,transport,Gia hạn giấy phép lái xe
+transport-21,val,transport,Phí đổi giấy phép lái
+transport-22,train,transport,Mua bảo hiểm xe máy
+transport-22,train,transport,Gia hạn bảo hiểm ô tô
+transport-22,train,transport,Phí bảo hiểm trách nhiệm xe
+transport-22,train,transport,Đóng tiền bảo hiểm xe số
+transport-23,train,transport,Thay xích xe đạp
+transport-23,train,transport,Lắp nhông sên mới
+transport-23,train,transport,Thay bộ nhông xích xe máy
+transport-23,train,transport,Sửa dây sên xe số
+transport-24,train,transport,Trả tiền xe đưa đón
+transport-24,train,transport,Phí xe đưa rước đến trường
+transport-24,train,transport,Xe đưa đón theo tháng
+transport-24,train,transport,Góp tiền xe đưa rước
+transport-25,test,transport,Thay bóng đèn pha xe
+transport-25,test,transport,Sửa đèn hậu xe máy
+transport-25,test,transport,Lắp đèn xi nhan xe
+transport-25,test,transport,Tiền bóng đèn trước xe máy
+shopping-01,train,shopping,Áo thun trơn
+shopping-01,train,shopping,Mua áo phông đi chơi
+shopping-01,train,shopping,Áo thun tay ngắn
+shopping-01,train,shopping,Sắm áo phông mới
+shopping-02,train,shopping,Đôi giày thể thao
+shopping-02,train,shopping,Mua sneaker trắng
+shopping-02,train,shopping,Giày chạy bộ mới
+shopping-02,train,shopping,Sắm đôi giày vải
+shopping-03,test,shopping,Thay ví da
+shopping-03,test,shopping,Chiếc bóp đựng tiền
+shopping-03,test,shopping,Mua ví gập
+shopping-03,test,shopping,Ví nhỏ đựng thẻ
+shopping-04,train,shopping,Chọn quần bò
+shopping-04,train,shopping,Quần jeans xanh
+shopping-04,train,shopping,Mua quần jean ở chợ
+shopping-04,train,shopping,Sắm quần denim
+shopping-05,train,shopping,Tai nghe có dây
+shopping-05,train,shopping,Mua tai nghe bluetooth
+shopping-05,train,shopping,Đôi tai nghe nhét tai
+shopping-05,train,shopping,Sắm headphone mới
+shopping-06,val,shopping,Balo đi làm
+shopping-06,val,shopping,Mua ba lô đựng đồ
+shopping-06,val,shopping,Thay chiếc balô rách
+shopping-06,val,shopping,Sắm ba lô chống nước
+shopping-07,train,shopping,Tuýp son màu cam
+shopping-07,train,shopping,Mua son lì
+shopping-07,train,shopping,Thỏi son dưỡng có màu
+shopping-07,train,shopping,Son môi ở cửa hàng
+shopping-08,train,shopping,Ô gấp mang theo
+shopping-08,train,shopping,Mua dù che mưa
+shopping-08,train,shopping,Chiếc ô cầm tay
+shopping-08,train,shopping,Sắm dù xếp bỏ túi
+shopping-09,train,shopping,Dây lưng da
+shopping-09,train,shopping,Mua thắt lưng
+shopping-09,train,shopping,Chiếc nịt quần mới
+shopping-09,train,shopping,Thay dây thắt lưng
+shopping-10,test,shopping,Ốp lưng điện thoại
+shopping-10,test,shopping,Thay ốp cho máy
+shopping-10,test,shopping,Mua vỏ silicon bảo vệ điện thoại
+shopping-10,test,shopping,Ốp trong suốt mới
+shopping-11,train,shopping,Mua mặt nạ dưỡng da
+shopping-11,train,shopping,Miếng dưỡng da đắp mặt
+shopping-11,train,shopping,Hộp mặt nạ giấy
+shopping-11,train,shopping,Mặt nạ cấp ẩm
+shopping-12,train,shopping,Đôi dép quai hậu
+shopping-12,train,shopping,Mua dép đi trong nhà
+shopping-12,train,shopping,Dép cao su mới
+shopping-12,train,shopping,Đổi đôi dép lê
+shopping-13,val,shopping,Sạc dự phòng bỏ túi
+shopping-13,val,shopping,Mua pin dự phòng
+shopping-13,val,shopping,Cục sạc dự phòng mới
+shopping-13,val,shopping,Pin sạc rời điện thoại
+shopping-14,test,shopping,Chiếc váy hoa
+shopping-14,test,shopping,Mua đầm dự tiệc
+shopping-14,test,shopping,Váy liền thân mới
+shopping-14,test,shopping,Sắm chân váy dài
+shopping-15,train,shopping,Nước hoa bỏ túi
+shopping-15,train,shopping,Lọ nước hoa nhỏ
+shopping-15,train,shopping,Mua chai dầu thơm
+shopping-15,train,shopping,Nước hoa dùng hằng ngày
+shopping-16,train,shopping,Mũ lưỡi trai
+shopping-16,train,shopping,Nón vải đi nắng
+shopping-16,train,shopping,Mua chiếc mũ rộng vành
+shopping-16,train,shopping,Sắm nón bucket
+shopping-17,val,shopping,Đồng hồ đeo tay
+shopping-17,val,shopping,Mua đồng hồ điện tử
+shopping-17,val,shopping,Dây đồng hồ mới
+shopping-17,val,shopping,Thay quai đồng hồ tay
+shopping-18,train,shopping,Bàn phím cơ
+shopping-18,train,shopping,Mua bàn phím không dây
+shopping-18,train,shopping,Keyboard mới cho máy tính
+shopping-18,train,shopping,Thay bàn phím ngoài
+shopping-19,train,shopping,Bông tai bạc
+shopping-19,train,shopping,Mua đôi khuyên tai
+shopping-19,train,shopping,Hoa tai nhỏ
+shopping-19,train,shopping,Khuyên tai hình tròn
+shopping-20,train,shopping,Thắt nơ cài tóc
+shopping-20,train,shopping,Mua dây buộc tóc
+shopping-20,train,shopping,Bộ kẹp tóc mới
+shopping-20,train,shopping,Bờm cài tóc
+shopping-21,test,shopping,Vali kéo nhỏ
+shopping-21,test,shopping,Sắm va li du lịch
+shopping-21,test,shopping,Mua vali đựng hành lý
+shopping-21,test,shopping,Đổi chiếc vali có bánh xe
+shopping-22,train,shopping,Kính râm đi nắng
+shopping-22,train,shopping,Mua kính mát
+shopping-22,train,shopping,Kính chống chói đi biển
+shopping-22,train,shopping,Cặp kính râm mới
+shopping-23,train,shopping,Set tất cổ ngắn
+shopping-23,train,shopping,Mua vớ đi giày
+shopping-23,train,shopping,Vài đôi tất vải
+shopping-23,train,shopping,Đôi vớ thể thao
+shopping-24,val,shopping,Bình giữ nhiệt cá nhân
+shopping-24,val,shopping,Mua ly giữ nhiệt
+shopping-24,val,shopping,Bình inox mang nước
+shopping-24,val,shopping,Sắm bình nước giữ lạnh
+shopping-25,train,shopping,Chuột máy tính không dây
+shopping-25,train,shopping,Mua chuột quang
+shopping-25,train,shopping,Thay con chuột cổng USB
+shopping-25,train,shopping,Chuột bluetooth mới
+education-01,train,education,Học phí học kỳ
+education-01,train,education,Đóng học phí kỳ này
+education-01,train,education,Nộp tiền học ở trường
+education-01,train,education,Học phí môn tự chọn
+education-02,val,education,In slide môn học
+education-02,val,education,In tài liệu ôn tập
+education-02,val,education,Tiền photocopy bài giảng
+education-02,val,education,Photo đề cương cuối kỳ
+education-03,train,education,Mua giáo trình giải tích
+education-03,train,education,Giáo trình học tiếng Nhật
+education-03,train,education,Cuốn giáo trình môn mạng
+education-03,train,education,Đặt giáo trình học kỳ
+education-04,train,education,Khóa học lập trình
+education-04,train,education,Đăng ký lớp học Python
+education-04,train,education,Học phí khóa Java online
+education-04,train,education,Mua khóa nhập môn viết code
+education-05,train,education,Vở ghi bài
+education-05,train,education,Tập vở kẻ ngang
+education-05,train,education,Sổ tay chép bài giảng
+education-05,train,education,Mua vở ô ly
+education-06,test,education,Bút viết đi học
+education-06,test,education,Hộp bút bi ghi bài
+education-06,test,education,Ngòi bút máy luyện chữ
+education-06,test,education,Mua bút mực làm bài
+education-07,train,education,Gia sư toán
+education-07,train,education,Trả tiền buổi học kèm
+education-07,train,education,Học phụ đạo đại số
+education-07,train,education,Tiền thầy dạy kèm toán
+education-08,train,education,Phí mượn sách thư viện
+education-08,train,education,Làm thẻ thư viện trường
+education-08,train,education,Gia hạn thẻ đọc sách
+education-08,train,education,Thẻ bạn đọc thư viện
+education-09,val,education,Bộ dụng cụ vẽ kỹ thuật
+education-09,val,education,Thước ê ke làm bài hình
+education-09,val,education,Mua compa cho tiết toán
+education-09,val,education,Thước vẽ đồ án
+education-10,train,education,Phí thí nghiệm hóa
+education-10,train,education,Mua vật tư thực hành hóa học
+education-10,train,education,Đóng tiền buổi thực hành phòng lab
+education-10,train,education,Hóa chất làm thí nghiệm môn học
+education-11,train,education,Đóng quyển luận văn
+education-11,train,education,Tiền in bìa luận án
+education-11,train,education,Đóng gáy báo cáo tốt nghiệp
+education-11,train,education,Làm bìa cứng khóa luận
+education-12,train,education,Lớp luyện phát âm
+education-12,train,education,Học thêm giao tiếp tiếng Anh
+education-12,train,education,Tiền học ngoại ngữ buổi tối
+education-12,train,education,Đóng tiền lớp tiếng Hàn
+education-13,test,education,Từ điển Anh Việt
+education-13,test,education,Mua từ điển song ngữ
+education-13,test,education,Sách tra từ tiếng Trung
+education-13,test,education,Bộ từ điển cho lớp ngoại ngữ
+education-14,train,education,Máy tính bỏ túi đi thi
+education-14,train,education,Mua máy tính khoa học
+education-14,train,education,Máy Casio làm bài toán
+education-14,train,education,Máy tính cầm tay học đại số
+education-15,train,education,Lệ phí phúc khảo
+education-15,train,education,Nộp đơn phúc tra điểm
+education-15,train,education,Phí chấm lại bài thi
+education-15,train,education,Tiền phúc khảo môn lý
+education-16,val,education,Khóa ôn thi đại học
+education-16,val,education,Học lớp luyện thi đầu vào
+education-16,val,education,Đăng ký lớp ôn thi tốt nghiệp
+education-16,val,education,Học phí lớp ôn thi cuối cấp
+education-17,test,education,Xin bảng điểm
+education-17,test,education,Phí cấp bảng điểm tiếng Anh
+education-17,test,education,Nộp tiền lấy bảng điểm trường
+education-17,test,education,Xin bản sao học bạ
+education-18,train,education,Mua thẻ học từ vựng
+education-18,train,education,Bộ flashcard học tiếng Anh
+education-18,train,education,Giấy làm thẻ ôn từ
+education-18,train,education,Thẻ nhớ chữ Hán
+education-19,train,education,Chi phí làm mô hình đồ án
+education-19,train,education,Mua bìa làm sa bàn môn kiến trúc
+education-19,train,education,Vật liệu dựng mô hình tốt nghiệp
+education-19,train,education,Làm mô hình nộp môn thiết kế
+education-20,val,education,Học kỹ năng thuyết trình
+education-20,val,education,Đóng tiền lớp nói trước đám đông
+education-20,val,education,Khóa luyện trình bày báo cáo
+education-20,val,education,Đăng ký buổi học thuyết trình
+education-21,train,education,Phí bảo vệ luận văn
+education-21,train,education,Nộp tiền bảo vệ khóa luận
+education-21,train,education,Lệ phí hội đồng tốt nghiệp
+education-21,train,education,Đóng phí bảo vệ đồ án
+education-22,train,education,Dịch vụ sửa bài luận tiếng Anh
+education-22,train,education,Nhờ giáo viên chữa bài viết
+education-22,train,education,Trả phí chấm bài tập viết
+education-22,train,education,Thuê chữa bài IELTS writing
+education-23,train,education,Đăng ký tạp chí học thuật
+education-23,train,education,Mua quyền đọc bài nghiên cứu
+education-23,train,education,Tải trả phí bài báo khoa học
+education-23,train,education,Truy cập cơ sở dữ liệu luận văn
+education-24,test,education,Bộ đề luyện tập vật lý
+education-24,test,education,Mua sách bài tập hình học
+education-24,test,education,Sách luyện đề môn toán
+education-24,test,education,Mua bộ bài tập ôn cuối kỳ
+education-25,train,education,Học phần trực tuyến về kinh tế
+education-25,train,education,Mua khóa kinh tế vi mô
+education-25,train,education,Đóng tiền lớp học quản trị
+education-25,train,education,Đăng ký môn tài chính online
+health-01,train,health,Mua thuốc cảm
+health-01,train,health,Vỉ thuốc cảm cúm
+health-01,train,health,Thuốc sổ mũi ở nhà thuốc
+health-01,train,health,Ra hiệu thuốc mua thuốc cảm
+health-02,test,health,Khám răng định kỳ
+health-02,test,health,Tiền khám nha khoa
+health-02,test,health,Hẹn nha sĩ kiểm tra răng
+health-02,test,health,Kiểm tra răng ở phòng nha
+health-03,train,health,Xét nghiệm máu
+health-03,train,health,Lấy máu làm xét nghiệm
+health-03,train,health,Gói xét nghiệm công thức máu
+health-03,train,health,Xét nghiệm máu ở viện
+health-04,train,health,Tiêm phòng cúm
+health-04,train,health,Mũi vắc xin nhắc lại
+health-04,train,health,Đóng tiền tiêm chủng
+health-04,train,health,Phí tiêm vắc xin
+health-05,val,health,Băng gạc y tế
+health-05,val,health,Cuộn băng vết thương
+health-05,val,health,Mua gạc vô trùng
+health-05,val,health,Băng cá nhân ở hiệu thuốc
+health-06,train,health,Khám tai mũi họng
+health-06,train,health,Nội soi tai mũi họng
+health-06,train,health,Tiền bác sĩ khám họng
+health-06,train,health,Tái khám viêm tai
+health-07,train,health,Thuốc nhỏ mắt
+health-07,train,health,Lọ nước mắt nhân tạo
+health-07,train,health,Dung dịch nhỏ mắt ở nhà thuốc
+health-07,train,health,Mua lọ nhỏ mắt
+health-08,train,health,Vật lý trị liệu
+health-08,train,health,Tiền buổi tập phục hồi chức năng
+health-08,train,health,Trị liệu vai ở bệnh viện
+health-08,train,health,Phục hồi khớp sau chấn thương
+health-09,test,health,Đo đường huyết
+health-09,test,health,Que thử đường máu
+health-09,test,health,Bộ thử đường huyết cá nhân
+health-09,test,health,Kiểm tra đường máu tại viện
+health-10,train,health,Mua vitamin ở nhà thuốc
+health-10,train,health,Lọ vitamin tổng hợp
+health-10,train,health,Viên bổ sung vitamin D
+health-10,train,health,Hộp viên vitamin
+health-11,train,health,Chụp ảnh X quang
+health-11,train,health,Chụp phim cổ tay
+health-11,train,health,Phí chụp X-quang phổi
+health-11,train,health,Chụp X quang đầu gối
+health-12,val,health,Khám da liễu
+health-12,val,health,Đi bác sĩ da liễu
+health-12,val,health,Tái khám ở khoa da
+health-12,val,health,Phí khám bệnh ngoài da
+health-13,train,health,Nẹp cổ tay y tế
+health-13,train,health,Đai nẹp đầu gối
+health-13,train,health,Mua nẹp cố định chân
+health-13,train,health,Nẹp tay sau chấn thương
+health-14,train,health,Siêu âm ổ bụng
+health-14,train,health,Lệ phí siêu âm ở viện
+health-14,train,health,Siêu âm tuyến giáp
+health-14,train,health,Làm siêu âm tổng quát
+health-15,train,health,Thuốc theo đơn
+health-15,train,health,Lấy thuốc bác sĩ kê
+health-15,train,health,Thanh toán toa thuốc
+health-15,train,health,Mua thuốc kê đơn ở quầy
+health-16,test,health,Khám tổng quát
+health-16,test,health,Gói kiểm tra sức khỏe
+health-16,test,health,Khám sức khỏe định kỳ
+health-16,test,health,Khám toàn thân ở phòng khám
+health-17,train,health,Mua nhiệt kế
+health-17,train,health,Nhiệt kế đo thân nhiệt
+health-17,train,health,Thay nhiệt kế điện tử
+health-17,train,health,Mua dụng cụ đo sốt
+health-18,train,health,Tư vấn tâm lý
+health-18,train,health,Đặt lịch chuyên viên tâm lý
+health-18,train,health,Buổi tham vấn sức khỏe tinh thần
+health-18,train,health,Tiền trị liệu tâm lý
+health-19,val,health,Đóng bảo hiểm y tế
+health-19,val,health,Gia hạn thẻ bảo hiểm sức khỏe
+health-19,val,health,Mua bảo hiểm khám chữa bệnh
+health-19,val,health,Nộp tiền bảo hiểm y tế sinh viên
+health-20,test,health,Rửa vết thương ở trạm y tế
+health-20,test,health,Tiền thay băng ở viện
+health-20,test,health,Chăm sóc vết khâu
+health-20,test,health,Rửa vết mổ ở phòng khám
+health-21,train,health,Máy đo huyết áp
+health-21,train,health,Kiểm tra huyết áp tại trạm
+health-21,train,health,Mua vòng bít đo huyết áp
+health-21,train,health,Bộ đo huyết áp bắp tay
+health-22,train,health,Khám cơ xương khớp
+health-22,train,health,Tái khám đau khớp
+health-22,train,health,Phí khám chuyên khoa khớp
+health-22,train,health,Khám cột sống ở viện
+health-23,val,health,Máy xông mũi
+health-23,val,health,Ống xông khí dung
+health-23,val,health,Mua mặt nạ cho máy khí dung
+health-23,val,health,Bộ xông khí dung ở nhà thuốc
+health-24,train,health,Thuốc sát trùng
+health-24,train,health,Dung dịch sát khuẩn vết xước
+health-24,train,health,Chai cồn y tế
+health-24,train,health,Mua povidone ở nhà thuốc
+health-25,train,health,Điện tim theo chỉ định
+health-25,train,health,Đo điện tâm đồ
+health-25,train,health,Khám tim và làm điện tim
+health-25,train,health,Phí ghi điện tim
+entertainment-01,val,entertainment,Vé xem phim rạp
+entertainment-01,val,entertainment,Suất chiếu phim tối
+entertainment-01,val,entertainment,Mua vé rạp phim
+entertainment-01,val,entertainment,Đặt ghế xem phim mới
+entertainment-02,train,entertainment,Hát karaoke với bạn
+entertainment-02,train,entertainment,Tiền phòng karaoke
+entertainment-02,train,entertainment,Chia tiền đi hát
+entertainment-02,train,entertainment,Thuê phòng hát cuối tuần
+entertainment-03,train,entertainment,Mua game trên Steam
+entertainment-03,train,entertainment,Trò chơi mới cho máy tính
+entertainment-03,train,entertainment,Mua bản quyền trò chơi
+entertainment-03,train,entertainment,Tải game trả phí
+entertainment-04,train,entertainment,Đặt sân cầu lông chơi cuối tuần
+entertainment-04,train,entertainment,Chia tiền thuê sân cầu lông
+entertainment-04,train,entertainment,Thuê sân đánh cầu cùng bạn
+entertainment-04,train,entertainment,Phí sân cầu lông tối nay
+entertainment-05,test,entertainment,Vé vào vườn thú
+entertainment-05,test,entertainment,Đi xem thú ở sở thú
+entertainment-05,test,entertainment,Mua vé tham quan vườn bách thú
+entertainment-05,test,entertainment,Vé vào cổng sở thú
+entertainment-06,train,entertainment,Xem ca nhạc trực tiếp
+entertainment-06,train,entertainment,Vé concert nhóm nhạc
+entertainment-06,train,entertainment,Mua vé đêm nhạc
+entertainment-06,train,entertainment,Đặt chỗ xem ban nhạc diễn
+entertainment-07,train,entertainment,Đăng ký xem phim trực tuyến
+entertainment-07,train,entertainment,Gia hạn gói Netflix
+entertainment-07,train,entertainment,Gói phim online theo tháng
+entertainment-07,train,entertainment,Trả phí dịch vụ xem phim
+entertainment-08,val,entertainment,Tiền chơi bowling
+entertainment-08,val,entertainment,Thuê làn ném bowling
+entertainment-08,val,entertainment,Đi ném bóng gỗ với bạn
+entertainment-08,val,entertainment,Vé chơi bowling cuối tuần
+entertainment-09,train,entertainment,Mua vé công viên nước
+entertainment-09,train,entertainment,Đi chơi công viên nước
+entertainment-09,train,entertainment,Vé trượt ống nước
+entertainment-09,train,entertainment,Vào khu vui chơi dưới nước
+entertainment-10,train,entertainment,Chơi bi da
+entertainment-10,train,entertainment,Tiền bàn billiards
+entertainment-10,train,entertainment,Chia giờ bàn bi-a
+entertainment-10,train,entertainment,Thuê bàn chơi bida tối
+entertainment-11,train,entertainment,Vé tham quan bảo tàng
+entertainment-11,train,entertainment,Đi bảo tàng mỹ thuật
+entertainment-11,train,entertainment,Đặt vé vào bảo tàng
+entertainment-11,train,entertainment,Vé xem hiện vật ở bảo tàng
+entertainment-12,test,entertainment,Tiền chơi máy gắp thú
+entertainment-12,test,entertainment,Xu chơi gắp gấu
+entertainment-12,test,entertainment,Nạp xèng gắp thú bông
+entertainment-12,test,entertainment,Đổi xu ở máy gắp thú
+entertainment-13,train,entertainment,Thuê lều đi cắm trại
+entertainment-13,train,entertainment,Phí bãi cắm trại
+entertainment-13,train,entertainment,Mượn lều đi picnic có phí
+entertainment-13,train,entertainment,Thuê chỗ hạ trại cuối tuần
+entertainment-14,train,entertainment,Vé xem kịch
+entertainment-14,train,entertainment,Đặt ghế nhà hát kịch
+entertainment-14,train,entertainment,Xem vở hài kịch
+entertainment-14,train,entertainment,Mua vé sân khấu kịch
+entertainment-15,val,entertainment,Gói nghe nhạc online
+entertainment-15,val,entertainment,Gia hạn Spotify
+entertainment-15,val,entertainment,Thuê bao nghe nhạc
+entertainment-15,val,entertainment,Trả phí nhạc trực tuyến
+entertainment-16,train,entertainment,Đi chơi phòng thoát hiểm
+entertainment-16,train,entertainment,Vé escape room
+entertainment-16,train,entertainment,Đặt phòng giải đố với nhóm
+entertainment-16,train,entertainment,Phí trò chơi thoát khỏi phòng
+entertainment-17,train,entertainment,Vé vào sân xem bóng đá
+entertainment-17,train,entertainment,Đi cổ vũ trận bóng
+entertainment-17,train,entertainment,Mua vé khán đài
+entertainment-17,train,entertainment,Vé trận chung kết ở sân vận động
+entertainment-18,train,entertainment,Mua truyện tranh đọc chơi
+entertainment-18,train,entertainment,Tập manga mới
+entertainment-18,train,entertainment,Truyện tranh giải trí
+entertainment-18,train,entertainment,Bộ truyện màu đọc cuối tuần
+entertainment-19,test,entertainment,Tiền tô tượng
+entertainment-19,test,entertainment,Mua lượt tô tượng ở công viên
+entertainment-19,test,entertainment,Chơi tô tượng với bạn
+entertainment-19,test,entertainment,Tô màu tượng thạch cao
+entertainment-20,train,entertainment,Thuê bàn chơi cờ
+entertainment-20,train,entertainment,Vé vào quán board game
+entertainment-20,train,entertainment,Chơi ma sói ở tiệm boardgame
+entertainment-20,train,entertainment,Mua lượt chơi cờ bàn
+entertainment-21,train,entertainment,Đi bơi cuối tuần
+entertainment-21,train,entertainment,Vé bể bơi công cộng
+entertainment-21,train,entertainment,Trả tiền lượt vào hồ bơi
+entertainment-21,train,entertainment,Vé bơi tự do
+entertainment-22,val,entertainment,Đặt sân bóng đá cho hội bạn
+entertainment-22,val,entertainment,Tiền thuê sân đá bóng
+entertainment-22,val,entertainment,Góp tiền đá bóng tối
+entertainment-22,val,entertainment,Thuê sân cỏ nhân tạo
+entertainment-23,test,entertainment,Vé xem xiếc
+entertainment-23,test,entertainment,Đi rạp xiếc
+entertainment-23,test,entertainment,Đặt vé chương trình xiếc
+entertainment-23,test,entertainment,Xem biểu diễn nhào lộn ở rạp
+entertainment-24,train,entertainment,Thuê cần câu giải trí
+entertainment-24,train,entertainment,Vé hồ câu cá cuối tuần
+entertainment-24,train,entertainment,Phí vào hồ câu dịch vụ
+entertainment-24,train,entertainment,Đi câu thư giãn có thu phí
+entertainment-25,train,entertainment,Mua vé vòng quay
+entertainment-25,train,entertainment,Chơi đu quay ở hội chợ
+entertainment-25,train,entertainment,Vé vòng xoay khổng lồ
+entertainment-25,train,entertainment,Đi đu quay trong khu vui chơi
+housing-01,test,housing,Đóng tiền trọ tháng này
+housing-01,test,housing,Trả tiền thuê phòng
+housing-01,test,housing,Chuyển chủ nhà tiền thuê
+housing-01,test,housing,Tiền thuê căn hộ
+housing-02,train,housing,Điện sinh hoạt tháng trước
+housing-02,train,housing,Thanh toán hóa đơn điện
+housing-02,train,housing,Tiền điện phòng trọ
+housing-02,train,housing,Nộp tiền điện cho chủ nhà
+housing-03,train,housing,Hóa đơn nước máy
+housing-03,train,housing,Trả tiền nước sinh hoạt
+housing-03,train,housing,Nước dùng trong phòng tháng này
+housing-03,train,housing,Tiền nước theo đồng hồ
+housing-04,val,housing,Cước mạng phòng trọ
+housing-04,val,housing,Đóng tiền wifi ở nhà
+housing-04,val,housing,Gia hạn internet căn hộ
+housing-04,val,housing,Chia tiền mạng với bạn cùng phòng
+housing-05,train,housing,Bình gas bếp
+housing-05,train,housing,Đổi bình ga phòng trọ
+housing-05,train,housing,Tiền gas đun nấu
+housing-05,train,housing,Gọi giao bình gas mới
+housing-06,train,housing,Thợ sửa vòi nước
+housing-06,train,housing,Thay vòi rửa bị rò
+housing-06,train,housing,Sửa vòi ở lavabo
+housing-06,train,housing,Tiền công thay vòi bếp
+housing-07,train,housing,Phí thu gom rác
+housing-07,train,housing,Tiền rác khu trọ
+housing-07,train,housing,Đóng tiền vệ sinh rác thải
+housing-07,train,housing,Nộp phí xe gom rác
+housing-08,test,housing,Thay bóng đèn trần
+housing-08,test,housing,Mua bóng đèn cho phòng
+housing-08,test,housing,Sửa đèn chiếu sáng phòng khách
+housing-08,test,housing,Bóng tuýp thay trong bếp
+housing-09,train,housing,Thuê người dọn phòng
+housing-09,train,housing,Tổng vệ sinh căn hộ
+housing-09,train,housing,Tiền công lau dọn nhà
+housing-09,train,housing,Dịch vụ dọn nhà cuối tháng
+housing-10,train,housing,Phí quản lý chung cư
+housing-10,train,housing,Đóng phí vận hành tòa nhà
+housing-10,train,housing,Phí dịch vụ căn hộ
+housing-10,train,housing,Nộp ban quản lý phí chung cư
+housing-11,val,housing,Rèm che cửa sổ
+housing-11,val,housing,Lắp rèm cho phòng ngủ
+housing-11,val,housing,May màn cửa phòng
+housing-11,val,housing,Thay thanh treo rèm nhà
+housing-12,train,housing,Thông tắc cống
+housing-12,train,housing,Gọi thợ thông bồn cầu
+housing-12,train,housing,Phí xử lý đường thoát nước
+housing-12,train,housing,Hút bể phốt nhà trọ
+housing-13,train,housing,Sơn lại tường
+housing-13,train,housing,Tiền công sơn phòng
+housing-13,train,housing,Mua sơn sửa nhà
+housing-13,train,housing,Thuê thợ quét vôi
+housing-14,train,housing,Sửa điều hòa phòng ngủ
+housing-14,train,housing,Vệ sinh máy lạnh ở nhà
+housing-14,train,housing,Bơm gas máy điều hòa
+housing-14,train,housing,Rửa lọc máy lạnh căn hộ
+housing-15,test,housing,Đệm giường phòng trọ
+housing-15,test,housing,Mua nệm để ngủ
+housing-15,test,housing,Thay nệm giường
+housing-15,test,housing,Nệm mới cho phòng ngủ
+housing-16,train,housing,Sửa công tắc điện
+housing-16,train,housing,Thay ổ điện âm tường
+housing-16,train,housing,Gọi thợ sửa ổ cắm trong nhà
+housing-16,train,housing,Công lắp công tắc phòng ngủ
+housing-17,train,housing,Lắp lưới chống muỗi
+housing-17,train,housing,Thay lưới cửa sổ
+housing-17,train,housing,Căng màn chống côn trùng cho cửa
+housing-17,train,housing,Công lắp cửa lưới phòng
+housing-18,val,housing,Phí chuyển nhà
+housing-18,val,housing,Thuê xe dọn trọ
+housing-18,val,housing,Khuân đồ sang phòng trọ mới
+housing-18,val,housing,Dịch vụ chuyển căn hộ
+housing-19,train,housing,Nước lau sàn nhà
+housing-19,train,housing,Mua dung dịch lau sàn phòng
+housing-19,train,housing,Chai nước lau gạch
+housing-19,train,housing,Nước vệ sinh sàn bếp
+housing-20,train,housing,Thay ống dẫn nước bếp
+housing-20,train,housing,Sửa ống nước trong tường
+housing-20,train,housing,Hàn đường ống cấp nước
+housing-20,train,housing,Thợ thay ống nước nhà tắm
+housing-21,train,housing,Kệ treo tường
+housing-21,train,housing,Lắp kệ để đồ trong bếp
+housing-21,train,housing,Đóng kệ góc phòng
+housing-21,train,housing,Kệ gỗ cho phòng trọ
+housing-22,test,housing,Công sửa mái dột
+housing-22,test,housing,Thay tấm tôn mái nhà
+housing-22,test,housing,Chống dột mái trọ
+housing-22,test,housing,Sửa mái hiên nhà
+housing-23,train,housing,Bảo trì thang máy chung cư
+housing-23,train,housing,Góp phí sửa thang máy
+housing-23,train,housing,Tiền bảo dưỡng thang máy tòa nhà
+housing-23,train,housing,Phần phí thang máy căn hộ
+housing-24,train,housing,Sửa máy giặt ở nhà
+housing-24,train,housing,Thay dây curoa máy giặt
+housing-24,train,housing,Gọi thợ bảo dưỡng máy giặt
+housing-24,train,housing,Vệ sinh lồng máy giặt
+housing-25,val,housing,Diệt mối căn hộ
+housing-25,val,housing,Phun muỗi trong nhà
+housing-25,val,housing,Thuê dịch vụ diệt gián
+housing-25,val,housing,Xử lý côn trùng phòng trọ
+other-01,train,other,Quyên góp vùng lũ
+other-01,train,other,Gửi tiền cứu trợ lũ lụt
+other-01,train,other,Ủng hộ đồng bào bị bão
+other-01,train,other,Góp quỹ cứu trợ thiên tai
+other-02,train,other,Phí chuyển khoản
+other-02,train,other,Ngân hàng thu phí chuyển tiền
+other-02,train,other,Phí lệnh chuyển liên ngân hàng
+other-02,train,other,Phí gửi tiền qua ngân hàng
+other-03,val,other,Mừng cưới bạn
+other-03,val,other,Bỏ phong bì đám cưới
+other-03,val,other,Tiền mừng hôn lễ
+other-03,val,other,Gửi mừng đám cưới đồng nghiệp
+other-04,test,other,Lì xì em nhỏ
+other-04,test,other,Mừng tuổi đầu năm
+other-04,test,other,Cho cháu tiền lì xì
+other-04,test,other,Phong bao mừng tuổi
+other-05,train,other,Phí công chứng giấy tờ
+other-05,train,other,Chứng thực bản sao ở phường
+other-05,train,other,Lệ phí sao y giấy tờ
+other-05,train,other,Ra văn phòng công chứng
+other-06,train,other,Thức ăn cho mèo
+other-06,train,other,Gói hạt cho chó
+other-06,train,other,Pate cho mèo con
+other-06,train,other,Mua đồ ăn thú cưng
+other-07,val,other,Gửi bưu phẩm qua bưu điện
+other-07,val,other,Cước gửi thư bảo đảm
+other-07,val,other,Phí chuyển phát hồ sơ
+other-07,val,other,Tiền tem gửi thư
+other-08,train,other,Nạp thẻ điện thoại
+other-08,train,other,Nạp tiền thuê bao di động
+other-08,train,other,Trả cước cuộc gọi tháng này
+other-08,train,other,Tiền sim điện thoại
+other-09,train,other,Ủng hộ quỹ trẻ em
+other-09,train,other,Quyên tiền giúp trẻ mồ côi
+other-09,train,other,Góp tiền cho mái ấm
+other-09,train,other,Tặng tiền làng trẻ
+other-10,train,other,Phí duy trì tài khoản
+other-10,train,other,Trừ phí quản lý tài khoản ngân hàng
+other-10,train,other,Ngân hàng thu phí thường niên thẻ
+other-10,train,other,Đóng phí sử dụng thẻ
+other-11,test,other,Tiền phúng viếng
+other-11,test,other,Đi viếng đám tang
+other-11,test,other,Gửi tiền chia buồn
+other-11,test,other,Phong bì phúng điếu
+other-12,train,other,Làm hộ chiếu
+other-12,train,other,Phí cấp lại hộ chiếu
+other-12,train,other,Lệ phí đổi passport
+other-12,train,other,Đóng tiền cấp hộ chiếu mới
+other-13,train,other,Thuê tủ giữ đồ cá nhân
+other-13,train,other,Phí gửi hành lý ở ga
+other-13,train,other,Trả tiền tủ khóa đựng đồ
+other-13,train,other,Gửi vali ở quầy giữ đồ
+other-14,val,other,Quà tiền mặt sinh nhật
+other-14,val,other,Gửi tiền mừng sinh nhật em
+other-14,val,other,Mừng sinh nhật bạn bằng tiền
+other-14,val,other,Phong bì sinh nhật
+other-15,train,other,Đóng đoàn phí
+other-15,train,other,Nộp đoàn phí tháng này
+other-15,train,other,Tiền đoàn phí sinh viên
+other-15,train,other,Đóng phí đoàn viên
+other-16,train,other,Chụp ảnh thẻ làm giấy tờ
+other-16,train,other,In ảnh căn cước
+other-16,train,other,Rửa ảnh để làm hộ chiếu
+other-16,train,other,Tiền bộ ảnh hồ sơ
+other-17,train,other,Tiền cắt tỉa lông chó
+other-17,train,other,Tắm mèo ở tiệm thú cưng
+other-17,train,other,Dịch vụ vệ sinh cho chó
+other-17,train,other,Gửi chó đi tắm
+other-18,test,other,Ủng hộ quỹ khuyến học
+other-18,test,other,Góp học bổng cho trẻ vùng cao
+other-18,test,other,Tặng quỹ tiếp sức đến trường
+other-18,test,other,Đóng góp quỹ giúp học sinh nghèo
+other-19,train,other,Phí rút tiền ATM
+other-19,train,other,Rút tiền khác cây mất phí
+other-19,train,other,Trả phí rút tiền mặt
+other-19,train,other,Phí giao dịch rút ở ATM
+other-20,train,other,Tiền lễ chùa
+other-20,train,other,Góp tiền công đức
+other-20,train,other,Cúng dường ở chùa
+other-20,train,other,Bỏ tiền vào hòm công đức
+other-21,val,other,Lệ phí cấp căn cước
+other-21,val,other,Đóng tiền đổi căn cước
+other-21,val,other,Làm lại căn cước bị mất
+other-21,val,other,Phí cấp lại thẻ căn cước
+other-22,train,other,Phí thuê két ngân hàng
+other-22,train,other,Thuê ngăn giữ tài sản
+other-22,train,other,Tiền giữ hộ giấy tờ ở ngân hàng
+other-22,train,other,Trả phí dịch vụ két an toàn
+other-23,train,other,Mừng em bé đầy tháng
+other-23,train,other,Phong bì thôi nôi
+other-23,train,other,Tiền mừng cháu mới sinh
+other-23,train,other,Gửi quà tiền mặt đầy tháng
+other-24,train,other,Đóng quỹ cựu sinh viên
+other-24,train,other,Góp quỹ họp lớp
+other-24,train,other,Tiền quỹ hội đồng hương
+other-24,train,other,Đóng góp quỹ hội cựu học sinh
+other-25,test,other,Tiền boa nhân viên
+other-25,test,other,Gửi tiền tip
+other-25,test,other,Thưởng thêm cho nhân viên phục vụ
+other-25,test,other,Boa cho người mang hành lý
