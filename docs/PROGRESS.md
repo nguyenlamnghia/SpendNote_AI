@@ -19,7 +19,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | Mã | Việc và kết quả chính cần lưu | Trạng thái | Bằng chứng / vướng mắc |
 |---|---|:---:|---|
 | S1.1 | AVD, mic, app Kotlin trống, bộ WAV cho PoC | ✅ | 26/11/2026 · AVD Pixel_7 API 37 x86_64 chạy màn thu debug. SHA-256 của APK trên AVD khớp bản Gradle. Người dùng đã thu đủ 6 câu. Cả 6 WAV trong repo khớp từng byte với file trên AVD, mỗi file 8 giây, PCM 16-bit mono 16 kHz, có tín hiệu và không chạm biên biên độ. Nội dung phiên âm sẽ được đối chiếu ở S1.2. [Bộ WAV PoC](../datasets/audio_samples/) |
-| S1.2 | PoC STT mở lần đầu offline, kết quả bản chép lời, độ trễ, phiên bản model và ABI | 🔵 | Branch `sprint/s1.2-offline-stt`. Đã chuẩn bị PoC debug cho sáu WAV và mic. Chờ đóng gói AAR/model và chạy trên AVD để ghi bản chép lời, độ trễ và kiểm tra lỗi số tiền. [Báo cáo PoC](AI_REPORT.md) |
+| S1.2 | PoC STT mở lần đầu offline, kết quả bản chép lời, độ trễ, phiên bản model và ABI | 🔵 | Đã build và chạy trên Pixel_7 x86_64 ở chế độ máy bay. Sáu WAV, hai lượt, 7/7 cụm tiền đúng. Model load 15.675 ms, lượt decode thứ hai trung bình 491 ms. Còn đo luồng thu mic trực tiếp. [Báo cáo PoC](AI_REPORT.md) |
 | S1.3 | Rà lại [DESIGN.md](DESIGN.md) sau PoC: sáu màn hình, điều hướng, bảng ID, hai mẫu document và bản nháp Rules | ⬜ | |
 | S1.4 | 8 danh mục, dataset phân nhóm, 25 câu chuẩn (gồm tám ví dụ tiền/ngày trong DESIGN.md) và 8 bản ghi giữ riêng | ⬜ | |
 | S2.1 | Firebase Spark, Auth, Firestore và test Rules cho giao dịch/ngân sách, trường bất biến và timestamp server | ⬜ | |

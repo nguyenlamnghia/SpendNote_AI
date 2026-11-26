@@ -16,4 +16,19 @@ Sáu WAV đã thu ở S1.1 là mẫu thử chức năng, mỗi mẫu 8 giây PCM
 
 ## Kết quả
 
-Chưa có số đo trên thiết bị cho S1.2. Cần ghi kết quả thực tế trước khi chọn engine cho Sprint 3.
+### Sáu bản thu S1.1, ngày 26/11/2026
+
+Chạy bản Gradle debug (93.835.725 byte) trên Pixel_7, Android API 37 x86_64, CPU, hai luồng. Trước lần mở màn nhận dạng đầu tiên sau cập nhật APK, AVD đã bật chế độ máy bay, tắt Wi-Fi, hệ thống báo không có mạng mặc định. APK chỉ xin RECORD_AUDIO. Log thiết bị xác nhận đã nạp JNI x86_64. APK cũng chứa JNI arm64-v8a, chưa thử trên máy ARM thật. [Kết quả JSON gốc](evidence/s1.2/s12-wav-1795694574278.json)
+
+| Câu | Nội dung nhận được (bỏ khoảng trắng đầu dòng khi trình bày) | Lượt 1 | Lượt 2 |
+|---|---|---:|---:|
+| 1 | ĂN PHỞ BỐN MƯƠI LĂM NGHÌN | 830 ms | 504 ms |
+| 2 | MUA HAI LY TRÀ SỮA BẢY MƯƠI NGHÌN | 799 ms | 509 ms |
+| 3 | ĐỔ XĂNG A CHÍN LĂM SÁU MƯƠI NGÀN | 608 ms | 469 ms |
+| 4 | HÔM QUA MUA SÁCH MỘT TRĂM HAI MƯƠI NGHÌN | 625 ms | 487 ms |
+| 5 | SÁNG ĂN PHỞ BỐN MƯƠI LĂM NGHÌN ĐỔ SANG SÁU MƯƠI NGHÌN | 825 ms | 500 ms |
+| 6 | HÔM KIA TRẢ TIỀN NHÀ MỘT CỦ | 805 ms | 479 ms |
+
+Đối chiếu với sáu câu nhắc trên màn thu sau khi bỏ khác biệt hoa/thường, dấu câu và khoảng trắng: 5/6 câu khớp toàn bộ ở cả hai lượt. Cả bảy cụm tiền trong sáu câu đều hiện đúng bằng chữ. Câu 5 nghe “xăng” thành “sang”, có thể ảnh hưởng gợi ý danh mục Di chuyển. Màn xem lại cần cho sửa mô tả. Phép thử này đánh giá STT trên sáu bản của một người, parser và classifier chưa tham gia.
+
+**Độ trễ.** Khởi tạo recognizer lần đầu mất 15.675 ms. Lần decode đầu mất 830 ms. Lượt thứ hai dùng lại recognizer, trung bình 491 ms mỗi WAV dài 8 giây (469–509 ms). Mục tiêu decode dưới 2 giây đạt trên bộ thử; thời gian khởi tạo cần cải thiện cho trải nghiệm lần đầu. Ở S3.1 nên thử nạp model khi mở tính năng và dùng lại cho các lượt ghi tiếp theo. Giữ Zipformer này làm ứng viên cho Sprint 3 vì đã chạy offline và giữ đúng cụm tiền trên bộ PoC.
