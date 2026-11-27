@@ -86,3 +86,12 @@ H05 chép “đo mắt” thành “đo mất”. H08 chép “mừng tân gia�
 Trên tám WAV, giải mã mất 736–1.015 ms/câu. Parser và classifier mất 280 ms ở câu đầu và 4–14 ms/câu ở bảy câu tiếp theo, với một recognizer và một interpreter trong lượt đo. Kết quả này đo đường xử lý trong phép đánh giá, chưa gồm thời gian vẽ màn hình.
 
 Chi tiết thiết kế tầng xử lý ngữ nghĩa (phân định use case chính, trường hợp mơ hồ đánh dấu xác nhận và phạm vi ngoài v1.0) được trình bày riêng tại [docs/SEMANTIC_PIPELINE.md](SEMANTIC_PIPELINE.md).
+
+## S4.4 — Đánh giá bản Release `v1.0` sau tối ưu R8
+
+Ngày đo: 27/11/2026 trên AVD `Pixel_7` API 37 `x86_64` (4 GB RAM, WHPX). Bản Release bật `isMinifyEnabled = true` và `isShrinkResources = true` kèm quy tắc keep trong [proguard-rules.pro](../app/proguard-rules.pro) cho Sherpa-ONNX JNI, TensorFlow Lite JNI, `EveningReminderWorker` và `WorkDatabase_Impl`.
+
+- **Kích thước gói cài đặt**: `SpendNote-AI-v1.0.apk` đạt **56.806.824 byte** (~54,17 MB, giảm 5,21 MB so với `v0.5`), đóng gói đủ hai ABI `arm64-v8a` và `x86_64`, chữ ký v2 hợp lệ.
+- **Khởi chạy và bộ nhớ**: khởi chạy nguội **3.289 ms**, **0 crash / 0 ANR**, RAM nhàn rỗi **69,1 MB**, RAM đỉnh khi suy luận STT + TFLite **272,0 MB** Total PSS.
+- **Hiệu năng & độ chính xác AI trên 8 WAV giữ riêng**: **8/8** đúng số khoản, tiền và danh mục trước khi sửa; giải mã STT trung bình **229,8 ms** (178–371 ms); Parser + Classifier lượt đầu **96 ms** và 7 lượt sau **3–14 ms**.
+- **Giới hạn phép đo**: Các số liệu trên đo trên AVD `x86_64`; phần đo trên điện thoại Android `arm64-v8a` vật lý được tách cột riêng tại [docs/evidence/s4.4/README.md](evidence/s4.4/README.md).
