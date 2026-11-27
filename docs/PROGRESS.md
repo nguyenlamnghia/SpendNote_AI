@@ -10,7 +10,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 |---|---|:---:|:---:|---|
 | 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | ✅ | 4/4 | |
 | 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | ✅ | 5/5 | |
-| 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | 🔵 | 4/5 | |
+| 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | ✅ | 5/5 | |
 | 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | ⬜ | 0/5 | |
 | E1 | OCR hóa đơn sau v1.0, tùy chọn | ⬜ | 0/3 | |
 
@@ -31,7 +31,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | S3.2 | Classifier TFLite, so sánh baseline, kết quả Android và Python | ✅ | Macro-F1 test 0,815, baseline 0,750. Parity Android/Python đạt 10/10 trên AVD API 30. [Báo cáo](evidence/s3.2/README.md) |
 | S3.3 | Parser nhiều khoản, số lượng/giờ/mã hàng, thiếu đơn vị, hôm qua/hôm kia và kiểm thử với ngày tham chiếu cố định | ✅ | Parser Android đúng 25/25 câu, gồm cả 8 ví dụ thiết kế, đối chiếu thứ tự, mô tả, tiền và ngày. [Kiểm thử](../app/src/androidTest/java/vn/edu/hust/spendnote/ParserGoldTest.kt) |
 | S3.4 | Màn xem lại, sửa, hủy, lưu nhiều thẻ nguyên tử | ✅ | Kiểm thử trên AVD xác minh sửa, bỏ, hủy, tạo lại Activity, chạm lưu lặp và rollback cả batch khi một thẻ sai Rules. Retry cùng UUID cho đúng 105.000 đ. [Ca nghiệm thu](../app/src/androidTest/java/vn/edu/hust/spendnote/VoiceBatchTest.kt) |
-| S3.5 | Đánh giá đầu cuối trên bản ghi giữ riêng và demo giọng nói hai máy | ⬜ | |
+| S3.5 | Đánh giá đầu cuối trên bản ghi giữ riêng và demo giọng nói hai máy | ✅ | 8/8 WAV đúng số khoản, tiền và danh mục trước sửa. Demo mic ảo và batch 105.000 đ đạt trên hai AVD với Firebase cloud. [APK v0.5](../artifacts/SpendNote-AI-v0.5.apk) · [Bằng chứng](evidence/s3.5/README.md) |
 | S4.1 | Lịch sử, tìm/lọc, thống kê và ngân sách tháng | ⬜ | |
 | S4.2 | Lịch nhắc buổi tối bằng WorkManager, quyền thông báo, nghiệm thu UC1–UC7 và các tình huống lỗi | ⬜ | |
 | S4.3 | TalkBack, Scanner, nhãn mic, biểu đồ và kết quả rà soát | ⬜ | |
@@ -77,8 +77,8 @@ Dùng hai thiết bị A, B và hai tài khoản thử riêng biệt. Ghi kết 
 | Tình huống | Kết quả cần chứng minh | Kết quả thực tế |
 |---|---|---|
 | UC1 · Tài khoản | Đăng ký, đăng nhập máy mới khi online, mở lại phiên cũ offline, đặt lại mật khẩu qua email | S2.2 · Trên AVD, đã đăng ký, yêu cầu và hoàn tất đặt lại mật khẩu bằng mã của Auth Emulator, đăng nhập sau khi xóa dữ liệu app thử, mở lại đúng phiên trong tiến trình mới khi cả hai emulator bị ngắt. Việc nhận thư tại hộp thư thật chưa được đo. |
-| UC2 · Giọng nói ngoại tuyến | Câu phở/xăng cho hai thẻ, theo thứ tự nói, sửa được, lưu tăng 105.000 đ với hai giá trị gốc. Lịch sử A/B xếp giống nhau khi trùng createdAt | |
-| UC3 · Đầu vào chưa đủ | Câu thiếu đơn vị yêu cầu xác nhận, từ chối mic vẫn nhập tay được | S3.1 · Từ chối quyền mic vẫn nhập tay được. Khi không có tiếng nói, app hiện hướng dẫn thử lại. Ca thiếu đơn vị thuộc S3.3. |
+| UC2 · Giọng nói ngoại tuyến | Câu phở/xăng cho hai thẻ, theo thứ tự nói, sửa được, lưu tăng 105.000 đ với hai giá trị gốc. Lịch sử A/B xếp giống nhau khi trùng createdAt | S3.5 · Hai thẻ theo thứ tự nói, sửa thẻ xăng, lưu offline tăng 105.000 đ. B nhận đủ hai document và có cùng thứ tự với A sau khi kết nối lại. [Kết quả cloud](evidence/s3.5/cloud/results.json) |
+| UC3 · Đầu vào chưa đủ | Câu thiếu đơn vị yêu cầu xác nhận, từ chối mic vẫn nhập tay được | S3.1 · Từ chối quyền mic vẫn nhập tay được. Khi không có tiếng nói, app hiện hướng dẫn thử lại. S3.3 · Câu thiếu đơn vị có số tiền trống, phải xác nhận trước khi lưu. |
 | UC4 · Sửa và xóa | Gửi lại cùng thao tác tạo chỉ có một khoản và tổng đúng. Sửa mô tả giữ vị trí trong ngày, hủy xóa giữ nguyên khoản | S2.4 · Trên AVD, hủy thêm/sửa/xóa giữ nguyên dữ liệu. Sửa mô tả giữ vị trí dòng, sửa ngày chuyển khoản sang nhóm hôm trước. Sửa mô tả trên A vẫn giữ số tiền 80.000 đ do client khác vừa ghi. Khi emulator từ chối một lượt tạo, mở **Xem lại thao tác** và lưu lại sau khi xử lý xung đột. Server có đúng một khoản 45.000 đ, giữ cả UUID và `createdAt` từ lần xác nhận đầu. |
 | UC5 · Thống kê và ngân sách | Đổi tháng, tháng trống, vượt ngân sách và sửa số tiền đều cho kết quả đúng | |
 | UC6 · Đồng bộ máy mới | A ghi ngoại tuyến, khởi động lại vẫn thấy khoản chờ. B chỉ thấy sau khi A gửi thành công. Đăng nhập lại trên bản cài sạch tải đúng sổ | S2.5 · A ghi 45.000 đ offline và dừng/mở lại tiến trình. B và cloud còn 0 khoản. A có mạng, B nhận đúng một khoản. Xóa dữ liệu app thử trên B rồi đăng nhập lại vẫn thấy 45.000 đ. |
@@ -93,10 +93,10 @@ Dùng hai thiết bị A, B và hai tài khoản thử riêng biệt. Ghi kết 
 |---|---|---|---|---|
 | Kích thước APK, assets và RAM đỉnh | Ghi ABI, kích thước bản cài, RAM khi suy luận | | | |
 | Tải model và độ trễ STT | Tách tải lần đầu với từ lúc dừng ghi đến lúc có chữ. Mốc tham khảo < 2 giây cho câu 5 giây sau khi tải model | Pixel_7 API 37: tải lần đầu 15.675 ms. Mic: 11.687 ms từ dừng thu đến có chữ khi nạp mới recognizer, trong đó 694 ms giải mã. | S3.1 · Nạp trước mic 9.955 ms. Từ dừng tới chữ 1.148 ms khi bấm Dừng và 1.533 ms khi tự dừng với cùng engine. Hai lượt trên AVD với WAV S1.1 phát qua mic ảo. | |
-| Parser | Số câu cho đúng đáp án trên 25 câu, mục tiêu ≥ 23/25 | | | |
-| Classifier | Macro-F1 trên test giữ riêng, mục tiêu ≥ 0,85. Đặt cạnh kết quả baseline từ khóa | | | |
-| Độ trễ parser + classifier | Đo thời gian xử lý từng câu trên AVD, ghi số lần đo | | | |
-| Đúng đầu cuối trước khi sửa | Số bản đúng số khoản, tiền và danh mục / 8 bản ghi giữ riêng. Lưu một ca sai và tầng gây lỗi | | | |
+| Parser | Số câu cho đúng đáp án trên 25 câu, mục tiêu ≥ 23/25 | | 25/25 câu chuẩn trên Android, gồm 8 câu thiết kế. | |
+| Classifier | Macro-F1 trên test giữ riêng, mục tiêu ≥ 0,85. Đặt cạnh kết quả baseline từ khóa | | Macro-F1 0,815 so với baseline 0,750. Mục tiêu 0,85 còn thiếu 0,035. | |
+| Độ trễ parser + classifier | Đo thời gian xử lý từng câu trên AVD, ghi số lần đo | | 8 câu: lượt đầu 280 ms, bảy lượt tiếp theo 4–14 ms. | |
+| Đúng đầu cuối trước khi sửa | Số bản đúng số khoản, tiền và danh mục / 8 bản ghi giữ riêng. Lưu một ca sai và tầng gây lỗi | | 8/8 WAV giữ riêng đúng số khoản, tiền và danh mục. STT chép sai từ ở h05 và h08. | |
 | Đồng bộ A → B | Từ lúc A có mạng trở lại đến lúc B nhận đúng dữ liệu, kèm điều kiện mạng và số lần thử | | S2.5 · Hai lượt lần lượt mất 4,422 và 3,875 giây từ lệnh bật mạng của A đến khi ADB đọc được khoản đã đồng bộ trên B. Hai AVD dùng Firebase cloud Singapore. [Điều kiện đo](evidence/s2.5/README.md) | |
 | Release và khả năng tiếp cận | Số lượt chạy, crash/ANR, phát hiện từ Scanner và kết quả dùng TalkBack | | | |
 

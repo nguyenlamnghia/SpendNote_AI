@@ -2,6 +2,7 @@
   "name": "spendnote-firebase-tests",
   "private": true,
   "scripts": {
+    "test:review": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"powershell -NoProfile -ExecutionPolicy Bypass -File tools/check_s22.ps1 -VoiceBatch\"",
     "test:voice": "firebase emulators:exec --project demo-spendnote --only auth \"node tools/check_s31_voice.cjs\"",
     "test": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"node --test tests/firebase.test.mjs\"",
     "test:accounts": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"powershell -NoProfile -ExecutionPolicy Bypass -File tools/check_s22.ps1\"",

@@ -18,8 +18,8 @@ android {
         applicationId = "vn.edu.hust.spendnote"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "0.5-dev"
+        versionCode = 3
+        versionName = "0.5"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -31,6 +31,7 @@ android {
         sourceSets["debug"].kotlin.setSrcDirs(listOf("src/localAuthTest/java"))
     }
     sourceSets["main"].assets.srcDirs(rootProject.file("local-poc/assets"), rootProject.file("datasets/audio_samples"))
+    packaging.jniLibs.useLegacyPackaging = true
     packaging.jniLibs.excludes += setOf("lib/x86/**", "lib/armeabi-v7a/**")
 }
 

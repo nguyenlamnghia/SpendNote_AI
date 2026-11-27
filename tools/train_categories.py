@@ -128,7 +128,7 @@ def main():
     candidates=[LogisticRegression(C=c,max_iter=500).fit(x,y) for c in [0.3,1,4]]
     model=max(candidates,key=lambda m:f1_score(vy,m.predict(v),average="macro"))
     rows_test,t,ty=dataset("test")
-    pred=model.predict(t)
+    pred=np.where(t.any(axis=1), model.predict(t), labels.index("other"))
     scores=t[:,len(vocab):]
     base=np.where(scores.max(axis=1)>0,scores.argmax(axis=1),labels.index("other"))
     export(model.coef_,model.intercept_)

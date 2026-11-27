@@ -15,7 +15,7 @@ const fixture = "s11-1-1795692386286.wav";
 const serial = process.env.ANDROID_SERIAL;
 const sdk = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT;
 assert(sdk && serial, "Set ANDROID_HOME and ANDROID_SERIAL to select the AVD");
-assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST, "127.0.0.1:9099");
+if (require.main === module) assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST, "127.0.0.1:9099");
 const adbExe = path.join(sdk, "platform-tools", process.platform === "win32" ? "adb.exe" : "adb");
 
 async function adb(args, binary = false) {
@@ -143,4 +143,5 @@ async function main() {
     } finally { endpoint.client.close(); }
   }
 }
-main().catch(error => { console.error(error.message); process.exitCode = 1; });
+module.exports = { micEndpoint, inject };
+if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });

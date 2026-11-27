@@ -1,0 +1,56 @@
+{
+  "startedUtc": "2026-11-27T01:29:17.519766+00:00",
+  "project": "spendnote-ai-hust-261126",
+  "devices": {
+    "emulator-5558": {
+      "avd": "SpendNote_A_API30",
+      "api": "30",
+      "abi": "x86_64"
+    },
+    "emulator-5556": {
+      "avd": "SpendNote_B_API30",
+      "api": "30",
+      "abi": "x86_64"
+    }
+  },
+  "apkSha256": "ecb505c9ae6a5ad76652b0acee8c8e41e70d45e90d01ff5825f735ac9420db28",
+  "cases": [
+    {
+      "case": "both_online_empty",
+      "documents": 0
+    },
+    {
+      "case": "mic_offline_review",
+      "transcript": "SÁNG ĂN PHỞ BỐN MƯƠI LĂM NGHÌN ĐỔ SANG SÁU MƯƠI NGHÌN",
+      "amounts": [
+        45000,
+        60000
+      ],
+      "suggestions": [
+        "Ăn uống · 2026-11-27",
+        "Khác · 2026-11-27"
+      ]
+    },
+    {
+      "case": "offline_atomic",
+      "aVnd": 105000,
+      "bRows": 0,
+      "cloudRows": 0
+    },
+    {
+      "case": "both_devices",
+      "totalVnd": 105000,
+      "documentIds": [
+        "43095ff8-253c-4c64-9c88-cce109f6cc7d",
+        "c22971fc-b40e-485e-a152-d357bf565d82"
+      ],
+      "commonCreatedAt": "2026-11-27T01:32:42.183Z",
+      "displayOrder": [
+        "phở",
+        "Xang"
+      ]
+    }
+  ],
+  "cloudFixtureRemoved": true,
+  "finishedUtc": "2026-11-27T01:33:24.466120+00:00"
+}
