@@ -1,6 +1,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:minHeight="48dp"
+    android:focusable="true"
     android:orientation="vertical"
     android:paddingVertical="8dp">
     <LinearLayout
@@ -15,13 +17,15 @@
             android:layout_weight="1"
             android:textColor="@color/ink"
             android:textSize="15sp"
-            android:fontFamily="sans-serif-medium"/>
+            android:fontFamily="sans-serif-medium"
+            android:importantForAccessibility="no"/>
         <TextView
             android:id="@+id/category_amount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/ink"
-            android:textSize="15sp"/>
+            android:textSize="15sp"
+            android:importantForAccessibility="no"/>
     </LinearLayout>
     <ProgressBar
         android:id="@+id/category_bar"
@@ -30,5 +34,6 @@
         android:layout_height="8dp"
         android:layout_marginTop="4dp"
         android:max="100"
-        android:progressTint="@color/accent"/>
+        android:progressTint="@color/accent"
+        android:importantForAccessibility="no"/>
 </LinearLayout>

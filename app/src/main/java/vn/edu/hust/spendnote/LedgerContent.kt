@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -186,6 +187,10 @@ class LedgerContent(private val ui: LedgerShellBinding, private val session: Ses
             summary.month.monthValue,
             summary.month.year
         )
+        val prev = summary.month.minusMonths(1)
+        val next = summary.month.plusMonths(1)
+        ui.statsPrevMonth.contentDescription = context.getString(R.string.a11y_prev_month, prev.monthValue, prev.year)
+        ui.statsNextMonth.contentDescription = context.getString(R.string.a11y_next_month, next.monthValue, next.year)
         ui.statsEmptyMonth.isVisible = summary.count == 0 && snapshot?.confirmed == true
 
         val budget = summary.budget
@@ -205,26 +210,36 @@ class LedgerContent(private val ui: LedgerShellBinding, private val session: Ses
                 ui.budgetProgress.isVisible = false
             }
             summary.overBudget -> {
-                ui.budgetSummary.text = context.getString(
-                    R.string.budget_over,
-                    context.vnd(budget.limitVnd),
-                    context.vnd(requireNotNull(summary.overByVnd))
-                )
+                val overText = context.vnd(requireNotNull(summary.overByVnd))
+                val limitText = context.vnd(budget.limitVnd)
+                ui.budgetSummary.text = context.getString(R.string.budget_over, limitText, overText)
                 ui.budgetSummary.setTextColor(warning)
                 ui.budgetProgress.isVisible = true
                 ui.budgetProgress.progress = 100
                 ui.budgetProgress.progressTintList = ColorStateList.valueOf(warning)
+                ui.budgetProgress.contentDescription = context.getString(
+                    R.string.a11y_budget_progress_over,
+                    overText,
+                    context.vnd(summary.totalVnd),
+                    limitText
+                )
             }
             else -> {
+                val remainText = context.vnd(requireNotNull(summary.remainingVnd))
                 ui.budgetSummary.text = context.getString(
                     R.string.budget_remaining,
                     context.vnd(budget.limitVnd),
-                    context.vnd(requireNotNull(summary.remainingVnd))
+                    remainText
                 )
                 ui.budgetSummary.setTextColor(ink)
                 ui.budgetProgress.isVisible = true
                 ui.budgetProgress.progress = summary.budgetProgress
                 ui.budgetProgress.progressTintList = ColorStateList.valueOf(accent)
+                ui.budgetProgress.contentDescription = context.getString(
+                    R.string.a11y_budget_progress_ok,
+                    summary.budgetProgress,
+                    remainText
+                )
             }
         }
 
@@ -249,23 +264,34 @@ class LedgerContent(private val ui: LedgerShellBinding, private val session: Ses
         state.budgetMessage?.let(ui.budgetMessage::setText)
 
         ui.statsCategoriesSection.isVisible = summary.categories.isNotEmpty()
+        summary.categories.firstOrNull()?.let { top ->
+            ui.statsChartSummary.text = context.getString(
+                R.string.stats_chart_summary,
+                summary.count,
+                summary.categories.size,
+                context.getString(top.category.label),
+                top.percent
+            )
+        }
         if (renderedCategories != summary.categories) {
             renderedCategories = summary.categories
             ui.statsCategories.removeAllViews()
             val inflater = LayoutInflater.from(context)
             for (row in summary.categories) {
                 val item = StatsCategoryRowBinding.inflate(inflater, ui.statsCategories, false)
-                item.categoryName.text = context.getString(
-                    R.string.stats_category_count,
-                    context.getString(row.category.label),
+                val catLabel = context.getString(row.category.label)
+                val amountText = context.vnd(row.totalVnd)
+                item.categoryName.text = context.getString(R.string.stats_category_count, catLabel, row.count)
+                item.categoryAmount.text = context.getString(R.string.stats_category_amount, amountText, row.percent)
+                item.categoryBar.progress = row.percent
+                ViewCompat.setScreenReaderFocusable(item.root, true)
+                item.root.contentDescription = context.getString(
+                    R.string.a11y_category_row,
+                    catLabel,
+                    amountText,
+                    row.percent,
                     row.count
                 )
-                item.categoryAmount.text = context.getString(
-                    R.string.stats_category_amount,
-                    context.vnd(row.totalVnd),
-                    row.percent
-                )
-                item.categoryBar.progress = row.percent
                 ui.statsCategories.addView(item.root)
             }
         }

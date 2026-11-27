@@ -12,7 +12,8 @@
             <EditText android:id="@+id/edit_description" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:minHeight="48dp" android:inputType="textCapSentences" android:singleLine="true"/>
             <TextView style="@style/FieldLabel" android:text="@string/expense_category" android:labelFor="@id/edit_category"/>
-            <Spinner android:id="@+id/edit_category" android:layout_width="match_parent" android:layout_height="48dp"/>
+            <Spinner android:id="@+id/edit_category" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:minHeight="48dp"/>
             <TextView style="@style/FieldLabel" android:text="@string/expense_date" android:labelFor="@id/edit_date"/>
             <EditText android:id="@+id/edit_date" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:minHeight="48dp" android:inputType="date" android:singleLine="true"

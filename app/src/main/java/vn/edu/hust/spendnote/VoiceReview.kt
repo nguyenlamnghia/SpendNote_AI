@@ -34,6 +34,9 @@ class ReviewScreen(val ui: VoiceReviewBinding, private val session: SessionViewM
                 draft.date.ifEmpty { ctx.getString(R.string.review_missing_date) }
             row.editCard.isEnabled = !submitting
             row.removeCard.isEnabled = !submitting
+            val cardLabel = draft.description.ifBlank { ctx.getString(draft.category.label) }
+            row.editCard.contentDescription = ctx.getString(R.string.a11y_edit_card, i + 1, cardLabel)
+            row.removeCard.contentDescription = ctx.getString(R.string.a11y_remove_card, i + 1, cardLabel)
             row.editCard.setOnClickListener { session.editCard(draft.id) }
             row.removeCard.setOnClickListener { session.removeCard(draft.id) }
             ui.cards.addView(row.root)

@@ -4,6 +4,7 @@ import android.view.View
 import android.text.InputType
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import vn.edu.hust.spendnote.databinding.ExpenseEditorBinding
@@ -14,6 +15,7 @@ class ExpenseEditor(val ui: ExpenseEditorBinding, initial: ExpenseDraft, private
 
     init {
         ui.root.isSaveFromParentEnabled = false
+        ViewCompat.setAccessibilityHeading(ui.editorTitle, true)
         // Numeric keyboard; keep pasted text intact so invalid amounts cannot silently change value.
         ui.editAmount.setRawInputType(InputType.TYPE_CLASS_NUMBER)
         ui.editAmount.setText(initial.amount)
