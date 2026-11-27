@@ -11,23 +11,27 @@ object ExpenseParser {
         "bốn" to 4, "tư" to 4, "năm" to 5, "lăm" to 5, "sáu" to 6, "bảy" to 7, "bẩy" to 7,
         "tám" to 8, "chín" to 9)
     private val digit = "(?:${digits.keys.joinToString("|")})"
-    private val tens = "(?:$digit\\s+mươi|mười)(?:\\s+$digit)?"
+    private val tens = "(?:$digit\\s+(?:mươi|chục)|mười)(?:\\s+$digit)?"
     private val hundreds = "$digit\\s+trăm(?:\\s+(?:(?:linh|lẻ)\\s+)?(?:$tens|$digit))?"
-    private val number = "(?:[0-9]+|$hundreds|$tens|$digit)"
+    private val groupedInt = "[0-9]{1,3}(?:\\.[0-9]{3})+"
+    private val decimalNum = "[0-9]+[.,][0-9]+"
+    private val number = "(?:$groupedInt|[0-9]+|$hundreds|$tens|$digit)"
     private val thousand = "(?:nghìn|ngàn|k)"
     private val million = "(?:triệu|củ)"
-    private val money = Regex("(?<![\\p{L}\\p{N}.])($number)\\s*(?:($million)(?:\\s+($number)\\s*$thousand)?|($thousand)|đồng|đ)(?:\\s+đồng)?(?![\\p{L}\\p{N}])")
+    private val money = Regex(
+        "(?<![\\p{L}\\p{N}.])(?:($decimalNum)\\s*(?:($million)|($thousand))|($number)\\s*(?:($million)(?:\\s+(rưỡi)|\\s+($number)\\s*$thousand)?|($thousand)(?:\\s+(rưỡi))?|đồng|đ)(?:\\s+đồng)?)(?![\\p{L}\\p{N}])"
+    )
     private val datePrefix = Regex("^(hôm nay|hôm qua|hôm kia|tuần trước|tuần sau|tháng trước|tháng sau|ngày mai|thứ (?:hai|ba|tư|năm|sáu|bảy)|chủ nhật)\\b\\s*")
     private val missingNumber = Regex("(?<![\\p{L}\\p{N}])(?:$hundreds|$tens)$")
 
     private fun readNumber(raw: String): Long? {
-        if (raw.first().isDigit()) return raw.toLongOrNull()
+        if (raw.first().isDigit()) return raw.replace(".", "").toLongOrNull()
         var value = 0
         var unit = 0
         for (word in raw.split(Regex("\\s+"))) {
             when (word) {
                 "trăm" -> { value += unit * 100; unit = 0 }
-                "mươi" -> { value += unit * 10; unit = 0 }
+                "mươi", "chục" -> { value += unit * 10; unit = 0 }
                 "mười" -> value += 10
                 "linh", "lẻ" -> Unit
                 else -> unit = digits.getValue(word)
@@ -37,12 +41,27 @@ object ExpenseParser {
     }
 
     private fun amount(match: MatchResult): Long? {
-        val groups = match.groupValues
-        val n = readNumber(groups[1]) ?: return null
-        val scale = when { groups[2].isNotEmpty() -> 1000000L; groups[4].isNotEmpty() -> 1000L; else -> 1L }
-        val rest = if (groups[3].isEmpty()) 0L else readNumber(groups[3]) ?: return null
+        val g = match.groupValues
+        if (g[1].isNotEmpty()) {
+            val value = g[1].replace(',', '.').toDoubleOrNull() ?: return null
+            val scale = if (g[2].isNotEmpty()) 1_000_000.0 else 1_000.0
+            return Math.round(value * scale).takeIf { it > 0L }
+        }
+        val n = readNumber(g[4]) ?: return null
+        val scale = when {
+            g[5].isNotEmpty() -> 1_000_000L
+            g[8].isNotEmpty() -> 1_000L
+            else -> 1L
+        }
+        val halfBonus = when {
+            g[6].isNotEmpty() -> 500_000L
+            g[9].isNotEmpty() -> 500L
+            else -> 0L
+        }
+        val rest = if (g[7].isEmpty()) 0L else readNumber(g[7]) ?: return null
         return try {
-            Math.addExact(Math.multiplyExact(n, scale), Math.multiplyExact(rest, 1000L)).takeIf { it > 0 }
+            val base = Math.addExact(Math.multiplyExact(n, scale), Math.multiplyExact(rest, 1_000L))
+            Math.addExact(base, halfBonus).takeIf { it > 0L }
         } catch (_: ArithmeticException) { null }
     }
 
@@ -70,7 +89,7 @@ object ExpenseParser {
             if (desc.isNotEmpty() || value != null) rows += ParsedExpense(desc, value, day)
         }
         val text = Normalizer.normalize(transcript.lowercase(Locale.ROOT), Normalizer.Form.NFC)
-        for (part in text.trim().trimEnd('.', '!', '?').split(Regex("[,;\\n]+"))) {
+        for (part in text.trim().trimEnd('.', '!', '?').split(Regex("(?:(?<![0-9]),|,(?![0-9])|[;\\n])+"))) {
             var start = 0
             for (match in money.findAll(part)) {
                 append(part.substring(start, match.range.first), amount(match))

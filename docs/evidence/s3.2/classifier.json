@@ -9,88 +9,88 @@
     "housing",
     "other"
   ],
-  "C": 0.3,
-  "valMacroF1": 0.8704314276498024,
-  "testMacroF1": 0.8145665556660411,
-  "baselineMacroF1": 0.7502256067047899,
+  "C": 0.5,
+  "valMacroF1": 0.8692876813827175,
+  "testMacroF1": 0.8517241965001526,
+  "baselineMacroF1": 0.7723755184671166,
   "confusion": [
     [
       13,
       0,
-      2,
+      0,
       0,
       1,
-      0,
-      0,
+      1,
+      1,
       0
     ],
     [
       0,
-      10,
+      13,
       0,
       0,
       0,
-      4,
-      1,
+      2,
+      0,
       1
     ],
     [
       0,
       1,
-      12,
+      11,
       0,
       0,
       1,
       1,
-      1
-    ],
-    [
-      0,
-      0,
-      0,
-      15,
-      1,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      1,
-      0,
-      15,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      2,
-      0,
-      0,
-      12,
-      0,
       2
     ],
     [
       0,
       0,
-      2,
+      0,
+      15,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
       0,
       0,
       0,
-      13,
-      1
+      0,
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      12,
+      0,
+      3
     ],
     [
       0,
       0,
       1,
+      0,
+      0,
+      0,
+      15,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
       1,
       0,
-      0,
+      1,
       0,
       14
     ]
@@ -108,13 +108,13 @@
     ],
     [
       0,
-      11,
+      13,
       0,
       0,
       0,
       0,
-      1,
-      4
+      0,
+      3
     ],
     [
       1,
@@ -163,8 +163,8 @@
       0,
       0,
       0,
-      8,
-      8
+      9,
+      7
     ],
     [
       0,
@@ -181,7 +181,7 @@
     {
       "text": "Bịch hạt điều rang",
       "actual": "food",
-      "predicted": "shopping"
+      "predicted": "housing"
     },
     {
       "text": "Mua hạt điều ở siêu thị",
@@ -191,12 +191,7 @@
     {
       "text": "Gói điều rang muối",
       "actual": "food",
-      "predicted": "shopping"
-    },
-    {
-      "text": "Vé máy bay về nhà",
-      "actual": "transport",
-      "predicted": "housing"
+      "predicted": "entertainment"
     },
     {
       "text": "Mua vé bay nội địa",
@@ -209,19 +204,9 @@
       "predicted": "entertainment"
     },
     {
-      "text": "Vé metro đến ga cuối",
-      "actual": "transport",
-      "predicted": "entertainment"
-    },
-    {
       "text": "Nạp thẻ tàu điện",
       "actual": "transport",
       "predicted": "other"
-    },
-    {
-      "text": "Vé lượt đường sắt đô thị",
-      "actual": "transport",
-      "predicted": "entertainment"
     },
     {
       "text": "Chiếc bóp đựng tiền",
@@ -239,6 +224,11 @@
       "predicted": "entertainment"
     },
     {
+      "text": "Mua vali đựng hành lý",
+      "actual": "shopping",
+      "predicted": "other"
+    },
+    {
       "text": "Đổi chiếc vali có bánh xe",
       "actual": "shopping",
       "predicted": "transport"
@@ -249,14 +239,9 @@
       "predicted": "health"
     },
     {
-      "text": "Chăm sóc vết khâu",
-      "actual": "health",
-      "predicted": "shopping"
-    },
-    {
       "text": "Nạp xèng gắp thú bông",
       "actual": "entertainment",
-      "predicted": "shopping"
+      "predicted": "other"
     },
     {
       "text": "Đổi xu ở máy gắp thú",
@@ -271,17 +256,7 @@
     {
       "text": "Tô màu tượng thạch cao",
       "actual": "entertainment",
-      "predicted": "shopping"
-    },
-    {
-      "text": "Trả tiền thuê phòng",
-      "actual": "housing",
-      "predicted": "other"
-    },
-    {
-      "text": "Mua bóng đèn cho phòng",
-      "actual": "housing",
-      "predicted": "shopping"
+      "predicted": "transport"
     },
     {
       "text": "Mua nệm để ngủ",
@@ -291,7 +266,7 @@
     {
       "text": "Đi viếng đám tang",
       "actual": "other",
-      "predicted": "shopping"
+      "predicted": "entertainment"
     },
     {
       "text": "Góp học bổng cho trẻ vùng cao",

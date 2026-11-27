@@ -28,4 +28,21 @@ class ParserGoldTest {
         assertEquals(25,cases.length())
         assertEquals(failures.toString(),emptyList<String>(),failures)
     }
+
+    @Test fun spokenVariants() {
+        val ref = LocalDate.of(2026, 3, 1)
+        val cases = listOf(
+            "Mua giày 550.000đ" to 550_000L,
+            "Trả tiền nhà một triệu rưỡi" to 1_500_000L,
+            "Đóng tiền phòng 2,5 triệu" to 2_500_000L,
+            "Đổ xăng năm chục nghìn" to 50_000L,
+            "Mua đồ ăn vặt hai chục k" to 20_000L
+        )
+        for ((input, expectedAmount) in cases) {
+            val rows = ExpenseParser.parse(input, ref)
+            assertEquals("Expected 1 item for: $input", 1, rows.size)
+            assertEquals("Amount mismatch for: $input", expectedAmount, rows.single().amount)
+            assertEquals(ref, rows.single().date)
+        }
+    }
 }

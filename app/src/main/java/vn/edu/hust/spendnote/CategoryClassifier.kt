@@ -7,6 +7,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.text.Normalizer
 import java.util.Locale
+import kotlin.math.sqrt
 
 class CategoryClassifier(assets: AssetManager) : AutoCloseable {
     private fun AssetManager.lines(name: String) = open("classifier/$name").bufferedReader().use { it.readLines() }
@@ -29,6 +30,8 @@ class CategoryClassifier(assets: AssetManager) : AutoCloseable {
         for (gram in words + words.zipWithNext { a,b -> "$a $b" }) vocab[gram]?.let { features[it] = 1f }
         terms.forEachIndexed { i, list -> features[vocab.size+i] = list.count { " $it " in sentence }.toFloat() }
         if (features.all { it == 0f }) return ExpenseCategory.OTHER
+        val norm = sqrt(features.sumOf { (it * it).toDouble() }).toFloat()
+        if (norm > 0f) for (i in features.indices) features[i] /= norm
         val logits = arrayOf(FloatArray(labels.size))
         model.run(arrayOf(features), logits)
         return ExpenseCategory.fromId(labels[logits[0].indices.maxBy { logits[0][it] }])
