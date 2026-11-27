@@ -23,6 +23,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    sourceSets["androidTest"].assets.srcDir(rootProject.file("datasets"))
     buildFeatures.viewBinding = true
     if (localAuthTest) {
         buildTypes.getByName("debug").applicationIdSuffix = ".authtest"

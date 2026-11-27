@@ -1,0 +1,84 @@
+package vn.edu.hust.spendnote
+
+import java.text.Normalizer
+import java.time.LocalDate
+import java.util.Locale
+
+data class ParsedExpense(val description: String, val amount: Long?, val date: LocalDate?)
+
+object ExpenseParser {
+    private val digits = mapOf("không" to 0, "một" to 1, "mốt" to 1, "hai" to 2, "ba" to 3,
+        "bốn" to 4, "tư" to 4, "năm" to 5, "lăm" to 5, "sáu" to 6, "bảy" to 7, "bẩy" to 7,
+        "tám" to 8, "chín" to 9)
+    private val digit = "(?:${digits.keys.joinToString("|")})"
+    private val tens = "(?:$digit\\s+mươi|mười)(?:\\s+$digit)?"
+    private val hundreds = "$digit\\s+trăm(?:\\s+(?:(?:linh|lẻ)\\s+)?(?:$tens|$digit))?"
+    private val number = "(?:[0-9]+|$hundreds|$tens|$digit)"
+    private val thousand = "(?:nghìn|ngàn|k)"
+    private val million = "(?:triệu|củ)"
+    private val money = Regex("(?<![\\p{L}\\p{N}.])($number)\\s*(?:($million)(?:\\s+($number)\\s*$thousand)?|($thousand)|đồng|đ)(?:\\s+đồng)?(?![\\p{L}\\p{N}])")
+    private val datePrefix = Regex("^(hôm nay|hôm qua|hôm kia|tuần trước|tuần sau|tháng trước|tháng sau|ngày mai|thứ (?:hai|ba|tư|năm|sáu|bảy)|chủ nhật)\\b\\s*")
+    private val missingNumber = Regex("(?<![\\p{L}\\p{N}])(?:$hundreds|$tens)$")
+
+    private fun readNumber(raw: String): Long? {
+        if (raw.first().isDigit()) return raw.toLongOrNull()
+        var value = 0
+        var unit = 0
+        for (word in raw.split(Regex("\\s+"))) {
+            when (word) {
+                "trăm" -> { value += unit * 100; unit = 0 }
+                "mươi" -> { value += unit * 10; unit = 0 }
+                "mười" -> value += 10
+                "linh", "lẻ" -> Unit
+                else -> unit = digits.getValue(word)
+            }
+        }
+        return (value + unit).toLong()
+    }
+
+    private fun amount(match: MatchResult): Long? {
+        val groups = match.groupValues
+        val n = readNumber(groups[1]) ?: return null
+        val scale = when { groups[2].isNotEmpty() -> 1000000L; groups[4].isNotEmpty() -> 1000L; else -> 1L }
+        val rest = if (groups[3].isEmpty()) 0L else readNumber(groups[3]) ?: return null
+        return try {
+            Math.addExact(Math.multiplyExact(n, scale), Math.multiplyExact(rest, 1000L)).takeIf { it > 0 }
+        } catch (_: ArithmeticException) { null }
+    }
+
+    fun parse(transcript: String, reference: LocalDate): List<ParsedExpense> {
+        var day: LocalDate? = reference
+        val rows = mutableListOf<ParsedExpense>()
+        fun append(raw: String, value: Long?) {
+            var desc = raw.trim().replaceFirst(Regex("^(?:và|rồi)\\s+"), "")
+            val prefix = datePrefix.find(desc)
+            if (prefix != null) {
+                day = when (prefix.groupValues[1]) {
+                    "hôm nay" -> reference
+                    "hôm qua" -> reference.minusDays(1)
+                    "hôm kia" -> reference.minusDays(2)
+                    else -> null
+                }
+                desc = desc.substring(prefix.range.last + 1).trim()
+            }
+            desc = desc.removeSuffix("chưa nhớ giá").trim().removeSuffix("hết").trim()
+            if (value == null) desc = desc.replace(missingNumber, "").trim()
+            val time = Regex("^lúc\\s+[0-9]+\\s+giờ\\s+").find(desc)
+            if (time != null) desc = desc.substring(time.range.last + 1) + " " + time.value.trim()
+            desc = desc.replaceFirst(Regex("^đổ\\s+(?=xăng)"), "")
+            desc = desc.replaceFirst(Regex("^(?:sáng |trưa |tối )?(?:mua|ăn|uống|trả)\\s+"), "")
+            if (desc.isNotEmpty() || value != null) rows += ParsedExpense(desc, value, day)
+        }
+        val text = Normalizer.normalize(transcript.lowercase(Locale.ROOT), Normalizer.Form.NFC)
+        for (part in text.trim().trimEnd('.', '!', '?').split(Regex("[,;\\n]+"))) {
+            var start = 0
+            for (match in money.findAll(part)) {
+                append(part.substring(start, match.range.first), amount(match))
+                start = match.range.last + 1
+            }
+            val tail = part.substring(start).trim()
+            if (tail.isNotEmpty()) append(tail, null)
+        }
+        return rows
+    }
+}
