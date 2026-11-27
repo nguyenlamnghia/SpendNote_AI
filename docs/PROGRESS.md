@@ -10,7 +10,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 |---|---|:---:|:---:|---|
 | 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | ✅ | 4/4 | |
 | 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | ✅ | 5/5 | |
-| 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | 🔵 | 2/5 | |
+| 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | 🔵 | 3/5 | |
 | 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | ⬜ | 0/5 | |
 | E1 | OCR hóa đơn sau v1.0, tùy chọn | ⬜ | 0/3 | |
 
@@ -29,7 +29,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | S2.5 | Đồng bộ hai thiết bị qua Firebase cloud, ca xung đột và đăng xuất còn ghi chờ | ✅ | 27/11/2026 · Hai AVD x86_64 API 37 và 30 chạy cùng APK v0.1 trên Firestore cloud Singapore. Đã kiểm tra tạo offline, mở lại, tải sổ trên bản cài sạch, sửa hai chiều, sửa cùng trường, sửa sau xóa và hai lựa chọn khi đăng xuất còn ghi chờ. [Bằng chứng hai máy](evidence/s2.5/README.md) · [APK v0.1](../artifacts/SpendNote-AI-v0.1.apk) |
 | S3.1 | Mic/WAV, xử lý quyền và suy luận từ âm thanh trên thiết bị | ✅ | 27/11/2026 · Pixel_7 API 37 x86_64, chế độ máy bay. Đã thử cấp/từ chối quyền, WAV mẫu, mic qua AudioRecord, Dừng sớm và tự dừng ở 15 giây, im lặng và hủy khi rời màn. Hai lượt phát WAV phở vào mic ảo đều nhận đúng câu. [Số đo và cách chạy lại](AI_REPORT.md#s31--giọng-nói-ở-trang-chủ) · [Ảnh AVD](evidence/s3.1/transcript.png) |
 | S3.2 | Classifier TFLite, so sánh baseline, kết quả Android và Python | ✅ | Macro-F1 test 0,815, baseline 0,750. Parity Android/Python đạt 10/10 trên AVD API 30. [Báo cáo](evidence/s3.2/README.md) |
-| S3.3 | Parser nhiều khoản, số lượng/giờ/mã hàng, thiếu đơn vị, hôm qua/hôm kia và kiểm thử với ngày tham chiếu cố định | ⬜ | |
+| S3.3 | Parser nhiều khoản, số lượng/giờ/mã hàng, thiếu đơn vị, hôm qua/hôm kia và kiểm thử với ngày tham chiếu cố định | ✅ | Parser Android đúng 25/25 câu, gồm cả 8 ví dụ thiết kế, đối chiếu thứ tự, mô tả, tiền và ngày. [Kiểm thử](../app/src/androidTest/java/vn/edu/hust/spendnote/ParserGoldTest.kt) |
 | S3.4 | Màn xem lại, sửa, hủy, lưu nhiều thẻ nguyên tử | ⬜ | |
 | S3.5 | Đánh giá đầu cuối trên bản ghi giữ riêng và demo giọng nói hai máy | ⬜ | |
 | S4.1 | Lịch sử, tìm/lọc, thống kê và ngân sách tháng | ⬜ | |
