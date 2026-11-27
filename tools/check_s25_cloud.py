@@ -9,7 +9,7 @@ import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
@@ -25,12 +25,23 @@ def request(url, method, data=None, token=None):
         headers["Authorization"] = "Bearer " + token
     req = Request(url, data=json.dumps(data).encode() if data is not None else None,
                   headers=headers, method=method)
-    try:
-        with urlopen(req, timeout=30) as res:
-            return json.loads(res.read() or b"{}")
-    except HTTPError as error:
-        message = json.loads(error.read())["error"]["message"]
-        raise RuntimeError(f"Cloud returned {error.code}: {message}") from None
+    signup = "accounts:signUp?" in url
+    attempts = 5 if method == "GET" or signup or "accounts:signInWithPassword?" in url else 1
+    for attempt in range(attempts):
+        try:
+            with urlopen(req, timeout=30) as res:
+                return json.loads(res.read() or b"{}")
+        except HTTPError as error:
+            message = json.loads(error.read())["error"]["message"]
+            if signup and attempt and message == "EMAIL_EXISTS":
+                # A prior request may have succeeded before its response was lost.
+                return request(url.replace("accounts:signUp?", "accounts:signInWithPassword?"), method, data)
+            raise RuntimeError(f"Cloud returned {error.code}: {message}") from None
+        except (URLError, ConnectionError, TimeoutError):
+            if attempt + 1 == attempts:
+                raise
+            print(f"Transient cloud connection error, retry {attempt + 1}", flush=True)
+            time.sleep(2 ** attempt)
 
 
 class Device:
@@ -170,7 +181,7 @@ class Device:
         path.write_bytes(png)
 
 
-def main():
+def main(voice_demo=None, apk=APK, version="0.1"):
     if not __debug__:
         raise RuntimeError("Run with Python assertions enabled to verify the acceptance criteria")
     parser = argparse.ArgumentParser(description=__doc__)
@@ -212,7 +223,7 @@ def main():
     password = str(secrets.randbelow(9 * 10**19) + 10**19)
     auth_base = "https://identitytoolkit.googleapis.com/v1/accounts:"
     result = {"startedUtc": datetime.now(timezone.utc).isoformat(), "project": PROJECT, "devices": devices,
-              "apkSha256": hashlib.sha256(APK.read_bytes()).hexdigest(), "cases": []}
+              "apkSha256": hashlib.sha256(apk.read_bytes()).hexdigest(), "cases": []}
     def record(case, **observed):
         result["cases"].append({"case": case, **observed})
         print(case, observed, flush=True)
@@ -222,14 +233,14 @@ def main():
     try:
         for dev in (a, b):
             dev.shell("settings", "put", "system", "screen_off_timeout", "1800000")
-            if "Success" not in dev.run("install", "-r", str(APK), timeout=150).decode():
+            if "Success" not in dev.run("install", "-r", str(apk), timeout=150).decode():
                 raise RuntimeError("APK installation failed")
             installed_b |= dev is b
             dev.shell("input", "keyevent", "KEYCODE_WAKEUP")
             dev.shell("wm", "dismiss-keyguard")
             dev.start()
             dev.wait(lambda: bool(dev.matches("submit") and dev.matches("password")), "login form")
-            assert re.search(r"(?m)^\s*versionName=0\.1\s*$", dev.shell("dumpsys", "package", PKG))
+            assert re.search(r"(?m)^\s*versionName=" + re.escape(version) + r"\s*$", dev.shell("dumpsys", "package", PKG))
             base = dev.shell("pm", "path", PKG).removeprefix("package:")
             assert dev.shell("sha256sum", base).split()[0] == result["apkSha256"]
         credentials = request(auth_base+"signUp?key="+key, "POST", {"email":email,"password":password,"returnSecureToken":True})
@@ -256,6 +267,10 @@ def main():
             dev.history()
             dev.ledger()
         record("both_online_empty", documents=0)
+        if voice_demo:
+            changed_network.add(a)
+            voice_demo(a, b, documents, record, args.output)
+            return
         changed_network.add(a)
         a.network(False)
         a.create(45000)

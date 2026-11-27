@@ -72,3 +72,15 @@ Pixel_7 API 37 x86_64, bản thử Android 0.5-dev, CPU hai luồng. Mỗi dòng
 Cả hai lượt mic trả về “ĂN PHỞ BỐN MƯƠI LĂM NGHÌN”. Lượt tự dừng có 14,976 giây PCM, đồng hồ của vòng thu ghi 15,013 giây. So với lượt PoC S1.2 mất 11,687 giây từ dừng đến có chữ, S3.1 đã đưa bước nạp model lên trước khi thu. Đầu vào và cách thu của hai phép thử khác nhau. Máy ARM thật và độ trễ trên nhiều người nói sẽ được đo ở các bước đánh giá tiếp theo.
 
 Từ chối quyền trong hộp thoại Android vẫn mở được form nhập tay và nhận dạng WAV. Sau khi cấp quyền qua hộp thoại, app thu được mic. Im lặng cho thông báo thử lại, chuyển sang nhập tay hoặc đưa app xuống nền hủy lượt thu. WAV phở/xăng vẫn có lỗi “đổ sang” đã ghi ở S1.2. [Kết quả gốc](evidence/s3.1/results.json) · [Bản chép lời trên AVD](evidence/s3.1/transcript.png)
+
+## S3.2–S3.5 — Đánh giá trước khi người dùng sửa
+
+| Thành phần | Tập đánh giá | Kết quả |
+|---|---|---|
+| Classifier TFLite | 128 mô tả test, các nhóm tình huống tách khỏi train và validation | Macro-F1 0,815, baseline từ khóa 0,750. Thiếu 0,035 so với mục tiêu 0,85. Có 4 mẫu Di chuyển bị đoán thành Giải trí. Android khớp Python trên 10/10 câu đối chiếu. [Ma trận nhầm lẫn](evidence/s3.2/classifier.json) |
+| Parser Kotlin | 25 câu chuẩn, ngày tham chiếu 01/03/2026 | Đúng 25/25 về số khoản, thứ tự, mô tả, tiền và ngày. Trường tiền hoặc ngày thiếu căn cứ được để trống để người dùng xác nhận. |
+| STT → thẻ | 8 WAV giọng người giữ riêng, chạy trên AVD x86_64 API 30 | Đúng 8/8 về số khoản, tiền và danh mục theo thứ tự trước khi chỉnh. H08 cho hai khoản 300.000 và 20.000 đ. [Đầu ra từng tầng](evidence/s3.5/holdout.json) |
+
+H05 chép “đo mắt” thành “đo mất”. H08 chép “mừng tân gia” thành “mừng tân ra” và “bánh giò” thành “bánh dò”. Đây là lỗi STT ở mô tả. Chạy parser và classifier trên cả bản chép của model lẫn câu tham chiếu đều cho đúng tiền và danh mục trong hai trường hợp này. Tám WAV không tham gia train hay chọn C. Câu nhắc trong manifest đã được xem khi khảo sát repo, và classifier có đặc trưng từ khóa do người triển khai biên soạn. Vì vậy kết quả trên tám bản thu chưa ước lượng được độ chính xác cho người nói mới hoặc câu chưa từng thấy.
+
+Trên tám WAV, giải mã mất 736–1.015 ms/câu. Parser và classifier mất 280 ms ở câu đầu và 4–14 ms/câu ở bảy câu tiếp theo, với một recognizer và một interpreter trong lượt đo. Kết quả này đo đường xử lý trong phép đánh giá, chưa gồm thời gian vẽ màn hình.
