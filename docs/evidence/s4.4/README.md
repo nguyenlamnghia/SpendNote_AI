@@ -7,8 +7,8 @@ Ngày đo: 27/11/2026 · Môi trường đo: **AVD `Pixel_7` API 37 `x86_64`** (
 - Đường dẫn: [artifacts/SpendNote-AI-v1.0.apk](../../../artifacts/SpendNote-AI-v1.0.apk)
 - `versionName`: `1.0` · `versionCode`: `4`
 - Tối ưu hóa: `isMinifyEnabled = true`, `isShrinkResources = true` (R8 full-mode + [app/proguard-rules.pro](../../../app/proguard-rules.pro))
-- Kích thước APK: **56.805.572 byte** (~54,17 MB), giảm **5,21 MB** so với `v0.5` (62.017.230 byte) dù đã bổ sung Thống kê/Ngân sách, Lọc lịch sử, WorkManager và DataStore.
-- SHA-256: `9c79dabdee43d5f93f6041f6157f34fca8dc10434e9972939e4533b4ac7b8e42`
+- Kích thước APK: **56.805.636 byte** (~54,17 MB), giảm **5,21 MB** so với `v0.5` (62.017.230 byte) dù đã bổ sung Thống kê/Ngân sách, Lọc lịch sử, WorkManager và DataStore.
+- SHA-256: `cb06511fa20c6d54c35fe0517dc1271417dde3facf3606429ea57fd84433a172`
 - Chữ ký: APK Signature Scheme v2 hợp lệ (`apksigner verify`).
 
 ### Thành phần native ABI và assets đóng gói

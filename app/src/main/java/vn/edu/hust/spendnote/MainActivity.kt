@@ -4,6 +4,8 @@ import android.os.Build
 import android.os.Bundle
 import android.Manifest
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
+import android.view.View
 import android.widget.PopupMenu
 import android.os.Parcelable
 import androidx.core.os.BundleCompat
@@ -181,16 +183,9 @@ class MainActivity : ComponentActivity() {
                 }
                 ui.retry.setOnClickListener { session.retryLedger() }
                 ui.addExpense.setOnClickListener { session.openExpense() }
-                ui.mic.setOnClickListener {
-                    if (session.state.value.voice == VoiceState.Recording) session.stopMic()
-                    else if (session.requestMic(checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)) {
-                        micPermission.launch(Manifest.permission.RECORD_AUDIO)
-                    }
-                }
-                ui.cancelVoice.setOnClickListener { session.cancelVoice() }
-                ui.sampleWav.setOnClickListener {
+                fun showSampleMenu(anchor: View) {
                     val titles = resources.getStringArray(R.array.voice_sample_titles)
-                    val popup = PopupMenu(this, ui.sampleWav)
+                    val popup = PopupMenu(this, anchor)
                     val files = assets.list("").orEmpty().filter { it.matches(Regex("s11-[1-6]-[0-9]+\\.wav")) }.sorted()
                     for ((i, file) in files.withIndex()) {
                         val number = file.substringAfter("s11-").substringBefore('-').toInt()
@@ -202,6 +197,21 @@ class MainActivity : ComponentActivity() {
                     }
                     popup.show()
                 }
+                ui.mic.setOnClickListener {
+                    if (session.state.value.voice == VoiceState.Recording) session.stopMic()
+                    else if (session.requestMic(checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)) {
+                        micPermission.launch(Manifest.permission.RECORD_AUDIO)
+                    }
+                }
+                ui.mic.setOnLongClickListener {
+                    val v = session.state.value.voice
+                    if (v == VoiceState.Idle || v is VoiceState.Text || v is VoiceState.Problem) {
+                        showSampleMenu(ui.mic)
+                        true
+                    } else false
+                }
+                ui.cancelVoice.setOnClickListener { session.cancelVoice() }
+                ui.sampleWav.setOnClickListener { showSampleMenu(ui.sampleWav) }
                 ui.reviewWrite.setOnClickListener { session.resolveFailure(true) }
                 ui.dismissWrite.setOnClickListener { session.resolveFailure(false) }
                 ledgerContent = LedgerContent(ui, session).also {
@@ -247,6 +257,9 @@ class MainActivity : ComponentActivity() {
         val ready = voice == VoiceState.Idle || voice is VoiceState.Text || voice is VoiceState.Problem
         ui.mic.isEnabled = ready || voice == VoiceState.Recording
         ui.mic.setText(if (voice == VoiceState.Recording) R.string.voice_stop else R.string.voice_mic)
+        ui.mic.backgroundTintList = ColorStateList.valueOf(
+            if (voice == VoiceState.Recording) 0xFF98392C.toInt() else getColor(R.color.accent)
+        )
         ui.mic.contentDescription = getString(
             when (voice) {
                 VoiceState.Recording -> R.string.a11y_mic_recording
@@ -254,7 +267,7 @@ class MainActivity : ComponentActivity() {
                 else -> R.string.a11y_mic_ready
             }
         )
-        ui.sampleWav.isEnabled = ready
+        ui.sampleWav.isEnabled = ready && !state.busy
         ui.cancelVoice.isVisible = !ready && voice != VoiceState.Permission
         ui.voiceStatus.text = when (voice) {
             VoiceState.Idle, VoiceState.Permission -> null
@@ -297,6 +310,7 @@ class MainActivity : ComponentActivity() {
         state.reminderMessage?.let(ui.reminderMessage::setText)
         ui.logout.isVisible = account && !state.busy
         ui.cancel.isVisible = account && state.busy
+        ui.sampleWav.isVisible = account && !state.busy
         ui.message.isVisible = state.message != null
         state.message?.let(ui.message::setText)
         // A locally deleted document no longer has a row on which to display pending metadata.

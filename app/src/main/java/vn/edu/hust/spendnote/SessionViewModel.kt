@@ -408,7 +408,12 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun sampleVoice(file: String) {
-        if (canStartVoice()) startVoice(file)
+        if (screen.uid == null || screen.uid != auth?.currentUser?.uid || screen.editor != null ||
+            screen.review != null || screen.busy) return
+        val ready = screen.voice == VoiceState.Idle || screen.voice is VoiceState.Text || screen.voice is VoiceState.Problem
+        if (!ready) return
+        if (screen.tab != LedgerTab.HOME) current.value = screen.copy(tab = LedgerTab.HOME, message = null)
+        startVoice(file)
     }
 
     private fun startVoice(file: String?) {
