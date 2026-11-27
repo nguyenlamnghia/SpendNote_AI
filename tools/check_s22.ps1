@@ -1,5 +1,5 @@
 # Invoked by Firebase emulators:exec after installing the isolated Android test build.
-param([string]$Serial = $env:ANDROID_SERIAL, [string]$Adb = 'adb', [switch]$Ledger, [switch]$Manual)
+param([string]$Serial = $env:ANDROID_SERIAL, [string]$Adb = 'adb', [switch]$Ledger, [switch]$Manual, [switch]$VoiceBatch)
 $ErrorActionPreference = 'Stop'
 $package = 'vn.edu.hust.spendnote.authtest'
 $runId = [Guid]::NewGuid().ToString('N')
@@ -44,7 +44,9 @@ function Disconnect-Emulators {
 try {
     Connect-Emulators
     Clear-TestApp
-    if ($Manual) {
+    if ($VoiceBatch) {
+        Test-AndroidFlow 'VoiceBatchTest' 'reviewRollbackRetry'
+    } elseif ($Manual) {
         Test-AndroidFlow 'ManualExpenseTest' 'createOffline'
         Disconnect-Emulators
         Test-AndroidFlow 'ManualExpenseTest' 'reopenEditAndDeleteOffline'
@@ -61,4 +63,4 @@ try {
 } finally {
     Disconnect-Emulators
 }
-if (!$Ledger -and !$Manual) { Test-AndroidFlow 'AccountFlowTest' 'reopenOffline' }
+if (!$Ledger -and !$Manual -and !$VoiceBatch) { Test-AndroidFlow 'AccountFlowTest' 'reopenOffline' }

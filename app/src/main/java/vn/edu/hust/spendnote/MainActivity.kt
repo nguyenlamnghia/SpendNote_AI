@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import vn.edu.hust.spendnote.databinding.AuthFormBinding
 import vn.edu.hust.spendnote.databinding.ExpenseEditorBinding
 import vn.edu.hust.spendnote.databinding.LedgerShellBinding
+import vn.edu.hust.spendnote.databinding.VoiceReviewBinding
 
 class MainActivity : ComponentActivity() {
     private val session: SessionViewModel by viewModels()
@@ -32,6 +33,7 @@ class MainActivity : ComponentActivity() {
     private var visibleForm: AuthForm? = null
     private var ledgerContent: LedgerContent? = null
     private var editor: ExpenseEditor? = null
+    private var reviewScreen: ReviewScreen? = null
     private var historyOwner: String? = null
     private var historyPosition: Parcelable? = null
 
@@ -40,6 +42,7 @@ class MainActivity : ComponentActivity() {
             val state = session.state.value
             when {
                 state.editor != null -> if (!state.submitting) session.closeEditor()
+                state.review != null -> session.cancelReview()
                 state.voice != VoiceState.Idle -> session.cancelVoice()
                 state.busy -> session.cancelSignOut()
                 state.uid != null -> session.selectTab(LedgerTab.HOME)
@@ -58,7 +61,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 session.state.collect { state ->
-                    back.isEnabled = state.editor != null || state.voice != VoiceState.Idle || state.busy ||
+                    back.isEnabled = state.review != null || state.editor != null || state.voice != VoiceState.Idle || state.busy ||
                         state.form != AuthForm.LOGIN || state.tab != LedgerTab.HOME
                     if (state.uid == null) showAuth(state) else showLedger(state)
                 }
@@ -86,6 +89,7 @@ class MainActivity : ComponentActivity() {
     private fun showAuth(state: SessionState) {
         val rebuild = form == null || visibleForm != state.form
         if (rebuild) {
+            reviewScreen = null
             editor = null
             shell = null
             ledgerContent = null
@@ -134,6 +138,7 @@ class MainActivity : ComponentActivity() {
 
     private fun showLedger(state: SessionState) {
         if (shell == null || state.uid != visibleUid) {
+            reviewScreen = null
             editor = null
             form = null
             visibleForm = null
@@ -189,11 +194,24 @@ class MainActivity : ComponentActivity() {
                 setContentView(it.ui.root)
             }
             activeEditor.show(draft, state.submitting)
+            if (state.review != null) {
+                activeEditor.ui.editorTitle.setText(R.string.review_card_title)
+                activeEditor.ui.saveExpense.setText(R.string.review_apply)
+            }
             return
         }
-        if (editor != null) {
+        val review = state.review
+        if (review != null) {
+            val page = reviewScreen ?: ReviewScreen(VoiceReviewBinding.inflate(layoutInflater), session).also { reviewScreen = it }
+            if (page.ui.root.parent == null) setContentView(page.ui.root)
+            editor = null
+            page.show(review, state.submitting)
+            return
+        }
+        if (editor != null || reviewScreen != null) {
             getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(editor?.ui?.root?.windowToken, 0)
             editor = null
+            reviewScreen = null
             setContentView(ui.root)
         }
         ui.addExpense.isVisible = state.tab == LedgerTab.HOME && !state.busy
@@ -217,9 +235,11 @@ class MainActivity : ComponentActivity() {
         val snapshot = state.ledger as? LedgerState.Snapshot
         val missing = failure?.let { it.missing || (it.draft.original != null && snapshot?.confirmed == true &&
             snapshot.expenses.none { row -> row.id == it.draft.id }) } == true
-        ui.writeError.isVisible = failure != null
-        ui.reviewWrite.isVisible = failure != null && !missing && !state.busy
-        ui.dismissWrite.isVisible = failure != null && !state.busy
+        val hasFailure = failure != null || state.rejectedGroups.isNotEmpty()
+        ui.writeError.isVisible = hasFailure
+        ui.reviewWrite.isVisible = hasFailure && !missing && !state.busy
+        ui.dismissWrite.isVisible = hasFailure && !state.busy
+        if (failure == null && hasFailure) ui.writeError.setText(R.string.review_failed)
         if (failure != null) ui.writeError.text = getString(
             if (missing) R.string.expense_missing else R.string.write_error,
             failure.draft.description.ifBlank { getString(failure.draft.category.label) })

@@ -1,4 +1,16 @@
 <resources>
+    <string name="review_title">Xem lại khoản chi</string>
+    <string name="review_source">Câu nhận được</string>
+    <string name="review_number">%1$d. %2$s</string>
+    <string name="review_save">Lưu tất cả</string>
+    <string name="review_edit">Sửa</string>
+    <string name="review_remove">Bỏ khoản</string>
+    <string name="review_empty">Đã bỏ hết các khoản.</string>
+    <string name="review_missing_money">Cần xác nhận số tiền</string>
+    <string name="review_missing_date">Cần xác nhận ngày chi</string>
+    <string name="review_apply">Áp dụng</string>
+    <string name="review_card_title">Sửa khoản nháp</string>
+    <string name="review_failed">Chưa lưu được nhóm khoản chi. Hãy xem lại trước khi thử lại.</string>
     <string name="app_name">SpendNote AI</string>
     <string name="login">Đăng nhập</string>
     <string name="register">Đăng ký</string>
