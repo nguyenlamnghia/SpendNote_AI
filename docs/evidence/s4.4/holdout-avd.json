@@ -1,0 +1,236 @@
+{
+  "correct": 8,
+  "count": 8,
+  "cases": [
+    {
+      "file": "h01.wav",
+      "transcript": "MỘT SUẤT BÁNH CUỐN BA MƯƠI HAI NGHÌN",
+      "expected": [
+        {
+          "categoryId": "food",
+          "amountVnd": 32000
+        }
+      ],
+      "beforeEdit": [
+        {
+          "description": "một suất bánh cuốn",
+          "amountVnd": 32000,
+          "categoryId": "food"
+        }
+      ],
+      "onReferenceTranscript": [
+        {
+          "description": "một suất bánh cuốn",
+          "amountVnd": 32000,
+          "categoryId": "food"
+        }
+      ],
+      "decodeMs": 371,
+      "parseClassifyMs": 96,
+      "correct": true
+    },
+    {
+      "file": "h02.wav",
+      "transcript": "ĐI PHÀ QUA SÔNG MƯỜI LĂM NGÀN",
+      "expected": [
+        {
+          "categoryId": "transport",
+          "amountVnd": 15000
+        }
+      ],
+      "beforeEdit": [
+        {
+          "description": "đi phà qua sông",
+          "amountVnd": 15000,
+          "categoryId": "transport"
+        }
+      ],
+      "onReferenceTranscript": [
+        {
+          "description": "đi phà qua sông",
+          "amountVnd": 15000,
+          "categoryId": "transport"
+        }
+      ],
+      "decodeMs": 188,
+      "parseClassifyMs": 6,
+      "correct": true
+    },
+    {
+      "file": "h03.wav",
+      "transcript": "MUA KHĂN CHOÀNG CỔ CHÍN MƯƠI NGHÌN",
+      "expected": [
+        {
+          "categoryId": "shopping",
+          "amountVnd": 90000
+        }
+      ],
+      "beforeEdit": [
+        {
+          "description": "khăn choàng cổ",
+          "amountVnd": 90000,
+          "categoryId": "shopping"
+        }
+      ],
+      "onReferenceTranscript": [
+        {
+          "description": "khăn choàng cổ",
+          "amountVnd": 90000,
+          "categoryId": "shopping"
+        }
+      ],
+      "decodeMs": 230,
+      "parseClassifyMs": 7,
+      "correct": true
+    },
+    {
+      "file": "h04.wav",
+      "transcript": "HÔM QUA ĐÓNG PHÍ THI THỬ TÁM MƯƠI NGHÌN",
+      "expected": [
+        {
+          "categoryId": "education",
+          "amountVnd": 80000
+        }
+      ],
+      "beforeEdit": [
+        {
+          "description": "đóng phí thi thử",
+          "amountVnd": 80000,
+          "categoryId": "education"
+        }
+      ],
+      "onReferenceTranscript": [
+        {
+          "description": "đóng phí thi thử",
+          "amountVnd": 80000,
+          "categoryId": "education"
+        }
+      ],
+      "decodeMs": 216,
+      "parseClassifyMs": 4,
+      "correct": true
+    },
+    {
+      "file": "h05.wav",
+      "transcript": "ĐO MẤT HẾT NĂM MƯƠI NGHÌN",
+      "expected": [
+        {
+          "categoryId": "health",
+          "amountVnd": 50000
+        }
+      ],
+      "beforeEdit": [
+        {
+          "description": "đo mất",
+          "amountVnd": 50000,
+          "categoryId": "health"
+        }
+      ],
+      "onReferenceTranscript": [
+        {
+          "description": "đo mắt",
+          "amountVnd": 50000,
+          "categoryId": "health"
+        }
+      ],
+      "decodeMs": 178,
+      "parseClassifyMs": 14,
+      "correct": true
+    },
+    {
+      "file": "h06.wav",
+      "transcript": "VÉ XEM MÚA RỐI NƯỚC MỘT TRĂM NGHÌN",
+      "expected": [
+        {
+          "categoryId": "entertainment",
+          "amountVnd": 100000
+        }
+      ],
+      "beforeEdit": [
+        {
+          "description": "vé xem múa rối nước",
+          "amountVnd": 100000,
+          "categoryId": "entertainment"
+        }
+      ],
+      "onReferenceTranscript": [
+        {
+          "description": "vé xem múa rối nước",
+          "amountVnd": 100000,
+          "categoryId": "entertainment"
+        }
+      ],
+      "decodeMs": 185,
+      "parseClassifyMs": 3,
+      "correct": true
+    },
+    {
+      "file": "h07.wav",
+      "transcript": "THAY KHÓA CỬA PHÒNG TRỌ HAI TRĂM NGHÌN",
+      "expected": [
+        {
+          "categoryId": "housing",
+          "amountVnd": 200000
+        }
+      ],
+      "beforeEdit": [
+        {
+          "description": "thay khóa cửa phòng trọ",
+          "amountVnd": 200000,
+          "categoryId": "housing"
+        }
+      ],
+      "onReferenceTranscript": [
+        {
+          "description": "thay khóa cửa phòng trọ",
+          "amountVnd": 200000,
+          "categoryId": "housing"
+        }
+      ],
+      "decodeMs": 196,
+      "parseClassifyMs": 4,
+      "correct": true
+    },
+    {
+      "file": "h08.wav",
+      "transcript": "MỪNG TÂN RA BA TRĂM NGHÌN ĂN BÁNH DÒ HAI MƯƠI NGHÌN",
+      "expected": [
+        {
+          "categoryId": "other",
+          "amountVnd": 300000
+        },
+        {
+          "categoryId": "food",
+          "amountVnd": 20000
+        }
+      ],
+      "beforeEdit": [
+        {
+          "description": "mừng tân ra",
+          "amountVnd": 300000,
+          "categoryId": "other"
+        },
+        {
+          "description": "bánh dò",
+          "amountVnd": 20000,
+          "categoryId": "food"
+        }
+      ],
+      "onReferenceTranscript": [
+        {
+          "description": "mừng tân gia",
+          "amountVnd": 300000,
+          "categoryId": "other"
+        },
+        {
+          "description": "bánh giò",
+          "amountVnd": 20000,
+          "categoryId": "food"
+        }
+      ],
+      "decodeMs": 274,
+      "parseClassifyMs": 6,
+      "correct": true
+    }
+  ]
+}

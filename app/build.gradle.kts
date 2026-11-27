@@ -18,9 +18,21 @@ android {
         applicationId = "vn.edu.hust.spendnote"
         minSdk = 26
         targetSdk = 34
-        versionCode = 3
-        versionName = "0.5"
+        versionCode = 4
+        versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
 
     sourceSets["androidTest"].assets.srcDir(rootProject.file("datasets"))
