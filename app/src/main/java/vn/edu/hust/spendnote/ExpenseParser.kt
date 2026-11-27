@@ -11,7 +11,8 @@ object ExpenseParser {
         "bốn" to 4, "tư" to 4, "năm" to 5, "lăm" to 5, "sáu" to 6, "bảy" to 7, "bẩy" to 7,
         "tám" to 8, "chín" to 9)
     private val digit = "(?:${digits.keys.joinToString("|")})"
-    private val tens = "(?:$digit\\s+(?:mươi|chục)|mười)(?:\\s+$digit)?"
+    private val shortTens = "(?:hai|ba|bốn|năm|sáu|bảy|bẩy|tám|chín)\\s+(?:mốt|tư|lăm)"
+    private val tens = "(?:$digit\\s+(?:mươi|chục)(?:\\s+$digit)?|mười(?:\\s+$digit)?|$shortTens)"
     private val hundreds = "$digit\\s+trăm(?:\\s+(?:(?:linh|lẻ)\\s+)?(?:$tens|$digit))?"
     private val groupedInt = "[0-9]{1,3}(?:\\.[0-9]{3})+"
     private val decimalNum = "[0-9]+[.,][0-9]+"
@@ -24,10 +25,12 @@ object ExpenseParser {
     private val money = Regex(
         "(?<![\\p{L}\\p{N}.])(?:($decimalNum)\\s*(?:($million)|($thousand))|($number)\\s*(?:($million)(?:\\s+(rưỡi)|\\s+($number)\\s*$thousand)?|($thousand)(?:\\s+(rưỡi))?|đồng|đ)(?:\\s+đồng)?)(?![\\p{L}\\p{N}])"
     )
-    private val datePrefix = Regex("^(hôm nay|hôm qua|hôm kia|tuần trước|tuần sau|tháng trước|tháng sau|ngày mai|thứ (?:hai|ba|tư|năm|sáu|bảy)|chủ nhật)\\b\\s*")
-    private val explicitDateWord = Regex("^(?:ngày\\s+|mùng\\s+|mồng\\s+)($smallNum)\\s+tháng\\s+($monthWord)(?:\\s+năm\\s+($yearExpr))?\\b\\s*")
-    private val explicitDateSlash = Regex("^(?:ngày\\s+)?([0-9]{1,2})[/-]([0-9]{1,2})(?:[/-]([0-9]{4}))?\\b\\s*")
+    private val timeOfDay = "(?:(?:lúc\\s+)?(?:sáng|trưa|chiều|tối|đêm)\\s+)"
+    private val datePrefix = Regex("^(?:$timeOfDay)?(hôm nay|hôm qua|hôm kia|hôm trước|tuần trước|tuần sau|tháng trước|tháng sau|ngày mai|thứ (?:hai|ba|tư|năm|sáu|bảy)|chủ nhật)\\b\\s*")
+    private val explicitDateWord = Regex("^(?:$timeOfDay)?(?:ngày\\s+|mùng\\s+|mồng\\s+)($smallNum)\\s+tháng\\s+($monthWord)(?:\\s+năm\\s+($yearExpr))?\\b\\s*")
+    private val explicitDateSlash = Regex("^(?:$timeOfDay)?(?:ngày\\s+)?([0-9]{1,2})[/-]([0-9]{1,2})(?:[/-]([0-9]{4}))?\\b\\s*")
     private val missingNumber = Regex("(?<![\\p{L}\\p{N}])(?:$hundreds|$tens)$")
+    private val trailingCostWord = Regex("(?:^|\\s+)hết(?:\\s+(?:mười|$digit))?$")
 
     private fun readMonth(raw: String): Int? = when (raw) {
         "giêng" -> 1
@@ -52,9 +55,13 @@ object ExpenseParser {
 
     private fun readNumber(raw: String): Long? {
         if (raw.first().isDigit()) return raw.replace(".", "").toLongOrNull()
+        val words = raw.split(Regex("\\s+"))
+        if (words.size == 2 && words[0] in digits && words[1] in setOf("mốt", "tư", "lăm")) {
+            return (digits.getValue(words[0]) * 10 + digits.getValue(words[1])).toLong()
+        }
         var value = 0
         var unit = 0
-        for (word in raw.split(Regex("\\s+"))) {
+        for (word in words) {
             when (word) {
                 "trăm" -> { value += unit * 100; unit = 0 }
                 "mươi", "chục" -> { value += unit * 10; unit = 0 }
@@ -124,12 +131,12 @@ object ExpenseParser {
                 }
                 desc = desc.substring(prefix.range.last + 1).trim()
             }
-            desc = desc.removeSuffix("chưa nhớ giá").trim().removeSuffix("hết").trim()
+            desc = desc.removeSuffix("chưa nhớ giá").trim().replace(trailingCostWord, "").trim()
             if (value == null) desc = desc.replace(missingNumber, "").trim()
             val time = Regex("^lúc\\s+[0-9]+\\s+giờ\\s+").find(desc)
             if (time != null) desc = desc.substring(time.range.last + 1) + " " + time.value.trim()
             desc = desc.replaceFirst(Regex("^đổ\\s+(?=xăng)"), "")
-            desc = desc.replaceFirst(Regex("^(?:sáng |trưa |tối )?(?:mua|ăn|uống|trả)\\s+"), "")
+            desc = desc.replaceFirst(Regex("^(?:$timeOfDay)?(?:mua|ăn|uống|trả)\\s+"), "")
             if (desc.isNotEmpty() || value != null) rows += ParsedExpense(desc, value, day)
         }
         val text = Normalizer.normalize(transcript.lowercase(Locale.ROOT), Normalizer.Form.NFC)
