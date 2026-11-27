@@ -1,0 +1,42 @@
+[
+  {
+    "text": "Mua thịt ba chỉ",
+    "label": "food"
+  },
+  {
+    "text": "Mua trứng để rán",
+    "label": "food"
+  },
+  {
+    "text": "Thay bóng đèn pha xe",
+    "label": "transport"
+  },
+  {
+    "text": "Váy liền thân mới",
+    "label": "shopping"
+  },
+  {
+    "text": "Xin bảng điểm",
+    "label": "education"
+  },
+  {
+    "text": "Bộ thử đường huyết cá nhân",
+    "label": "health"
+  },
+  {
+    "text": "Tiền chơi máy gắp thú",
+    "label": "entertainment"
+  },
+  {
+    "text": "Chuyển chủ nhà tiền thuê",
+    "label": "housing"
+  },
+  {
+    "text": "Lì xì em nhỏ",
+    "label": "other"
+  },
+  {
+    "text": "Boa cho người mang hành lý",
+    "label": "other"
+  }
+]

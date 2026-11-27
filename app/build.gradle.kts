@@ -38,6 +38,7 @@ androidComponents.beforeVariants(androidComponents.selector().withBuildType("rel
 }
 
 dependencies {
+    implementation("org.tensorflow:tensorflow-lite:2.16.1")
     implementation("androidx.activity:activity-ktx:1.10.1")
     implementation("androidx.fragment:fragment:1.8.6")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
