@@ -177,7 +177,7 @@ class MainActivity : ComponentActivity() {
                 }
                 ui.reviewWrite.setOnClickListener { session.resolveFailure(true) }
                 ui.dismissWrite.setOnClickListener { session.resolveFailure(false) }
-                ledgerContent = LedgerContent(ui, session::openExpense).also {
+                ledgerContent = LedgerContent(ui, session).also {
                     if (historyOwner == state.uid && state.tab == LedgerTab.HISTORY) it.restorePosition = historyPosition
                 }
                 historyOwner = null
@@ -262,6 +262,6 @@ class MainActivity : ComponentActivity() {
         state.message?.let(ui.message::setText)
         // A locally deleted document no longer has a row on which to display pending metadata.
         val ledger = if (state.outstandingWrites > 0 && snapshot != null) snapshot.copy(pending = true) else state.ledger
-        ledgerContent?.show(state.tab, ledger)
+        ledgerContent?.show(state, ledger)
     }
 }

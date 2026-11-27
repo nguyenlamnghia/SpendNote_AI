@@ -16,6 +16,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
+import java.time.YearMonth
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
@@ -39,6 +40,12 @@ data class SessionState(
     val busy: Boolean = false,
     val message: Int? = null,
     val ledger: LedgerState = LedgerState.Loading,
+    val budgets: BudgetState = BudgetState.Loading,
+    val historyFilter: HistoryFilter = HistoryFilter(),
+    val statsMonth: YearMonth = YearMonth.now(),
+    val budgetDraft: String? = null,
+    val budgetMessage: Int? = null,
+    val savingBudget: Boolean = false,
     val voice: VoiceState = VoiceState.Idle,
     val review: VoiceReview? = null,
     val rejectedGroups: List<VoiceReview> = emptyList(),
@@ -58,6 +65,8 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     private var generation = 0L
     private val expenses by lazy { ExpenseRepository(FirebaseFirestore.getInstance()) }
     private var ledgerJob: Job? = null
+    private var budgetJob: Job? = null
+    private var pendingBudget: Pair<YearMonth, Long?>? = null
     private var sessionVersion = 0L
     private var voiceInput: VoiceInput? = null
 
@@ -78,6 +87,8 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         val user = service.currentUser
         if (user?.uid == screen.uid) return
         ledgerJob?.cancel()
+        budgetJob?.cancel()
+        pendingBudget = null
         voiceInput?.close()
         voiceInput = null
         sessionVersion++
@@ -85,7 +96,34 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         formEmail = ""
         formPassword = ""
         current.value = SessionState(uid = user?.uid, email = user?.email)
-        if (user != null) observeLedger(user.uid)
+        if (user != null) {
+            observeLedger(user.uid)
+            observeBudgets(user.uid)
+        }
+    }
+
+    private fun observeBudgets(uid: String) {
+        budgetJob = viewModelScope.launch {
+            expenses.observeBudgets(uid)
+                .catch {
+                    if (screen.uid == uid) {
+                        pendingBudget = null
+                        current.value = screen.copy(budgets = BudgetState.ReadError, savingBudget = false)
+                    }
+                }
+                .collect { snapshot ->
+                    if (screen.uid == uid) {
+                        val target = pendingBudget
+                        val reflected = target != null && snapshot.budgets[target.first]?.limitVnd == target.second
+                        if (reflected) pendingBudget = null
+                        current.value = if (reflected && screen.savingBudget) {
+                            screen.copy(budgets = snapshot, savingBudget = false, budgetDraft = null, budgetMessage = null)
+                        } else {
+                            screen.copy(budgets = snapshot)
+                        }
+                    }
+                }
+        }
     }
 
     private fun observeLedger(uid: String) {
@@ -114,10 +152,132 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
 
     fun retryLedger() {
         val uid = screen.uid ?: return
-        if (screen.ledger != LedgerState.ReadError) return
-        ledgerJob?.cancel()
-        current.value = screen.copy(ledger = LedgerState.Loading)
-        observeLedger(uid)
+        var updated = screen
+        if (updated.ledger == LedgerState.ReadError) {
+            ledgerJob?.cancel()
+            updated = updated.copy(ledger = LedgerState.Loading)
+            current.value = updated
+            observeLedger(uid)
+        }
+        if (updated.budgets == BudgetState.ReadError) {
+            budgetJob?.cancel()
+            current.value = screen.copy(budgets = BudgetState.Loading)
+            observeBudgets(uid)
+        }
+    }
+
+    fun setHistoryQuery(query: String) {
+        if (screen.uid != null && screen.historyFilter.query != query) {
+            current.value = screen.copy(historyFilter = screen.historyFilter.copy(query = query))
+        }
+    }
+
+    fun setHistoryMonth(month: YearMonth?) {
+        if (screen.uid != null && screen.historyFilter.month != month) {
+            current.value = screen.copy(historyFilter = screen.historyFilter.copy(month = month))
+        }
+    }
+
+    fun setHistoryCategory(category: ExpenseCategory?) {
+        if (screen.uid != null && screen.historyFilter.category != category) {
+            current.value = screen.copy(historyFilter = screen.historyFilter.copy(category = category))
+        }
+    }
+
+    fun clearHistoryFilters() {
+        if (screen.uid != null && screen.historyFilter.active) {
+            current.value = screen.copy(historyFilter = HistoryFilter())
+        }
+    }
+
+    fun shiftStatsMonth(deltaMonths: Long) {
+        if (screen.uid != null && !screen.savingBudget) {
+            current.value = screen.copy(
+                statsMonth = screen.statsMonth.plusMonths(deltaMonths),
+                budgetDraft = null,
+                budgetMessage = null
+            )
+        }
+    }
+
+    fun setBudgetDraft(text: String) {
+        if (screen.uid != null && !screen.savingBudget && screen.budgetDraft != text) {
+            current.value = screen.copy(budgetDraft = text, budgetMessage = null)
+        }
+    }
+
+    fun saveBudget() {
+        val uid = screen.uid ?: return
+        if (uid != auth?.currentUser?.uid || screen.busy || screen.savingBudget) return
+        val month = screen.statsMonth
+        val existing = (screen.budgets as? BudgetState.Snapshot)?.budgets?.get(month)
+        val raw = screen.budgetDraft ?: existing?.limitVnd?.toString().orEmpty()
+        val limit = parsePositiveVnd(raw)
+        if (limit == null) {
+            current.value = screen.copy(budgetMessage = R.string.invalid_amount)
+            return
+        }
+        if (existing?.limitVnd == limit && !existing.pending) {
+            current.value = screen.copy(budgetDraft = null, budgetMessage = null)
+            return
+        }
+        val version = sessionVersion
+        pendingBudget = month to limit
+        current.value = screen.copy(
+            savingBudget = true,
+            budgetMessage = null,
+            outstandingWrites = screen.outstandingWrites + 1
+        )
+        val task = expenses.saveBudget(uid, month, limit)
+        if (screen.budgets == BudgetState.ReadError) {
+            pendingBudget = null
+            current.value = screen.copy(savingBudget = false)
+        }
+        task.addOnCompleteListener { result ->
+            if (version != sessionVersion || uid != auth.currentUser?.uid) return@addOnCompleteListener
+            if (pendingBudget == month to limit) pendingBudget = null
+            var next = screen.copy(
+                outstandingWrites = (screen.outstandingWrites - 1).coerceAtLeast(0),
+                savingBudget = false
+            )
+            if (!result.isSuccessful) {
+                if (next.busy) generation++
+                next = next.copy(busy = false, message = null, budgetMessage = R.string.budget_save_error)
+            }
+            current.value = next
+        }
+    }
+
+    fun deleteBudget() {
+        val uid = screen.uid ?: return
+        if (uid != auth?.currentUser?.uid || screen.busy || screen.savingBudget) return
+        val month = screen.statsMonth
+        val existing = (screen.budgets as? BudgetState.Snapshot)?.budgets?.get(month) ?: return
+        val version = sessionVersion
+        pendingBudget = month to null
+        current.value = screen.copy(
+            savingBudget = true,
+            budgetMessage = null,
+            outstandingWrites = screen.outstandingWrites + 1
+        )
+        val task = expenses.deleteBudget(uid, month)
+        if (screen.budgets == BudgetState.ReadError) {
+            pendingBudget = null
+            current.value = screen.copy(savingBudget = false)
+        }
+        task.addOnCompleteListener { result ->
+            if (version != sessionVersion || uid != auth.currentUser?.uid) return@addOnCompleteListener
+            if (pendingBudget == month to null) pendingBudget = null
+            var next = screen.copy(
+                outstandingWrites = (screen.outstandingWrites - 1).coerceAtLeast(0),
+                savingBudget = false
+            )
+            if (!result.isSuccessful) {
+                if (next.busy) generation++
+                next = next.copy(busy = false, message = null, budgetMessage = R.string.budget_save_error)
+            }
+            current.value = next
+        }
     }
 
     fun changeForm(form: AuthForm, email: String) {
