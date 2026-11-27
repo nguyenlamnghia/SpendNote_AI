@@ -1,5 +1,6 @@
 package vn.edu.hust.spendnote
 
+import android.os.Build
 import android.os.Bundle
 import android.Manifest
 import android.content.pm.PackageManager
@@ -26,6 +27,9 @@ class MainActivity : ComponentActivity() {
     private val session: SessionViewModel by viewModels()
     private val micPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
         session.micPermission(it)
+    }
+    private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        session.notificationPermission(it)
     }
     private var form: AuthFormBinding? = null
     private var shell: LedgerShellBinding? = null
@@ -67,6 +71,11 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        session.refreshReminder()
     }
 
     override fun onStop() {
@@ -152,6 +161,18 @@ class MainActivity : ComponentActivity() {
                 ui.account.setOnClickListener { session.selectTab(LedgerTab.ACCOUNT) }
                 ui.logout.setOnClickListener { session.signOut() }
                 ui.cancel.setOnClickListener { session.cancelSignOut() }
+                ui.reminderSwitch.setOnClickListener {
+                    if (!ui.reminderSwitch.isChecked) {
+                        session.setReminderEnabled(false)
+                    } else if (Build.VERSION.SDK_INT >= 33 &&
+                        checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        ui.reminderSwitch.isChecked = false
+                        notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    } else {
+                        session.setReminderEnabled(true)
+                    }
+                }
                 ui.retry.setOnClickListener { session.retryLedger() }
                 ui.addExpense.setOnClickListener { session.openExpense() }
                 ui.mic.setOnClickListener {
@@ -256,6 +277,11 @@ class MainActivity : ComponentActivity() {
         ui.emailLabel.isVisible = account
         ui.email.isVisible = account || state.tab == LedgerTab.HOME
         ui.email.text = state.email
+        ui.reminderSection.isVisible = account
+        ui.reminderSwitch.isChecked = state.reminderEnabled
+        ui.reminderSwitch.isEnabled = !state.busy
+        ui.reminderMessage.isVisible = account && state.reminderMessage != null
+        state.reminderMessage?.let(ui.reminderMessage::setText)
         ui.logout.isVisible = account && !state.busy
         ui.cancel.isVisible = account && state.busy
         ui.message.isVisible = state.message != null

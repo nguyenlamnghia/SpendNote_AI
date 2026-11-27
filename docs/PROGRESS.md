@@ -11,7 +11,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | ✅ | 4/4 | |
 | 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | ✅ | 5/5 | |
 | 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | ✅ | 5/5 | |
-| 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | 🔵 | 1/5 | |
+| 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | 🔵 | 2/5 | |
 | E1 | OCR hóa đơn sau v1.0, tùy chọn | ⬜ | 0/3 | |
 
 ## Công việc
@@ -33,7 +33,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | S3.4 | Màn xem lại, sửa, hủy, lưu nhiều thẻ nguyên tử | ✅ | Kiểm thử trên AVD xác minh sửa, bỏ, hủy, tạo lại Activity, chạm lưu lặp và rollback cả batch khi một thẻ sai Rules. Retry cùng UUID cho đúng 105.000 đ. [Ca nghiệm thu](../app/src/androidTest/java/vn/edu/hust/spendnote/VoiceBatchTest.kt) |
 | S3.5 | Đánh giá đầu cuối trên bản ghi giữ riêng và demo giọng nói hai máy | ✅ | 8/8 WAV đúng số khoản, tiền và danh mục trước sửa. Demo mic ảo và batch 105.000 đ đạt trên hai AVD với Firebase cloud. [APK v0.5](../artifacts/SpendNote-AI-v0.5.apk) · [Bằng chứng](evidence/s3.5/README.md) |
 | S4.1 | Lịch sử, tìm/lọc, thống kê và ngân sách tháng | ✅ | 27/11/2026 · AVD x86_64, Firebase Auth/Firestore Emulator. Cả 2 ca `StatsBudgetHistoryTest` và 2 ca hồi quy `LedgerFlowTest` đều đạt. Đã kiểm tra tìm kiếm không dấu/có dấu, lọc tháng/danh mục, xóa bộ lọc, phân bổ danh mục theo phần trăm, đặt/sửa/xóa ngân sách (kể cả offline chờ đồng bộ), vượt ngân sách, đổi sang tháng trống và đồng bộ ngân sách với client thứ hai. [Kiểm thử](../app/src/androidTest/java/vn/edu/hust/spendnote/StatsBudgetHistoryTest.kt) · [Ảnh ngân sách](evidence/s4.1/s41-stats-budget.png) · [Ảnh vượt ngân sách](evidence/s4.1/s41-stats-over.png) |
-| S4.2 | Lịch nhắc buổi tối bằng WorkManager, quyền thông báo, nghiệm thu UC1–UC7 và các tình huống lỗi | ⬜ | |
+| S4.2 | Lịch nhắc buổi tối bằng WorkManager, quyền thông báo, nghiệm thu UC1–UC7 và các tình huống lỗi | ✅ | 27/11/2026 · Pixel_7 API 37 x86_64, Auth/Firestore Emulator. `test:reminder` đạt 4/4 (tính độ trễ 21h, từ chối quyền, lịch duy nhất 24h, kích hoạt worker offline, reset DataStore khi đăng xuất, thu hồi quyền không crash và tự tắt khi quay lại). Chạy lại toàn bộ hồi quy UC1–UC7 (`test`, `test:accounts`, `test:review`, `test:manual`, `test:ledger`, `test:stats`) đều đạt. [Báo cáo S4.2](evidence/s4.2/README.md) · [Kiểm thử](../app/src/androidTest/java/vn/edu/hust/spendnote/EveningReminderTest.kt) · [Ảnh thu hồi quyền](evidence/s4.2/s42-reminder-revoked.png) |
 | S4.3 | TalkBack, Scanner, nhãn mic, biểu đồ và kết quả rà soát | ⬜ | |
 | S4.4 | Bản Release, kiểm tra native ABI và benchmark thực tế | ⬜ | |
 | S4.5 | README, báo cáo AI, slide, hướng dẫn bảo vệ và video | ⬜ | |
@@ -84,8 +84,8 @@ Dùng hai thiết bị A, B và hai tài khoản thử riêng biệt. Ghi kết 
 | UC6 · Đồng bộ máy mới | A ghi ngoại tuyến, khởi động lại vẫn thấy khoản chờ. B chỉ thấy sau khi A gửi thành công. Đăng nhập lại trên bản cài sạch tải đúng sổ | S2.5 · A ghi 45.000 đ offline và dừng/mở lại tiến trình. B và cloud còn 0 khoản. A có mạng, B nhận đúng một khoản. Xóa dữ liệu app thử trên B rồi đăng nhập lại vẫn thấy 45.000 đ. |
 | UC6 · Xung đột | A và B sửa cùng trường, đối chiếu giá trị cuối. A xóa khoản rồi B gửi thao tác sửa cũ, khoản đã xóa vẫn biến mất trên cả hai máy sau đồng bộ | S2.5 · B ghi 80.000 đ, A gửi 70.000 đ sau. A, B và cloud hội tụ ở 70.000 đ. Sau khi A xóa, bản sửa 90.000 đ từ B bị từ chối, B hiện thông báo khoản đã bị xóa và cloud còn 0 document. |
 | UC7 · Đổi tài khoản | Offline còn ghi chờ có thể hủy chờ để trở lại sổ. Sau khi xử lý xong ghi chờ, đổi chủ sổ, màn hình không hiện dữ liệu phiên trước. Cache trên đĩa có thể còn dữ liệu | S2.2 · Hủy chờ đăng xuất, đồng bộ rồi đổi từ A sang B và thấy đúng email B. S2.3 · Khi sổ A có 27 khoản với tổng hôm nay 150.000 đ, đăng xuất và đăng nhập B. B có danh sách trống và tổng hôm nay 0 đ sau snapshot server. S2.5 · Trên cloud, hủy chờ giữ đúng phiên A. Chờ tới khi A có mạng hoàn tất đăng xuất và B nhận khoản 12.000 đ. |
-| Nhắc cuối ngày | Bật hai lần chỉ có một lịch. Kích hoạt worker thấy thông báo offline. Tắt nhắc hoặc đăng xuất hủy lịch, thu hồi quyền giữa hai lượt chạy thì worker bỏ qua và công tắc trở về tắt khi mở lại. Đổi tài khoản thấy nhắc tắt | |
-| Quyền trên server | Chủ sổ đọc/ghi được. Khách và tài khoản khác bị từ chối dù biết đường dẫn. Batch có một khoản sai bị từ chối toàn bộ | |
+| Nhắc cuối ngày | Bật hai lần chỉ có một lịch. Kích hoạt worker thấy thông báo offline. Tắt nhắc hoặc đăng xuất hủy lịch, thu hồi quyền giữa hai lượt chạy thì worker bỏ qua và công tắc trở về tắt khi mở lại. Đổi tài khoản thấy nhắc tắt | S4.2 · Đã xác minh trên AVD API 37: bật lặp giữ đúng 1 `PeriodicWorkRequest`, worker phát thông báo khi ngắt mạng, đăng xuất reset DataStore + hủy lịch/thông báo và tài khoản B thấy tắt, thu hồi `POST_NOTIFICATIONS` khiến worker bỏ qua êm và màn Tài khoản tự đối chiếu về tắt. [Bằng chứng](evidence/s4.2/README.md) |
+| Quyền trên server | Chủ sổ đọc/ghi được. Khách và tài khoản khác bị từ chối dù biết đường dẫn. Batch có một khoản sai bị từ chối toàn bộ | S2.1 & S4.2 · 57/57 kiểm thử Rules đạt trên Auth/Firestore Emulator (`npm test`), gồm CRUD chủ sổ, từ chối khách/tài khoản khác trên cả `transactions` và `budgets`, và rollback toàn bộ batch khi một khoản sai schema. [Kiểm thử](../tests/firebase.test.mjs) |
 
 ## Số liệu đưa vào báo cáo
 

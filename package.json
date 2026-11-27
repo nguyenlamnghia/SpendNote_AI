@@ -8,7 +8,8 @@
     "test:accounts": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"powershell -NoProfile -ExecutionPolicy Bypass -File tools/check_s22.ps1\"",
     "test:ledger": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"powershell -NoProfile -ExecutionPolicy Bypass -File tools/check_s22.ps1 -Ledger\"",
     "test:manual": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"powershell -NoProfile -ExecutionPolicy Bypass -File tools/check_s22.ps1 -Manual\"",
-    "test:stats": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"powershell -NoProfile -ExecutionPolicy Bypass -File tools/check_s22.ps1 -Stats\""
+    "test:stats": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"powershell -NoProfile -ExecutionPolicy Bypass -File tools/check_s22.ps1 -Stats\"",
+    "test:reminder": "firebase emulators:exec --project demo-spendnote --only auth,firestore \"powershell -NoProfile -ExecutionPolicy Bypass -File tools/check_s22.ps1 -Reminder\""
   },
   "devDependencies": {
     "@grpc/grpc-js": "1.9.16",

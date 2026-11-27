@@ -43,6 +43,14 @@
     <string name="wait_for_sync">Đang chờ xử lý các thay đổi trước khi đăng xuất…</string>
     <string name="cancel_wait">Hủy chờ</string>
     <string name="sync_failed">Chưa thể hoàn tất đồng bộ. Bạn có thể thử đăng xuất lại.</string>
+    <string name="reminder_toggle">Nhắc ghi chi tiêu buổi tối</string>
+    <string name="reminder_hint">Nhắc mở sổ lúc 21:00 hằng ngày trên thiết bị này, hoạt động cả khi ngoại tuyến.</string>
+    <string name="reminder_permission_denied">Cần quyền thông báo để bật nhắc buổi tối. Sổ vẫn hoạt động bình thường.</string>
+    <string name="reminder_revoked">Thông báo đã bị tắt trong Cài đặt hệ thống nên lịch nhắc đã được tắt.</string>
+    <string name="reminder_channel_name">Nhắc ghi chi tiêu buổi tối</string>
+    <string name="reminder_channel_desc">Thông báo nhắc mở SpendNote AI để ghi lại các khoản chi trong ngày.</string>
+    <string name="reminder_notif_title">Nhắc ghi chi tiêu hôm nay</string>
+    <string name="reminder_notif_body">Mở SpendNote AI để ghi nhanh các khoản chi trong ngày.</string>
     <string name="ledger_loading">Đang tải sổ…</string>
     <string name="ledger_error">Chưa đọc được dữ liệu sổ.</string>
     <string name="retry_ledger">Thử tải lại</string>
