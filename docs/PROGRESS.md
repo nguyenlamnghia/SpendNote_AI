@@ -11,7 +11,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | ✅ | 4/4 | |
 | 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | ✅ | 5/5 | |
 | 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | ✅ | 5/5 | |
-| 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | 🔵 | 3/5 | |
+| 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | 🔵 | 4/5 | |
 | E1 | OCR hóa đơn sau v1.0, tùy chọn | ⬜ | 0/3 | |
 
 ## Công việc
@@ -35,7 +35,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | S4.1 | Lịch sử, tìm/lọc, thống kê và ngân sách tháng | ✅ | 27/11/2026 · AVD x86_64, Firebase Auth/Firestore Emulator. Cả 2 ca `StatsBudgetHistoryTest` và 2 ca hồi quy `LedgerFlowTest` đều đạt. Đã kiểm tra tìm kiếm không dấu/có dấu, lọc tháng/danh mục, xóa bộ lọc, phân bổ danh mục theo phần trăm, đặt/sửa/xóa ngân sách (kể cả offline chờ đồng bộ), vượt ngân sách, đổi sang tháng trống và đồng bộ ngân sách với client thứ hai. [Kiểm thử](../app/src/androidTest/java/vn/edu/hust/spendnote/StatsBudgetHistoryTest.kt) · [Ảnh ngân sách](evidence/s4.1/s41-stats-budget.png) · [Ảnh vượt ngân sách](evidence/s4.1/s41-stats-over.png) |
 | S4.2 | Lịch nhắc buổi tối bằng WorkManager, quyền thông báo, nghiệm thu UC1–UC7 và các tình huống lỗi | ✅ | 27/11/2026 · Pixel_7 API 37 x86_64, Auth/Firestore Emulator. `test:reminder` đạt 4/4 (tính độ trễ 21h, từ chối quyền, lịch duy nhất 24h, kích hoạt worker offline, reset DataStore khi đăng xuất, thu hồi quyền không crash và tự tắt khi quay lại). Chạy lại toàn bộ hồi quy UC1–UC7 (`test`, `test:accounts`, `test:review`, `test:manual`, `test:ledger`, `test:stats`) đều đạt. [Báo cáo S4.2](evidence/s4.2/README.md) · [Kiểm thử](../app/src/androidTest/java/vn/edu/hust/spendnote/EveningReminderTest.kt) · [Ảnh thu hồi quyền](evidence/s4.2/s42-reminder-revoked.png) |
 | S4.3 | TalkBack, Scanner, nhãn mic, biểu đồ và kết quả rà soát | ✅ | 27/11/2026 · Pixel_7 API 37 x86_64. Đã sửa vùng chạm ≥ 48dp, nhãn động nút mic, nhãn phân biệt từng thẻ duyệt, mô tả biểu đồ ngân sách/danh mục bằng chữ, `accessibilityHeading` và độ tương phản màu. `npm.cmd run test:a11y` đạt trên cả 6 màn hình cùng luồng TalkBack `ACTION_CLICK` (ghi mẫu phở/xăng → duyệt 2 thẻ → lưu tăng từ 140.000 lên 245.000 đ). [Báo cáo S4.3](evidence/s4.3/README.md) · [Kiểm thử](../app/src/androidTest/java/vn/edu/hust/spendnote/AccessibilityAuditTest.kt) · [Ảnh Thống kê](evidence/s4.3/s43-stats-a11y.png) |
-| S4.4 | Bản Release, kiểm tra native ABI và benchmark thực tế | ⬜ | |
+| S4.4 | Bản Release, kiểm tra native ABI và benchmark thực tế | ✅ | 27/11/2026 · Build Release `v1.0` (`versionCode=4`, R8 minify + shrink resources) đạt **56.805.572 byte** (giảm 5,21 MB so với v0.5), đủ ABI `arm64-v8a` và `x86_64`, ký v2 hợp lệ. Đã phát hiện và sửa lỗi R8 với `WorkDatabase_Impl`. Trên AVD `Pixel_7` API 37 `x86_64`: khởi chạy nguội 3.289 ms, 0 crash/ANR, RAM nhàn rỗi 69,1 MB, RAM đỉnh khi suy luận 272,0 MB, 8/8 holdout đúng, decode TB 229,8 ms. Chưa đo trên điện thoại ARM thật. [Báo cáo S4.4](evidence/s4.4/README.md) · [APK v1.0](../artifacts/SpendNote-AI-v1.0.apk) |
 | S4.5 | README, báo cáo AI, slide, hướng dẫn bảo vệ và video | ⬜ | |
 | E1.1 | Chọn ảnh và OCR cục bộ | ⬜ | |
 | E1.2 | Bóc tổng tiền, kiểm thử 10 hóa đơn | ⬜ | |
@@ -48,7 +48,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | Máy phát triển | Windows, AMD Ryzen 7 5700 | |
 | AVD A / thiết bị B | Pixel 7 API 33/34 x86_64, AVD thứ hai hoặc máy Android thật | S1.1 chạy trên Pixel_7 API 37 x86_64 với WHPX. Android báo MemTotal 4.006.188 kB. ADB xác nhận PocRecorderActivity ở foreground và đọc được sáu bản thu. S2.5 dùng thêm AVD SpendNote_B_API30, Android 11 x86_64, dữ liệu riêng. |
 | Android Studio / AGP / Kotlin / Android SDK | Ghi phiên bản khi tạo app | Android Studio build AI-262.10968.63.2622.16975389, SDK ở D:\Android\Sdk, Build Tools 36.0.0. AGP 9.3.0 (Kotlin tích hợp), Gradle 9.5.0, compileSdk 37, targetSdk 34. Đã đối chiếu app/build/intermediates/apk/debug/app-debug.apk với APK cài trên máy ảo bằng SHA-256. |
-| STT / classifier | Tên và phiên bản engine, model, kích thước assets, ABI đã chạy | |
+| STT / classifier | Tên và phiên bản engine, model, kích thước assets, ABI đã chạy | Sherpa-ONNX 1.12.35 + Zipformer vi 30M int8 (assets 33,92 MB) + LiteRT/TFLite 2.16.1 `category.tflite` (79,2 KB). Đóng gói `arm64-v8a` và `x86_64`, đã chạy thực tế trên `x86_64`. |
 | Firebase | Spark, Email/Password, Firestore Standard, phiên bản Android SDK và Rules | Emulator Suite trên Windows, Node 24.14.1, JDK 21, Firebase CLI 15.37.0, Firestore Emulator 1.22.0 Standard, SDK JavaScript 13.4.0. Android BoM 34.14.0 (Auth 24.1.0, Firestore 26.3.0) build được với Kotlin tích hợp của AGP 9.3.0. |
 
 **Chạy lại S2.1.** Từ gốc repo chạy `npm ci` rồi `npm test` (trên PowerShell có thể dùng `npm.cmd`). CLI khởi động hai emulator cho project `demo-spendnote`, chạy kiểm thử rồi tắt. Bộ thử đăng ký hai tài khoản Email/Password, đăng nhập lại cùng uid ở client thứ hai, kiểm tra cả quyền của khách. Với batch hai khoản 45.000 và 60.000 đ, client thứ hai thấy tổng tăng 105.000 đ sau khi server chấp nhận. Một danh mục sai khiến cả hai khoản bị hoàn nguyên. [Cấu hình emulator](../firebase.json) · [Kịch bản](../tests/firebase.test.mjs)
@@ -91,14 +91,14 @@ Dùng hai thiết bị A, B và hai tài khoản thử riêng biệt. Ghi kết 
 
 | Chỉ số | Cách đo hoặc mục tiêu dự kiến | PoC | MVP | Release |
 |---|---|---|---|---|
-| Kích thước APK, assets và RAM đỉnh | Ghi ABI, kích thước bản cài, RAM khi suy luận | | | |
-| Tải model và độ trễ STT | Tách tải lần đầu với từ lúc dừng ghi đến lúc có chữ. Mốc tham khảo < 2 giây cho câu 5 giây sau khi tải model | Pixel_7 API 37: tải lần đầu 15.675 ms. Mic: 11.687 ms từ dừng thu đến có chữ khi nạp mới recognizer, trong đó 694 ms giải mã. | S3.1 · Nạp trước mic 9.955 ms. Từ dừng tới chữ 1.148 ms khi bấm Dừng và 1.533 ms khi tự dừng với cùng engine. Hai lượt trên AVD với WAV S1.1 phát qua mic ảo. | |
-| Parser | Số câu cho đúng đáp án trên 25 câu, mục tiêu ≥ 23/25 | | 25/25 câu chuẩn trên Android, gồm 8 câu thiết kế. | |
-| Classifier | Macro-F1 trên test giữ riêng, mục tiêu ≥ 0,85. Đặt cạnh kết quả baseline từ khóa | | Macro-F1 **0,852** (`LinearSVC` + L2-norm) so với baseline **0,772** — đạt mục tiêu ≥ 0,85. | |
-| Độ trễ parser + classifier | Đo thời gian xử lý từng câu trên AVD, ghi số lần đo | | 8 câu: lượt đầu 280 ms, bảy lượt tiếp theo 4–14 ms. | |
-| Đúng đầu cuối trước khi sửa | Số bản đúng số khoản, tiền và danh mục / 8 bản ghi giữ riêng. Lưu một ca sai và tầng gây lỗi | | 8/8 WAV giữ riêng đúng số khoản, tiền và danh mục. STT chép sai từ ở h05 và h08. | |
-| Đồng bộ A → B | Từ lúc A có mạng trở lại đến lúc B nhận đúng dữ liệu, kèm điều kiện mạng và số lần thử | | S2.5 · Hai lượt lần lượt mất 4,422 và 3,875 giây từ lệnh bật mạng của A đến khi ADB đọc được khoản đã đồng bộ trên B. Hai AVD dùng Firebase cloud Singapore. [Điều kiện đo](evidence/s2.5/README.md) | |
-| Release và khả năng tiếp cận | Số lượt chạy, crash/ANR, phát hiện từ Scanner và kết quả dùng TalkBack | | | |
+| Kích thước APK, assets và RAM đỉnh | Ghi ABI, kích thước bản cài, RAM khi suy luận | Debug 93,8 MB (x86_64 + arm64-v8a) | v0.5: 62,02 MB (x86_64 + arm64-v8a) | v1.0 Release (R8): **56,81 MB** (`arm64-v8a` + `x86_64`), assets ~35,6 MB. AVD `x86_64`: RAM nhàn rỗi 69,1 MB, RAM đỉnh suy luận **272,0 MB** (chưa đo máy thật). |
+| Tải model và độ trễ STT | Tách tải lần đầu với từ lúc dừng ghi đến lúc có chữ. Mốc tham khảo < 2 giây cho câu 5 giây sau khi tải model | Pixel_7 API 37: tải lần đầu 15.675 ms. Mic: 11.687 ms từ dừng thu đến có chữ khi nạp mới recognizer, trong đó 694 ms giải mã. | S3.1 · Nạp trước mic 9.955 ms. Từ dừng tới chữ 1.148 ms khi bấm Dừng và 1.533 ms khi tự dừng với cùng engine. Hai lượt trên AVD với WAV S1.1 phát qua mic ảo. | AVD `Pixel_7` API 37: 8 WAV giữ riêng giải mã TB **229,8 ms** (178–371 ms). |
+| Parser | Số câu cho đúng đáp án trên 25 câu, mục tiêu ≥ 23/25 | | 25/25 câu chuẩn trên Android, gồm 8 câu thiết kế. | 25/25 câu chuẩn + 5/5 biến thể khẩu ngữ (`550.000đ`, `một triệu rưỡi`, `2,5 triệu`, `năm chục nghìn`, `hai chục k`). |
+| Classifier | Macro-F1 trên test giữ riêng, mục tiêu ≥ 0,85. Đặt cạnh kết quả baseline từ khóa | | Macro-F1 **0,852** (`LinearSVC` + L2-norm) so với baseline **0,772** — đạt mục tiêu ≥ 0,85. | Giữ nguyên model `category.tflite` (79,2 KB), parity Android–Python 10/10. |
+| Độ trễ parser + classifier | Đo thời gian xử lý từng câu trên AVD, ghi số lần đo | | 8 câu: lượt đầu 280 ms, bảy lượt tiếp theo 4–14 ms. | AVD API 37 (8 câu): lượt đầu **96 ms**, bảy lượt sau **3–14 ms**. |
+| Đúng đầu cuối trước khi sửa | Số bản đúng số khoản, tiền và danh mục / 8 bản ghi giữ riêng. Lưu một ca sai và tầng gây lỗi | | 8/8 WAV giữ riêng đúng số khoản, tiền và danh mục. STT chép sai từ ở h05 và h08. | **8/8** WAV giữ riêng đúng số khoản, tiền và danh mục (STT vẫn chép sai mô tả ở h05/h08). |
+| Đồng bộ A → B | Từ lúc A có mạng trở lại đến lúc B nhận đúng dữ liệu, kèm điều kiện mạng và số lần thử | | S2.5 · Hai lượt lần lượt mất 4,422 và 3,875 giây từ lệnh bật mạng của A đến khi ADB đọc được khoản đã đồng bộ trên B. Hai AVD dùng Firebase cloud Singapore. [Điều kiện đo](evidence/s2.5/README.md) | Giữ nguyên kiến trúc đồng bộ Firestore SDK, mở rộng sang `budgets/{yyyy-MM}`. |
+| Release và khả năng tiếp cận | Số lượt chạy, crash/ANR, phát hiện từ Scanner và kết quả dùng TalkBack | | | Release `v1.0` khởi chạy nguội 3.289 ms, **0 crash / 0 ANR**. S4.3: 0 lỗi vùng chạm `< 48dp` và nhãn đọc trên 6 màn hình; luồng TalkBack `ACTION_CLICK` ghi/duyệt/lưu đạt. |
 
 ## Nhật ký quyết định và kiến thức bảo vệ
 
