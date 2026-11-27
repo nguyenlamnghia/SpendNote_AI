@@ -38,6 +38,18 @@ sealed interface LedgerState {
 class ExpenseRepository(private val db: FirebaseFirestore) {
     private fun transactions(uid: String) = db.collection("users").document(uid).collection("transactions")
 
+    fun writeGroup(uid: String, group: VoiceReview): Task<Void> {
+        require(group.valid)
+        val batch = db.batch()
+        group.cards.forEach { card ->
+            require(card.original == null)
+            batch.set(transactions(uid).document(card.id), card.fields() + mapOf(
+                "inputSource" to "voice", "createdAt" to requireNotNull(card.createdAt),
+                "updatedAt" to FieldValue.serverTimestamp()))
+        }
+        return batch.commit()
+    }
+
     fun write(uid: String, draft: ExpenseDraft): Task<Void> {
         val doc = transactions(uid).document(draft.id)
         if (draft.confirmDelete) {

@@ -94,13 +94,13 @@ class VoiceFlowTest {
     private fun state(a: MainActivity) = ViewModelProvider(a)[SessionViewModel::class.java].state.value.voice
 
     private fun result(): VoiceState.Text {
-        await("transcript") { state(it) is VoiceState.Text || state(it) is VoiceState.Problem }
+        await("transcript") { it.findViewById<View>(R.id.review_transcript)?.isShown == true || state(it) is VoiceState.Problem }
         lateinit var value: VoiceState.Text
         app.onActivity {
             val voice = state(it)
             assertTrue("Unexpected voice state: $voice", voice is VoiceState.Text)
             value = voice as VoiceState.Text
-            assertTrue(it.findViewById<TextView>(R.id.voice_status).text.contains(value.transcript))
+            assertEquals(value.transcript,it.findViewById<TextView>(R.id.review_transcript).text.toString())
         }
         return value
     }
@@ -132,6 +132,7 @@ class VoiceFlowTest {
         val image = instrumentation.uiAutomation.takeScreenshot()
         File(context.filesDir, "s31-transcript.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
         image.recycle()
+        click(R.id.cancel_group)
         sample("Ăn phở")
         val warm = result()
         assertNull(warm.loadMs)
@@ -164,6 +165,7 @@ class VoiceFlowTest {
                 assertTrue("auto-stop duration: ${value.captureMs}", value.captureMs!! in 13500L..15500L)
             }
             assertNotNull(value.stopToTextMs)
+            click(R.id.cancel_group)
         }
         click(R.id.mic)
         await("recording silence") { state(it) == VoiceState.Recording }

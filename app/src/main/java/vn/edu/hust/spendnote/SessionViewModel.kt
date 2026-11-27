@@ -13,6 +13,9 @@ import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
@@ -37,6 +40,8 @@ data class SessionState(
     val message: Int? = null,
     val ledger: LedgerState = LedgerState.Loading,
     val voice: VoiceState = VoiceState.Idle,
+    val review: VoiceReview? = null,
+    val rejectedGroups: List<VoiceReview> = emptyList(),
     val editor: ExpenseDraft? = null,
     val submitting: Boolean = false,
     val outstandingWrites: Int = 0,
@@ -89,14 +94,16 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
                 .catch {
                     if (screen.uid == uid) {
                         val next = screen.copy(ledger = LedgerState.ReadError)
-                        current.value = if (next.submitting) next.copy(editor = null, submitting = false) else next
+                        current.value = if (next.submitting) next.copy(editor = null, review = null, voice = VoiceState.Idle, submitting = false) else next
                     }
                 }
                 .collect { snapshot ->
                     if (screen.uid == uid) {
                         val next = screen.copy(ledger = snapshot)
                         val draft = next.editor
-                        current.value = if (next.submitting && draft != null && (draft.reflectedIn(snapshot) ||
+                        current.value = if (next.submitting && next.review?.cards?.all { it.reflectedIn(snapshot) } == true) {
+                            next.copy(review = null, submitting = false, voice = VoiceState.Idle)
+                        } else if (next.submitting && draft != null && (draft.reflectedIn(snapshot) ||
                             (draft.original != null && snapshot.expenses.none { it.id == draft.id }))) {
                             next.copy(editor = null, submitting = false)
                         } else next
@@ -174,14 +181,14 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun selectTab(tab: LedgerTab) {
-        if (screen.uid != null && !screen.busy && screen.editor == null) {
+        if (screen.uid != null && !screen.busy && screen.editor == null && screen.review == null) {
             if (tab != screen.tab) cancelVoice()
             current.value = screen.copy(tab = tab, message = null)
         }
     }
 
     private fun canStartVoice() = screen.uid != null && screen.uid == auth?.currentUser?.uid &&
-        screen.tab == LedgerTab.HOME && screen.editor == null && !screen.busy &&
+        screen.tab == LedgerTab.HOME && screen.editor == null && screen.review == null && !screen.busy &&
         (screen.voice == VoiceState.Idle || screen.voice is VoiceState.Text || screen.voice is VoiceState.Problem)
 
     fun requestMic(granted: Boolean): Boolean {
@@ -203,8 +210,62 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     private fun startVoice(file: String?) {
         val input = voiceInput ?: VoiceInput(getApplication()) { state ->
             current.value = screen.copy(voice = state)
+            if (state is VoiceState.Text) prepareReview(state)
         }.also { voiceInput = it }
         input.start(file)
+    }
+
+    private fun prepareReview(result: VoiceState.Text) {
+        val reference = LocalDate.now()
+        viewModelScope.launch {
+            val cards = try {
+                withContext(Dispatchers.Default) {
+                    CategoryClassifier(getApplication<Application>().assets).use { voiceDrafts(result.transcript, reference, it) }
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                if (screen.voice === result) current.value = screen.copy(voice = VoiceState.Problem(R.string.voice_decode_error))
+                return@launch
+            }
+            if (screen.voice === result) current.value = screen.copy(review = VoiceReview(result.transcript, cards))
+        }
+    }
+
+    fun editCard(id: String) {
+        val card = screen.review?.cards?.find { it.id == id } ?: return
+        if (!screen.submitting) current.value = screen.copy(editor = card)
+    }
+
+    fun removeCard(id: String) {
+        val review = screen.review ?: return
+        if (!screen.submitting) current.value = screen.copy(review = review.copy(cards = review.cards.filterNot { it.id == id }))
+    }
+
+    fun cancelReview() {
+        if (!screen.submitting) current.value = screen.copy(review = null, voice = VoiceState.Idle)
+    }
+
+    fun saveGroup() {
+        val uid = screen.uid ?: return
+        val review = screen.review ?: return
+        if (!review.valid || screen.editor != null || screen.busy || screen.submitting || auth?.uid != uid) return
+        val timestamp = review.cards.first().createdAt ?: Timestamp.now()
+        val operation = review.copy(cards = review.cards.map { it.copy(createdAt = timestamp) })
+        val version = sessionVersion
+        current.value = screen.copy(review = operation, submitting = true, outstandingWrites = screen.outstandingWrites + 1)
+        val task = expenses.writeGroup(uid, operation)
+        if (screen.ledger == LedgerState.ReadError) current.value = screen.copy(review = null, submitting = false, voice = VoiceState.Idle)
+        task.addOnCompleteListener {
+            if (version != sessionVersion || auth.currentUser?.uid != uid) return@addOnCompleteListener
+            var next = screen.copy(outstandingWrites = screen.outstandingWrites - 1)
+            if (next.review === operation && next.submitting) next = next.copy(review = null, submitting = false, voice = VoiceState.Idle)
+            if (!it.isSuccessful) {
+                if (next.busy) generation++
+                next = next.copy(busy = false, message = null, rejectedGroups = next.rejectedGroups + operation)
+            }
+            current.value = next
+        }
     }
 
     fun stopMic() {
@@ -249,6 +310,11 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         val uid = screen.uid ?: return
         val draft = screen.editor ?: return
         if (uid != auth?.currentUser?.uid || screen.busy || screen.submitting) return
+        screen.review?.let { group ->
+            if (draft.validAmount && draft.validDate) current.value = screen.copy(editor = null,
+                review = group.copy(cards = group.cards.map { if (it.id == draft.id) draft else it }))
+            return
+        }
         if (!draft.confirmDelete) {
             if (!draft.validAmount || !draft.validDate) return
             if (draft.original != null && draft.fields().isEmpty()) {
@@ -282,6 +348,12 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun resolveFailure(reopen: Boolean) {
+        if (screen.busy || screen.editor != null || screen.review != null) return
+        if (screen.failures.isEmpty() && screen.rejectedGroups.isNotEmpty()) {
+            current.value = screen.copy(review = if (reopen) screen.rejectedGroups.first() else null,
+                rejectedGroups = screen.rejectedGroups.drop(1), tab = LedgerTab.HOME)
+            return
+        }
         val failure = screen.failures.firstOrNull() ?: return
         if (screen.busy || screen.editor != null) return
         current.value = screen.copy(failures = screen.failures.drop(1), editor = if (reopen) failure.draft else null)
@@ -290,7 +362,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     fun signOut() {
         val service = auth ?: return
         val uid = screen.uid ?: return
-        if (screen.busy || screen.editor != null || service.currentUser?.uid != uid) return
+        if (screen.busy || screen.editor != null || screen.review != null || service.currentUser?.uid != uid) return
         val request = ++generation
         current.value = screen.copy(busy = true, message = R.string.wait_for_sync)
         FirebaseFirestore.getInstance().waitForPendingWrites().addOnCompleteListener {
