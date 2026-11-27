@@ -39,7 +39,9 @@ class ParserGoldTest {
             "Mua đồ ăn vặt hai chục k" to 20_000L,
             "Ăn trưa hết năm mươi ca" to 50_000L,
             "Gửi xe năm ca" to 5_000L,
-            "Trực hai ca sáng hết 40 nghìn" to 40_000L
+            "Trực hai ca sáng hết 40 nghìn" to 40_000L,
+            "Ăn phở bốn lăm nghìn" to 45_000L,
+            "Lúc tối ăn nem hết bốn mươi nghìn" to 40_000L
         )
         for ((input, expectedAmount) in cases) {
             val rows = ExpenseParser.parse(input, ref)
@@ -57,6 +59,8 @@ class ParserGoldTest {
             Triple("Mùng 5 tháng 11 mua sách 120k", 120_000L, LocalDate.of(2026, 11, 5)),
             Triple("Ngày 25 tháng 12 năm 2025 mua quà 200k", 200_000L, LocalDate.of(2025, 12, 25)),
             Triple("12/11 uống cà phê 35k", 35_000L, LocalDate.of(2026, 11, 12)),
+            Triple("Sáng hôm qua ăn phở hết mười bốn mươi nghìn", 40_000L, LocalDate.of(2026, 11, 26)),
+            Triple("Hôm trước mua sách 80 nghìn", 80_000L, null),
             Triple("Ngày 31 tháng 2 ăn phở 45k", 45_000L, null)
         )
         for ((input, expectedAmount, expectedDate) in cases) {
