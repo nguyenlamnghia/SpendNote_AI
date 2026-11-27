@@ -16,6 +16,101 @@
                 <TextView android:id="@+id/ledger_status" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="6dp" android:textColor="@color/accent" android:accessibilityLiveRegion="polite"/>
                 <Button android:id="@+id/retry" style="@style/LinkButton" android:text="@string/retry_ledger"/>
+                <LinearLayout android:id="@+id/history_controls" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical"
+                    android:layout_marginTop="8dp" android:visibility="gone">
+                    <EditText android:id="@+id/history_search" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:minHeight="48dp"
+                        android:hint="@string/history_search_hint" android:singleLine="true"
+                        android:imeOptions="actionSearch" android:inputType="text"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginTop="4dp">
+                        <Spinner android:id="@+id/history_month" android:layout_width="0dp"
+                            android:layout_height="wrap_content" android:layout_weight="1"
+                            android:minHeight="48dp"/>
+                        <Spinner android:id="@+id/history_category" android:layout_width="0dp"
+                            android:layout_height="wrap_content" android:layout_weight="1"
+                            android:minHeight="48dp"/>
+                    </LinearLayout>
+                    <Button android:id="@+id/clear_filters" style="@style/LinkButton"
+                        android:text="@string/clear_filters" android:visibility="gone"/>
+                    <TextView android:id="@+id/history_filter_empty" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                        android:text="@string/history_filter_empty" android:textColor="@color/ink"
+                        android:accessibilityLiveRegion="polite" android:visibility="gone"/>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/stats_section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical"
+                    android:layout_marginTop="8dp" android:visibility="gone">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <Button android:id="@+id/stats_prev_month" style="@style/LinkButton"
+                            android:layout_width="wrap_content" android:text="@string/stats_prev_month"/>
+                        <TextView android:id="@+id/stats_month_label" android:layout_width="0dp"
+                            android:layout_height="wrap_content" android:layout_weight="1"
+                            android:gravity="center" android:textSize="16sp"
+                            android:textColor="@color/ink" android:fontFamily="sans-serif-medium"/>
+                        <Button android:id="@+id/stats_next_month" style="@style/LinkButton"
+                            android:layout_width="wrap_content" android:text="@string/stats_next_month"/>
+                    </LinearLayout>
+                    <TextView android:id="@+id/stats_empty_month" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                        android:text="@string/stats_empty_month" android:textColor="@color/ink"
+                        android:accessibilityLiveRegion="polite" android:visibility="gone"/>
+                    <LinearLayout android:id="@+id/budget_card" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:layout_marginTop="12dp" android:padding="14dp"
+                        android:background="#FFFFFF">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal" android:gravity="center_vertical">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:text="@string/budget_title"
+                                android:textSize="16sp" android:textColor="@color/ink"
+                                android:fontFamily="sans-serif-medium"/>
+                            <TextView android:id="@+id/budget_pending" android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:text="@string/ledger_pending"
+                                android:textSize="13sp" android:textColor="@color/accent"
+                                android:visibility="gone"/>
+                        </LinearLayout>
+                        <TextView android:id="@+id/budget_summary" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                            android:textSize="15sp" android:textColor="@color/ink"
+                            android:accessibilityLiveRegion="polite"/>
+                        <ProgressBar android:id="@+id/budget_progress"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent" android:layout_height="8dp"
+                            android:layout_marginTop="8dp" android:max="100"
+                            android:progressTint="@color/accent" android:visibility="gone"/>
+                        <EditText android:id="@+id/budget_input" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                            android:minHeight="48dp" android:hint="@string/budget_input_hint"
+                            android:singleLine="true" android:inputType="number"/>
+                        <TextView android:id="@+id/budget_message" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                            android:textColor="#98392C" android:accessibilityLiveRegion="polite"
+                            android:visibility="gone"/>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal" android:gravity="center_vertical"
+                            android:layout_marginTop="8dp">
+                            <Button android:id="@+id/save_budget" style="@style/PrimaryButton"
+                                android:layout_width="0dp" android:layout_weight="1"
+                                android:layout_marginTop="0dp" android:text="@string/budget_save"/>
+                            <Button android:id="@+id/delete_budget" style="@style/LinkButton"
+                                android:layout_width="wrap_content" android:text="@string/budget_delete"
+                                android:visibility="gone"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/stats_categories_section" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:layout_marginTop="16dp" android:visibility="gone">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="@string/stats_categories_title" android:textSize="16sp"
+                            android:textColor="@color/ink" android:fontFamily="sans-serif-medium"/>
+                        <LinearLayout android:id="@+id/stats_categories" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:orientation="vertical"
+                            android:layout_marginTop="6dp"/>
+                    </LinearLayout>
+                </LinearLayout>
                 <LinearLayout android:id="@+id/voice_controls" android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:orientation="vertical">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"

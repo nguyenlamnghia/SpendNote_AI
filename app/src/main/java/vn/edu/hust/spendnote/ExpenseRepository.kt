@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
+import java.time.YearMonth
 
 data class Expense(
     val id: String,
@@ -20,6 +21,12 @@ data class Expense(
     val amountVnd: Long,
     val description: String,
     val categoryId: String,
+    val pending: Boolean
+)
+
+data class Budget(
+    val month: YearMonth,
+    val limitVnd: Long,
     val pending: Boolean
 )
 
@@ -35,8 +42,51 @@ sealed interface LedgerState {
     }
 }
 
+sealed interface BudgetState {
+    data object Loading : BudgetState
+    data object ReadError : BudgetState
+    data class Snapshot(
+        val budgets: Map<YearMonth, Budget>,
+        val fromCache: Boolean,
+        val pending: Boolean
+    ) : BudgetState {
+        val confirmed: Boolean get() = !fromCache && !pending
+    }
+}
+
 class ExpenseRepository(private val db: FirebaseFirestore) {
     private fun transactions(uid: String) = db.collection("users").document(uid).collection("transactions")
+    private fun budgets(uid: String) = db.collection("users").document(uid).collection("budgets")
+
+    fun saveBudget(uid: String, month: YearMonth, limitVnd: Long): Task<Void> {
+        require(limitVnd > 0)
+        return budgets(uid).document(month.toString()).set(
+            mapOf("limitVnd" to limitVnd, "updatedAt" to FieldValue.serverTimestamp())
+        )
+    }
+
+    fun deleteBudget(uid: String, month: YearMonth): Task<Void> =
+        budgets(uid).document(month.toString()).delete()
+
+    fun observeBudgets(uid: String): Flow<BudgetState.Snapshot> =
+        budgets(uid)
+            .snapshots(MetadataChanges.INCLUDE)
+            .map { snapshot ->
+                val map = buildMap {
+                    for (doc in snapshot.documents) {
+                        val budget = readBudget(doc) ?: continue
+                        put(budget.month, budget)
+                    }
+                }
+                BudgetState.Snapshot(map, snapshot.metadata.isFromCache, snapshot.metadata.hasPendingWrites())
+            }
+            .flowOn(Dispatchers.Default)
+
+    private fun readBudget(doc: DocumentSnapshot): Budget? {
+        val month = runCatching { YearMonth.parse(doc.id) }.getOrNull() ?: return null
+        val limit = (doc.get("limitVnd") as? Number)?.toLong()?.takeIf { it > 0 } ?: return null
+        return Budget(month = month, limitVnd = limit, pending = doc.metadata.hasPendingWrites())
+    }
 
     fun writeGroup(uid: String, group: VoiceReview): Task<Void> {
         require(group.valid)
