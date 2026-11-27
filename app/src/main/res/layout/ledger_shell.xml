@@ -132,6 +132,23 @@
                 <Button android:id="@+id/dismiss_write" style="@style/LinkButton" android:text="@string/dismiss_write"/>
                 <TextView android:id="@+id/message" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="12dp" android:accessibilityLiveRegion="polite"/>
+                <LinearLayout android:id="@+id/reminder_section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical"
+                    android:layout_marginTop="16dp" android:padding="14dp"
+                    android:background="#FFFFFF" android:visibility="gone">
+                    <Switch android:id="@+id/reminder_switch" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:minHeight="48dp"
+                        android:text="@string/reminder_toggle" android:textSize="16sp"
+                        android:textColor="@color/ink" android:saveEnabled="false"/>
+                    <TextView android:id="@+id/reminder_hint" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                        android:text="@string/reminder_hint" android:textSize="13sp"
+                        android:textColor="@color/accent"/>
+                    <TextView android:id="@+id/reminder_message" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                        android:textColor="#98392C" android:accessibilityLiveRegion="polite"
+                        android:visibility="gone"/>
+                </LinearLayout>
                 <Button android:id="@+id/logout" style="@style/PrimaryButton" android:text="@string/logout"/>
                 <Button android:id="@+id/cancel" style="@style/LinkButton" android:text="@string/cancel_wait"/>
             </LinearLayout>

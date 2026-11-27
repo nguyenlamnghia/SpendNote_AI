@@ -46,6 +46,8 @@ data class SessionState(
     val budgetDraft: String? = null,
     val budgetMessage: Int? = null,
     val savingBudget: Boolean = false,
+    val reminderEnabled: Boolean = false,
+    val reminderMessage: Int? = null,
     val voice: VoiceState = VoiceState.Idle,
     val review: VoiceReview? = null,
     val rejectedGroups: List<VoiceReview> = emptyList(),
@@ -99,6 +101,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         if (user != null) {
             observeLedger(user.uid)
             observeBudgets(user.uid)
+            refreshReminder()
         }
     }
 
@@ -344,7 +347,48 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         if (screen.uid != null && !screen.busy && screen.editor == null && screen.review == null) {
             if (tab != screen.tab) cancelVoice()
             current.value = screen.copy(tab = tab, message = null)
+            if (tab == LedgerTab.ACCOUNT) refreshReminder()
         }
+    }
+
+    fun refreshReminder() {
+        val uid = screen.uid ?: return
+        val version = sessionVersion
+        viewModelScope.launch {
+            val ctx = getApplication<Application>()
+            val wasEnabled = EveningReminder.isEnabled(ctx)
+            val nowEnabled = EveningReminder.reconcile(ctx)
+            if (version != sessionVersion || screen.uid != uid) return@launch
+            val msg = if (wasEnabled && !nowEnabled) R.string.reminder_revoked else screen.reminderMessage
+            current.value = screen.copy(reminderEnabled = nowEnabled, reminderMessage = msg)
+        }
+    }
+
+    fun setReminderEnabled(enabled: Boolean) {
+        val uid = screen.uid ?: return
+        if (screen.busy || uid != auth?.currentUser?.uid) return
+        val version = sessionVersion
+        viewModelScope.launch {
+            val ctx = getApplication<Application>()
+            if (enabled) {
+                val ok = EveningReminder.enable(ctx)
+                if (version != sessionVersion || screen.uid != uid) return@launch
+                current.value = screen.copy(
+                    reminderEnabled = ok,
+                    reminderMessage = if (ok) null else R.string.reminder_permission_denied
+                )
+            } else {
+                EveningReminder.disable(ctx)
+                if (version != sessionVersion || screen.uid != uid) return@launch
+                current.value = screen.copy(reminderEnabled = false, reminderMessage = null)
+            }
+        }
+    }
+
+    fun notificationPermission(granted: Boolean) {
+        if (screen.uid == null || screen.busy) return
+        if (granted) setReminderEnabled(true)
+        else current.value = screen.copy(reminderEnabled = false, reminderMessage = R.string.reminder_permission_denied)
     }
 
     private fun canStartVoice() = screen.uid != null && screen.uid == auth?.currentUser?.uid &&
@@ -528,8 +572,12 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         FirebaseFirestore.getInstance().waitForPendingWrites().addOnCompleteListener {
             if (request != generation || service.currentUser?.uid != uid) return@addOnCompleteListener
             if (it.isSuccessful) {
-                service.signOut()
-                syncUser(service)
+                viewModelScope.launch {
+                    EveningReminder.disable(getApplication())
+                    if (request != generation || service.currentUser?.uid != uid) return@launch
+                    service.signOut()
+                    syncUser(service)
+                }
             } else {
                 current.value = screen.copy(busy = false, message = R.string.sync_failed)
             }
