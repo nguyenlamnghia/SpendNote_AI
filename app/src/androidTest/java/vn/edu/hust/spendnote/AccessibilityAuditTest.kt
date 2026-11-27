@@ -124,12 +124,12 @@ class AccessibilityAuditTest {
             it.findViewById<TextView>(R.id.total)?.text?.toString() == "Hôm nay · 140.000 đ"
         }
 
-        // 1. Audit Home screen + mic label + heading
+        // 1. Audit Home screen + mic label + heading (sample_wav hidden on Home)
         app.onActivity { activity ->
             auditVisibleTree("Home", activity.window.decorView.findViewById(android.R.id.content))
             assertTrue(ViewCompat.isAccessibilityHeading(activity.findViewById(R.id.title)))
             assertEquals("Ghi khoản chi bằng giọng nói, tối đa 15 giây", activity.findViewById<View>(R.id.mic).contentDescription)
-            assertEquals("Chọn bản ghi âm mẫu để nhận dạng", activity.findViewById<View>(R.id.sample_wav).contentDescription)
+            assertFalse("Sample WAV button should not appear on Home", activity.findViewById<View>(R.id.sample_wav).isShown)
         }
 
         // 2. Audit History screen
@@ -169,11 +169,13 @@ class AccessibilityAuditTest {
         context.openFileOutput("s43-stats-a11y.png", 0).use { shot.compress(Bitmap.CompressFormat.PNG, 100, it) }
         shot.recycle()
 
-        // 4. Audit Account screen
+        // 4. Audit Account screen (demo sample WAV lives here)
         a11yClick(R.id.account)
         until("account visible") { it.findViewById<View>(R.id.reminder_switch)?.isShown == true }
         app.onActivity { activity ->
             auditVisibleTree("Account", activity.window.decorView.findViewById(android.R.id.content))
+            assertTrue(activity.findViewById<View>(R.id.sample_wav).isShown)
+            assertEquals("Chọn bản ghi âm mẫu để nhận dạng", activity.findViewById<View>(R.id.sample_wav).contentDescription)
         }
 
         // 5. Audit Manual Editor screen
@@ -186,7 +188,7 @@ class AccessibilityAuditTest {
             assertTrue(ViewCompat.isAccessibilityHeading(activity.findViewById(R.id.editor_title)))
         }
         a11yClick(R.id.cancel_expense)
-        until("back on home") { it.findViewById<View>(R.id.sample_wav)?.isShown == true }
+        until("back on home") { it.findViewById<View>(R.id.mic)?.isShown == true }
 
         // 6. TalkBack end-to-end voice flow: trigger sample WAV -> inspect cards -> save via ACTION_CLICK
         val sampleFile = context.assets.list("").orEmpty().first { it.startsWith("s11-5-") && it.endsWith(".wav") }

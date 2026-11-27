@@ -130,8 +130,8 @@
     <string name="expense_missing">Khoản %1$s đã bị xóa.</string>
     <string name="review_write">Xem lại thao tác</string>
     <string name="dismiss_write">Đóng thông báo</string>
-    <string name="voice_mic">Ghi bằng mic</string>
-    <string name="voice_wav">Nạp WAV mẫu</string>
+    <string name="voice_mic">Ghi bằng giọng nói</string>
+    <string name="voice_wav">Thử mẫu âm thanh (Demo)</string>
     <string name="voice_stop">Dừng thu</string>
     <string name="voice_cancel">Hủy lượt nhận dạng</string>
     <string name="voice_preparing">Đang chuẩn bị giọng nói…</string>

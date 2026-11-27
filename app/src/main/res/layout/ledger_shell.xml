@@ -118,19 +118,13 @@
                 </LinearLayout>
                 <LinearLayout android:id="@+id/voice_controls" android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:orientation="vertical">
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical">
-                        <Button android:id="@+id/mic" style="@style/LinkButton" android:layout_width="0dp"
-                            android:layout_weight="1" android:text="@string/voice_mic"/>
-                        <Button android:id="@+id/sample_wav" style="@style/LinkButton" android:layout_width="0dp"
-                            android:layout_weight="1" android:text="@string/voice_wav"/>
-                    </LinearLayout>
+                    <Button android:id="@+id/mic" style="@style/PrimaryButton" android:text="@string/voice_mic"/>
                     <TextView android:id="@+id/voice_status" android:layout_width="match_parent"
-                        android:layout_height="wrap_content" android:textColor="@color/ink"
-                        android:accessibilityLiveRegion="polite"/>
+                        android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                        android:textColor="@color/ink" android:accessibilityLiveRegion="polite"/>
                     <Button android:id="@+id/cancel_voice" style="@style/LinkButton" android:text="@string/voice_cancel"/>
                 </LinearLayout>
-                <Button android:id="@+id/add_expense" style="@style/PrimaryButton" android:text="@string/manual_entry"/>
+                <Button android:id="@+id/add_expense" style="@style/LinkButton" android:text="@string/manual_entry"/>
                 <TextView android:id="@+id/write_error" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:accessibilityLiveRegion="polite" android:textColor="#98392C"/>
                 <Button android:id="@+id/review_write" style="@style/LinkButton" android:text="@string/review_write"/>
@@ -156,6 +150,8 @@
                 </LinearLayout>
                 <Button android:id="@+id/logout" style="@style/PrimaryButton" android:text="@string/logout"/>
                 <Button android:id="@+id/cancel" style="@style/LinkButton" android:text="@string/cancel_wait"/>
+                <Button android:id="@+id/sample_wav" style="@style/LinkButton" android:layout_marginTop="8dp"
+                    android:text="@string/voice_wav" android:visibility="gone"/>
             </LinearLayout>
         </ScrollView>
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/expenses"

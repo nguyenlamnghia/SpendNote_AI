@@ -87,6 +87,8 @@ class VoiceFlowTest {
     }
 
     private fun sample(name: String) {
+        click(R.id.account)
+        await("account sample wav") { it.findViewById<View>(R.id.sample_wav)?.isShown == true }
         click(R.id.sample_wav)
         checkNotNull(UiDevice.getInstance(instrumentation).wait(Until.findObject(By.text(name)), 10000)).click()
     }
@@ -122,7 +124,7 @@ class VoiceFlowTest {
         click(R.id.add_expense)
         await("manual draft") { it.findViewById<View>(R.id.edit_amount)?.isShown == true }
         click(R.id.cancel_expense)
-        await("home") { it.findViewById<View>(R.id.sample_wav)?.isShown == true }
+        await("home") { it.findViewById<View>(R.id.mic)?.isShown == true }
         assertEquals(PackageManager.PERMISSION_DENIED, context.checkSelfPermission(Manifest.permission.RECORD_AUDIO))
         sample("Phở và xăng")
         val first = result()
