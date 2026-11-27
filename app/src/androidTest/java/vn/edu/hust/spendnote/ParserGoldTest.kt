@@ -36,13 +36,34 @@ class ParserGoldTest {
             "Trả tiền nhà một triệu rưỡi" to 1_500_000L,
             "Đóng tiền phòng 2,5 triệu" to 2_500_000L,
             "Đổ xăng năm chục nghìn" to 50_000L,
-            "Mua đồ ăn vặt hai chục k" to 20_000L
+            "Mua đồ ăn vặt hai chục k" to 20_000L,
+            "Ăn trưa hết năm mươi ca" to 50_000L,
+            "Gửi xe năm ca" to 5_000L,
+            "Trực hai ca sáng hết 40 nghìn" to 40_000L
         )
         for ((input, expectedAmount) in cases) {
             val rows = ExpenseParser.parse(input, ref)
             assertEquals("Expected 1 item for: $input", 1, rows.size)
             assertEquals("Amount mismatch for: $input", expectedAmount, rows.single().amount)
             assertEquals(ref, rows.single().date)
+        }
+    }
+
+    @Test fun explicitCalendarDates() {
+        val ref = LocalDate.of(2026, 11, 27)
+        val cases = listOf(
+            Triple("Ngày 12 tháng 11 ăn trưa hết 50 nghìn", 50_000L, LocalDate.of(2026, 11, 12)),
+            Triple("Ngày mười hai tháng mười một ăn trưa hết năm mươi ca", 50_000L, LocalDate.of(2026, 11, 12)),
+            Triple("Mùng 5 tháng 11 mua sách 120k", 120_000L, LocalDate.of(2026, 11, 5)),
+            Triple("Ngày 25 tháng 12 năm 2025 mua quà 200k", 200_000L, LocalDate.of(2025, 12, 25)),
+            Triple("12/11 uống cà phê 35k", 35_000L, LocalDate.of(2026, 11, 12)),
+            Triple("Ngày 31 tháng 2 ăn phở 45k", 45_000L, null)
+        )
+        for ((input, expectedAmount, expectedDate) in cases) {
+            val rows = ExpenseParser.parse(input, ref)
+            assertEquals("Expected 1 item for: $input", 1, rows.size)
+            assertEquals("Amount mismatch for: $input", expectedAmount, rows.single().amount)
+            assertEquals("Date mismatch for: $input", expectedDate, rows.single().date)
         }
     }
 }

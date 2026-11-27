@@ -16,13 +16,39 @@ object ExpenseParser {
     private val groupedInt = "[0-9]{1,3}(?:\\.[0-9]{3})+"
     private val decimalNum = "[0-9]+[.,][0-9]+"
     private val number = "(?:$groupedInt|[0-9]+|$hundreds|$tens|$digit)"
-    private val thousand = "(?:nghìn|ngàn|k)"
+    private val smallNum = "(?:[0-9]{1,2}|$tens|$digit)"
+    private val monthWord = "(?:giêng|chạp|$smallNum)"
+    private val yearExpr = "(?:[0-9]{4}|hai\\s+(?:nghìn|ngàn)\\s+(?:không\\s+trăm\\s+)?(?:(?:linh|lẻ)\\s+)?(?:$tens|$digit))"
+    private val thousand = "(?:nghìn|ngàn|k|ca(?!\\s+(?:trực|học|làm|sáng|chiều|tối|đêm|nước|khám|mổ)))"
     private val million = "(?:triệu|củ)"
     private val money = Regex(
         "(?<![\\p{L}\\p{N}.])(?:($decimalNum)\\s*(?:($million)|($thousand))|($number)\\s*(?:($million)(?:\\s+(rưỡi)|\\s+($number)\\s*$thousand)?|($thousand)(?:\\s+(rưỡi))?|đồng|đ)(?:\\s+đồng)?)(?![\\p{L}\\p{N}])"
     )
     private val datePrefix = Regex("^(hôm nay|hôm qua|hôm kia|tuần trước|tuần sau|tháng trước|tháng sau|ngày mai|thứ (?:hai|ba|tư|năm|sáu|bảy)|chủ nhật)\\b\\s*")
+    private val explicitDateWord = Regex("^(?:ngày\\s+|mùng\\s+|mồng\\s+)($smallNum)\\s+tháng\\s+($monthWord)(?:\\s+năm\\s+($yearExpr))?\\b\\s*")
+    private val explicitDateSlash = Regex("^(?:ngày\\s+)?([0-9]{1,2})[/-]([0-9]{1,2})(?:[/-]([0-9]{4}))?\\b\\s*")
     private val missingNumber = Regex("(?<![\\p{L}\\p{N}])(?:$hundreds|$tens)$")
+
+    private fun readMonth(raw: String): Int? = when (raw) {
+        "giêng" -> 1
+        "chạp" -> 12
+        else -> readNumber(raw)?.toInt()
+    }
+
+    private fun readYear(raw: String): Int? {
+        if (raw.isEmpty()) return null
+        if (raw.first().isDigit()) return raw.toIntOrNull()
+        val tail = raw.replaceFirst(Regex("^hai\\s+(?:nghìn|ngàn)\\s+(?:không\\s+trăm\\s+)?(?:(?:linh|lẻ)\\s+)?"), "")
+        val offset = readNumber(tail)?.toInt() ?: return null
+        return 2000 + offset
+    }
+
+    private fun resolveCalendarDate(dayRaw: String, monthRaw: String, yearRaw: String, reference: LocalDate): LocalDate? {
+        val d = readNumber(dayRaw)?.toInt() ?: return null
+        val m = readMonth(monthRaw) ?: return null
+        val y = if (yearRaw.isEmpty()) reference.year else readYear(yearRaw) ?: return null
+        return runCatching { LocalDate.of(y, m, d) }.getOrNull()
+    }
 
     private fun readNumber(raw: String): Long? {
         if (raw.first().isDigit()) return raw.replace(".", "").toLongOrNull()
@@ -70,8 +96,26 @@ object ExpenseParser {
         val rows = mutableListOf<ParsedExpense>()
         fun append(raw: String, value: Long?) {
             var desc = raw.trim().replaceFirst(Regex("^(?:và|rồi)\\s+"), "")
-            val prefix = datePrefix.find(desc)
-            if (prefix != null) {
+            val explicitWord = explicitDateWord.find(desc)
+            val explicitSlash = if (explicitWord == null) explicitDateSlash.find(desc) else null
+            val prefix = if (explicitWord == null && explicitSlash == null) datePrefix.find(desc) else null
+            if (explicitWord != null) {
+                day = resolveCalendarDate(
+                    explicitWord.groupValues[1],
+                    explicitWord.groupValues[2],
+                    explicitWord.groupValues[3],
+                    reference
+                )
+                desc = desc.substring(explicitWord.range.last + 1).trim()
+            } else if (explicitSlash != null) {
+                day = resolveCalendarDate(
+                    explicitSlash.groupValues[1],
+                    explicitSlash.groupValues[2],
+                    explicitSlash.groupValues[3],
+                    reference
+                )
+                desc = desc.substring(explicitSlash.range.last + 1).trim()
+            } else if (prefix != null) {
                 day = when (prefix.groupValues[1]) {
                     "hôm nay" -> reference
                     "hôm qua" -> reference.minusDays(1)
