@@ -11,7 +11,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | ✅ | 4/4 | |
 | 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | ✅ | 5/5 | |
 | 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | ✅ | 5/5 | |
-| 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | 🔵 | 4/5 | |
+| 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | ✅ | 5/5 | |
 | E1 | OCR hóa đơn sau v1.0, tùy chọn | ⬜ | 0/3 | |
 
 ## Công việc
@@ -36,7 +36,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | S4.2 | Lịch nhắc buổi tối bằng WorkManager, quyền thông báo, nghiệm thu UC1–UC7 và các tình huống lỗi | ✅ | 27/11/2026 · Pixel_7 API 37 x86_64, Auth/Firestore Emulator. `test:reminder` đạt 4/4 (tính độ trễ 21h, từ chối quyền, lịch duy nhất 24h, kích hoạt worker offline, reset DataStore khi đăng xuất, thu hồi quyền không crash và tự tắt khi quay lại). Chạy lại toàn bộ hồi quy UC1–UC7 (`test`, `test:accounts`, `test:review`, `test:manual`, `test:ledger`, `test:stats`) đều đạt. [Báo cáo S4.2](evidence/s4.2/README.md) · [Kiểm thử](../app/src/androidTest/java/vn/edu/hust/spendnote/EveningReminderTest.kt) · [Ảnh thu hồi quyền](evidence/s4.2/s42-reminder-revoked.png) |
 | S4.3 | TalkBack, Scanner, nhãn mic, biểu đồ và kết quả rà soát | ✅ | 27/11/2026 · Pixel_7 API 37 x86_64. Đã sửa vùng chạm ≥ 48dp, nhãn động nút mic, nhãn phân biệt từng thẻ duyệt, mô tả biểu đồ ngân sách/danh mục bằng chữ, `accessibilityHeading` và độ tương phản màu. `npm.cmd run test:a11y` đạt trên cả 6 màn hình cùng luồng TalkBack `ACTION_CLICK` (ghi mẫu phở/xăng → duyệt 2 thẻ → lưu tăng từ 140.000 lên 245.000 đ). [Báo cáo S4.3](evidence/s4.3/README.md) · [Kiểm thử](../app/src/androidTest/java/vn/edu/hust/spendnote/AccessibilityAuditTest.kt) · [Ảnh Thống kê](evidence/s4.3/s43-stats-a11y.png) |
 | S4.4 | Bản Release, kiểm tra native ABI và benchmark thực tế | ✅ | 27/11/2026 · Build Release `v1.0` (`versionCode=4`, R8 minify + shrink resources) đạt **56.806.824 byte** (giảm 5,21 MB so với v0.5), đủ ABI `arm64-v8a` và `x86_64`, ký v2 hợp lệ. Đã hoàn thiện Trang chủ ưu tiên nút Ghi bằng giọng nói (`PrimaryButton`), chuyển mẫu WAV sang tab Tài khoản, bổ sung nhận diện `"ca"` (= k), ngày lịch cụ thể (`Ngày 12 tháng 11...`) và khẩu ngữ (`sáng hôm qua`, `lúc tối`, `bốn lăm`, `hôm trước`). Đã phát hiện và sửa lỗi R8 với `WorkDatabase_Impl`. Trên AVD `Pixel_7` API 37 `x86_64`: khởi chạy nguội 3.289 ms, 0 crash/ANR, RAM nhàn rỗi 69,1 MB, RAM đỉnh khi suy luận 272,0 MB, 8/8 holdout đúng, decode TB 229,8 ms. Chưa đo trên điện thoại ARM thật. [Báo cáo S4.4](evidence/s4.4/README.md) · [APK v1.0](../artifacts/SpendNote-AI-v1.0.apk) |
-| S4.5 | README, báo cáo AI, slide, hướng dẫn bảo vệ và video | ⬜ | |
+| S4.5 | README, báo cáo AI, slide, hướng dẫn bảo vệ và video | ✅ | 27/11/2026 · Đã hoàn thiện [README.md](../README.md), cập nhật [AI_REPORT.md](AI_REPORT.md) với số liệu Release v1.0, bổ sung đặc tả xử lý ngữ nghĩa [SEMANTIC_PIPELINE.md](SEMANTIC_PIPELINE.md) và hướng dẫn bảo vệ [DEFENSE_GUIDE.md](DEFENSE_GUIDE.md) (kiến trúc tự vẽ, kịch bản demo 2 máy, 3 ca giải thích AI sai/ghi chờ/từ chối quyền, bộ Q&A, dàn ý 10 slide và checklist quay video dự phòng). Người trình bày xuất slide, quay video dự phòng và diễn tập trước buổi bảo vệ. |
 | E1.1 | Chọn ảnh và OCR cục bộ | ⬜ | |
 | E1.2 | Bóc tổng tiền, kiểm thử 10 hóa đơn | ⬜ | |
 | E1.3 | Nối OCR vào bản nháp, lưu và đồng bộ | ⬜ | |
