@@ -1,5 +1,5 @@
 # Invoked by Firebase emulators:exec after installing the isolated Android test build.
-param([string]$Serial = $env:ANDROID_SERIAL, [string]$Adb = 'adb', [switch]$Ledger, [switch]$Manual, [switch]$VoiceBatch, [switch]$Stats, [switch]$Reminder)
+param([string]$Serial = $env:ANDROID_SERIAL, [string]$Adb = 'adb', [switch]$Ledger, [switch]$Manual, [switch]$VoiceBatch, [switch]$Stats, [switch]$Reminder, [switch]$A11y)
 $ErrorActionPreference = 'Stop'
 $package = 'vn.edu.hust.spendnote.authtest'
 $runId = [Guid]::NewGuid().ToString('N')
@@ -44,7 +44,9 @@ function Disconnect-Emulators {
 try {
     Connect-Emulators
     Clear-TestApp
-    if ($Reminder) {
+    if ($A11y) {
+        Test-AndroidFlow 'AccessibilityAuditTest' 'auditAllScreensAndTalkBackVoiceSaveFlow'
+    } elseif ($Reminder) {
         Test-AndroidFlow 'EveningReminderTest' 'delayCalculationAndPermissionDenial'
         Clear-TestApp
         Test-AndroidFlow 'EveningReminderTest' 'enableUniqueWorkOfflineTriggerAndSignOutReset'
@@ -75,4 +77,4 @@ try {
 } finally {
     Disconnect-Emulators
 }
-if (!$Ledger -and !$Manual -and !$VoiceBatch -and !$Stats -and !$Reminder) { Test-AndroidFlow 'AccountFlowTest' 'reopenOffline' }
+if (!$Ledger -and !$Manual -and !$VoiceBatch -and !$Stats -and !$Reminder -and !$A11y) { Test-AndroidFlow 'AccountFlowTest' 'reopenOffline' }

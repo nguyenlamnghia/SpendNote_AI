@@ -11,7 +11,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | 1 | PoC AI offline, thiết kế chi tiết và bộ đánh giá | ✅ | 4/4 | |
 | 2 | APK v0.1, tài khoản và sổ nhập tay trên hai thiết bị | ✅ | 5/5 | |
 | 3 | APK v0.5, giọng nói thành giao dịch và đồng bộ | ✅ | 5/5 | |
-| 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | 🔵 | 2/5 | |
+| 4 | APK v1.0, sổ hoàn chỉnh, báo cáo và bảo vệ | 🔵 | 3/5 | |
 | E1 | OCR hóa đơn sau v1.0, tùy chọn | ⬜ | 0/3 | |
 
 ## Công việc
@@ -34,7 +34,7 @@ Thiết kế và tiêu chí hoàn thành nằm trong [ROADMAP.md](ROADMAP.md). B
 | S3.5 | Đánh giá đầu cuối trên bản ghi giữ riêng và demo giọng nói hai máy | ✅ | 8/8 WAV đúng số khoản, tiền và danh mục trước sửa. Demo mic ảo và batch 105.000 đ đạt trên hai AVD với Firebase cloud. [APK v0.5](../artifacts/SpendNote-AI-v0.5.apk) · [Bằng chứng](evidence/s3.5/README.md) |
 | S4.1 | Lịch sử, tìm/lọc, thống kê và ngân sách tháng | ✅ | 27/11/2026 · AVD x86_64, Firebase Auth/Firestore Emulator. Cả 2 ca `StatsBudgetHistoryTest` và 2 ca hồi quy `LedgerFlowTest` đều đạt. Đã kiểm tra tìm kiếm không dấu/có dấu, lọc tháng/danh mục, xóa bộ lọc, phân bổ danh mục theo phần trăm, đặt/sửa/xóa ngân sách (kể cả offline chờ đồng bộ), vượt ngân sách, đổi sang tháng trống và đồng bộ ngân sách với client thứ hai. [Kiểm thử](../app/src/androidTest/java/vn/edu/hust/spendnote/StatsBudgetHistoryTest.kt) · [Ảnh ngân sách](evidence/s4.1/s41-stats-budget.png) · [Ảnh vượt ngân sách](evidence/s4.1/s41-stats-over.png) |
 | S4.2 | Lịch nhắc buổi tối bằng WorkManager, quyền thông báo, nghiệm thu UC1–UC7 và các tình huống lỗi | ✅ | 27/11/2026 · Pixel_7 API 37 x86_64, Auth/Firestore Emulator. `test:reminder` đạt 4/4 (tính độ trễ 21h, từ chối quyền, lịch duy nhất 24h, kích hoạt worker offline, reset DataStore khi đăng xuất, thu hồi quyền không crash và tự tắt khi quay lại). Chạy lại toàn bộ hồi quy UC1–UC7 (`test`, `test:accounts`, `test:review`, `test:manual`, `test:ledger`, `test:stats`) đều đạt. [Báo cáo S4.2](evidence/s4.2/README.md) · [Kiểm thử](../app/src/androidTest/java/vn/edu/hust/spendnote/EveningReminderTest.kt) · [Ảnh thu hồi quyền](evidence/s4.2/s42-reminder-revoked.png) |
-| S4.3 | TalkBack, Scanner, nhãn mic, biểu đồ và kết quả rà soát | ⬜ | |
+| S4.3 | TalkBack, Scanner, nhãn mic, biểu đồ và kết quả rà soát | ✅ | 27/11/2026 · Pixel_7 API 37 x86_64. Đã sửa vùng chạm ≥ 48dp, nhãn động nút mic, nhãn phân biệt từng thẻ duyệt, mô tả biểu đồ ngân sách/danh mục bằng chữ, `accessibilityHeading` và độ tương phản màu. `npm.cmd run test:a11y` đạt trên cả 6 màn hình cùng luồng TalkBack `ACTION_CLICK` (ghi mẫu phở/xăng → duyệt 2 thẻ → lưu tăng từ 140.000 lên 245.000 đ). [Báo cáo S4.3](evidence/s4.3/README.md) · [Kiểm thử](../app/src/androidTest/java/vn/edu/hust/spendnote/AccessibilityAuditTest.kt) · [Ảnh Thống kê](evidence/s4.3/s43-stats-a11y.png) |
 | S4.4 | Bản Release, kiểm tra native ABI và benchmark thực tế | ⬜ | |
 | S4.5 | README, báo cáo AI, slide, hướng dẫn bảo vệ và video | ⬜ | |
 | E1.1 | Chọn ảnh và OCR cục bộ | ⬜ | |

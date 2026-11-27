@@ -56,11 +56,19 @@ class ExpenseAdapter(private val onOpen: (Expense) -> Unit) : ListAdapter<Expens
             is ExpenseRow.Day -> (holder as DayHolder).ui.root.text = dayFormat.format(row.date)
             is ExpenseRow.Item -> with((holder as ItemHolder).ui) {
                 val expense = row.expense
+                val catText = root.context.getString(ExpenseCategory.fromId(expense.categoryId).label)
+                val moneyText = root.context.vnd(expense.amountVnd)
                 description.text = expense.description
-                category.setText(ExpenseCategory.fromId(expense.categoryId).label)
+                category.text = catText
                 root.setOnClickListener { onOpen(expense) }
-                amount.text = root.context.vnd(expense.amountVnd)
+                amount.text = moneyText
                 pending.isVisible = expense.pending
+                root.contentDescription = root.context.getString(
+                    if (expense.pending) R.string.a11y_expense_item_pending else R.string.a11y_expense_item,
+                    expense.description.ifBlank { catText },
+                    catText,
+                    moneyText
+                )
             }
         }
     }

@@ -13,6 +13,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -108,6 +109,7 @@ class MainActivity : ComponentActivity() {
             visibleForm = state.form
             form = AuthFormBinding.inflate(layoutInflater).also { ui ->
                 ui.root.isSaveFromParentEnabled = false
+                ViewCompat.setAccessibilityHeading(ui.title, true)
                 setContentView(ui.root)
                 ui.email.setText(session.formEmail)
                 ui.password.setText(session.formPassword)
@@ -154,6 +156,10 @@ class MainActivity : ComponentActivity() {
             visibleUid = state.uid
             shell = LedgerShellBinding.inflate(layoutInflater).also { ui ->
                 ui.root.isSaveFromParentEnabled = false
+                ViewCompat.setAccessibilityHeading(ui.title, true)
+                ViewCompat.setAccessibilityHeading(ui.statsCategoriesTitle, true)
+                ui.sampleWav.contentDescription = getString(R.string.a11y_sample_wav)
+                ui.cancelVoice.contentDescription = getString(R.string.a11y_cancel_voice)
                 setContentView(ui.root)
                 ui.home.setOnClickListener { session.selectTab(LedgerTab.HOME) }
                 ui.history.setOnClickListener { session.selectTab(LedgerTab.HISTORY) }
@@ -241,6 +247,13 @@ class MainActivity : ComponentActivity() {
         val ready = voice == VoiceState.Idle || voice is VoiceState.Text || voice is VoiceState.Problem
         ui.mic.isEnabled = ready || voice == VoiceState.Recording
         ui.mic.setText(if (voice == VoiceState.Recording) R.string.voice_stop else R.string.voice_mic)
+        ui.mic.contentDescription = getString(
+            when (voice) {
+                VoiceState.Recording -> R.string.a11y_mic_recording
+                VoiceState.Preparing, VoiceState.Recognizing -> R.string.a11y_mic_busy
+                else -> R.string.a11y_mic_ready
+            }
+        )
         ui.sampleWav.isEnabled = ready
         ui.cancelVoice.isVisible = !ready && voice != VoiceState.Permission
         ui.voiceStatus.text = when (voice) {
