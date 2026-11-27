@@ -25,8 +25,8 @@
           "categoryId": "food"
         }
       ],
-      "decodeMs": 788,
-      "parseClassifyMs": 280,
+      "decodeMs": 442,
+      "parseClassifyMs": 12,
       "correct": true
     },
     {
@@ -52,8 +52,8 @@
           "categoryId": "transport"
         }
       ],
-      "decodeMs": 1015,
-      "parseClassifyMs": 11,
+      "decodeMs": 330,
+      "parseClassifyMs": 7,
       "correct": true
     },
     {
@@ -79,8 +79,8 @@
           "categoryId": "shopping"
         }
       ],
-      "decodeMs": 739,
-      "parseClassifyMs": 7,
+      "decodeMs": 390,
+      "parseClassifyMs": 8,
       "correct": true
     },
     {
@@ -106,8 +106,8 @@
           "categoryId": "education"
         }
       ],
-      "decodeMs": 850,
-      "parseClassifyMs": 9,
+      "decodeMs": 335,
+      "parseClassifyMs": 2,
       "correct": true
     },
     {
@@ -133,7 +133,7 @@
           "categoryId": "health"
         }
       ],
-      "decodeMs": 827,
+      "decodeMs": 199,
       "parseClassifyMs": 4,
       "correct": true
     },
@@ -160,8 +160,8 @@
           "categoryId": "entertainment"
         }
       ],
-      "decodeMs": 811,
-      "parseClassifyMs": 14,
+      "decodeMs": 215,
+      "parseClassifyMs": 3,
       "correct": true
     },
     {
@@ -187,8 +187,8 @@
           "categoryId": "housing"
         }
       ],
-      "decodeMs": 736,
-      "parseClassifyMs": 11,
+      "decodeMs": 223,
+      "parseClassifyMs": 3,
       "correct": true
     },
     {
@@ -228,8 +228,8 @@
           "categoryId": "food"
         }
       ],
-      "decodeMs": 822,
-      "parseClassifyMs": 12,
+      "decodeMs": 360,
+      "parseClassifyMs": 7,
       "correct": true
     }
   ]

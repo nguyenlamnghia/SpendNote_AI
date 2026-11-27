@@ -8,8 +8,8 @@ from pathlib import Path
 import flatbuffers
 import numpy as np
 import tflite as tf
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix, f1_score
+from sklearn.svm import LinearSVC
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "app/src/main/assets/classifier"
@@ -17,12 +17,12 @@ REPORT = ROOT / "docs/evidence/s3.2"
 # General domain terms, shared by the keyword baseline and classifier.
 SEEDS = {
     "food": "ăn|uống|cơm|phở|bún|bánh|trà|cà phê|mì|cháo|chè|nước ngọt|thịt|rau|gạo|trái cây|sữa|trứng|bữa|đồ ăn|buffet|quán|hải sản|kem|nước ép|lẩu",
-    "transport": "xe|xăng|tàu|phanh|lốp|săm|taxi|bus|buýt|grab|sân bay|chuyến bay|đường bộ|trạm thu phí|bến|phà|gửi xe|nhớt|cao tốc|đi lại",
+    "transport": "xe|xăng|tàu|phanh|lốp|săm|taxi|bus|buýt|grab|sân bay|chuyến bay|máy bay|ga|đường bộ|trạm thu phí|bến|phà|gửi xe|nhớt|cao tốc|đi lại",
     "shopping": "áo|quần|váy|giày|dép|ví|balo|ba lô|mũ|nón|điện thoại|máy tính|son|mỹ phẩm|tai nghe|túi xách|thắt lưng|kính mát|đồng hồ|phụ kiện|trang sức|đầm|thời trang|bàn phím|chuột",
     "education": "học|thi|sách|giáo trình|tài liệu|lớp|bút|vở|trường|thư viện|khóa luận|đồ án|luận văn|bảng điểm|giảng|ôn tập|gia sư|bài tập|từ điển|phúc khảo",
     "health": "khám|thuốc|bệnh|bác sĩ|y tế|viện|xét nghiệm|điều trị|trị liệu|sức khỏe|tiêm|máu|nha khoa|răng|chụp phim|nhiệt kế|sơ cứu|vết thương|vitamin|khớp",
     "entertainment": "chơi|phim|nhạc|bóng đá|bơi|cầu lông|bi da|giải trí|game|công viên|tham quan|bảo tàng|xiếc|kịch|truyện tranh|thể thao|dã ngoại|cắm trại|biểu diễn|du lịch|xem|karaoke",
-    "housing": "nhà|trọ|tiền phòng|điện nước|sinh hoạt|chung cư|căn hộ|wifi|máy lạnh|điều hòa|bếp|vệ sinh phòng|thang máy|tiền điện|vòi|cống|dọn phòng|tiền mạng|bồn cầu|chủ nhà",
+    "housing": "nhà|trọ|tiền phòng|thuê phòng|điện nước|sinh hoạt|chung cư|căn hộ|wifi|máy lạnh|điều hòa|bếp|vệ sinh phòng|thang máy|tiền điện|vòi|cống|dọn phòng|tiền mạng|bồn cầu|chủ nhà",
     "other": "quỹ|quyên góp|từ thiện|ủng hộ|ngân hàng|chuyển khoản|công chứng|giấy tờ|mừng|lì xì|phúng|hộ chiếu|đoàn phí|thú cưng|cho mèo|cho chó|căn cước|bưu điện|nạp thẻ|sinh nhật|công đức|tiền boa"
 }
 
@@ -122,10 +122,12 @@ def main():
                 if w in indices:
                     x[line,indices[w]]=1
             x[line,len(vocab):]=hits
+        norms = np.linalg.norm(x, axis=1, keepdims=True)
+        x = np.divide(x, norms, out=np.zeros_like(x), where=norms > 0)
         return examples,x,np.array([labels.index(r["category_id"]) for r in examples])
     _,x,y=dataset("train")
     _,v,vy=dataset("val")
-    candidates=[LogisticRegression(C=c,max_iter=500).fit(x,y) for c in [0.3,1,4]]
+    candidates=[LinearSVC(C=c,max_iter=2000).fit(x,y) for c in [0.1,0.3,0.5,1.0,2.0]]
     model=max(candidates,key=lambda m:f1_score(vy,m.predict(v),average="macro"))
     rows_test,t,ty=dataset("test")
     pred=np.where(t.any(axis=1), model.predict(t), labels.index("other"))

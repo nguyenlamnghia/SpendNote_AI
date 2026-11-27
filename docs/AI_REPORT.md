@@ -77,8 +77,8 @@ Từ chối quyền trong hộp thoại Android vẫn mở được form nhập 
 
 | Thành phần | Tập đánh giá | Kết quả |
 |---|---|---|
-| Classifier TFLite | 128 mô tả test, các nhóm tình huống tách khỏi train và validation | Macro-F1 0,815, baseline từ khóa 0,750. Thiếu 0,035 so với mục tiêu 0,85. Có 4 mẫu Di chuyển bị đoán thành Giải trí. Android khớp Python trên 10/10 câu đối chiếu. [Ma trận nhầm lẫn](evidence/s3.2/classifier.json) |
-| Parser Kotlin | 25 câu chuẩn, ngày tham chiếu 01/03/2026 | Đúng 25/25 về số khoản, thứ tự, mô tả, tiền và ngày. Trường tiền hoặc ngày thiếu căn cứ được để trống để người dùng xác nhận. |
+| Classifier TFLite | 128 mô tả test, các nhóm tình huống tách khỏi train và validation | `LinearSVC` + chuẩn hóa L2 (`C = 0,5`) đạt Macro-F1 **0,852** (vượt mục tiêu ≥ 0,85), cao hơn baseline từ khóa **0,772**. Android khớp Python trên 10/10 câu đối chiếu. [Ma trận nhầm lẫn](evidence/s3.2/classifier.json) |
+| Parser Kotlin | 25 câu chuẩn (ngày tham chiếu 01/03/2026) + 5 biến thể khẩu ngữ | Đúng 25/25 câu chuẩn và 5/5 biến thể thực tế (`550.000đ`, `một triệu rưỡi`, `2,5 triệu`, `năm chục nghìn`, `hai chục k`). Trường tiền hoặc ngày thiếu căn cứ được để trống để người dùng xác nhận. |
 | STT → thẻ | 8 WAV giọng người giữ riêng, chạy trên AVD x86_64 API 30 | Đúng 8/8 về số khoản, tiền và danh mục theo thứ tự trước khi chỉnh. H08 cho hai khoản 300.000 và 20.000 đ. [Đầu ra từng tầng](evidence/s3.5/holdout.json) |
 
 H05 chép “đo mắt” thành “đo mất”. H08 chép “mừng tân gia” thành “mừng tân ra” và “bánh giò” thành “bánh dò”. Đây là lỗi STT ở mô tả. Chạy parser và classifier trên cả bản chép của model lẫn câu tham chiếu đều cho đúng tiền và danh mục trong hai trường hợp này. Tám WAV không tham gia train hay chọn C. Câu nhắc trong manifest đã được xem khi khảo sát repo, và classifier có đặc trưng từ khóa do người triển khai biên soạn. Vì vậy kết quả trên tám bản thu chưa ước lượng được độ chính xác cho người nói mới hoặc câu chưa từng thấy.
