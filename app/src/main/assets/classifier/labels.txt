@@ -1,0 +1,8 @@
+food
+transport
+shopping
+education
+health
+entertainment
+housing
+other

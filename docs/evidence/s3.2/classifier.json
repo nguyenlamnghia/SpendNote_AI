@@ -1,0 +1,302 @@
+{
+  "labels": [
+    "food",
+    "transport",
+    "shopping",
+    "education",
+    "health",
+    "entertainment",
+    "housing",
+    "other"
+  ],
+  "C": 0.3,
+  "valMacroF1": 0.8704314276498024,
+  "testMacroF1": 0.8145665556660411,
+  "baselineMacroF1": 0.7502256067047899,
+  "confusion": [
+    [
+      13,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      10,
+      0,
+      0,
+      0,
+      4,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      12,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      15,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      15,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0,
+      12,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      13,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      14
+    ]
+  ],
+  "baselineConfusion": [
+    [
+      13,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      11,
+      0,
+      0,
+      0,
+      0,
+      1,
+      4
+    ],
+    [
+      1,
+      0,
+      9,
+      0,
+      0,
+      1,
+      0,
+      5
+    ],
+    [
+      0,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      13,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      6
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      8
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      13
+    ]
+  ],
+  "errors": [
+    {
+      "text": "Bịch hạt điều rang",
+      "actual": "food",
+      "predicted": "shopping"
+    },
+    {
+      "text": "Mua hạt điều ở siêu thị",
+      "actual": "food",
+      "predicted": "health"
+    },
+    {
+      "text": "Gói điều rang muối",
+      "actual": "food",
+      "predicted": "shopping"
+    },
+    {
+      "text": "Vé máy bay về nhà",
+      "actual": "transport",
+      "predicted": "housing"
+    },
+    {
+      "text": "Mua vé bay nội địa",
+      "actual": "transport",
+      "predicted": "entertainment"
+    },
+    {
+      "text": "Tiền vé phi cơ khứ hồi",
+      "actual": "transport",
+      "predicted": "entertainment"
+    },
+    {
+      "text": "Vé metro đến ga cuối",
+      "actual": "transport",
+      "predicted": "entertainment"
+    },
+    {
+      "text": "Nạp thẻ tàu điện",
+      "actual": "transport",
+      "predicted": "other"
+    },
+    {
+      "text": "Vé lượt đường sắt đô thị",
+      "actual": "transport",
+      "predicted": "entertainment"
+    },
+    {
+      "text": "Chiếc bóp đựng tiền",
+      "actual": "shopping",
+      "predicted": "other"
+    },
+    {
+      "text": "Thay ốp cho máy",
+      "actual": "shopping",
+      "predicted": "housing"
+    },
+    {
+      "text": "Sắm va li du lịch",
+      "actual": "shopping",
+      "predicted": "entertainment"
+    },
+    {
+      "text": "Đổi chiếc vali có bánh xe",
+      "actual": "shopping",
+      "predicted": "transport"
+    },
+    {
+      "text": "Bộ đề luyện tập vật lý",
+      "actual": "education",
+      "predicted": "health"
+    },
+    {
+      "text": "Chăm sóc vết khâu",
+      "actual": "health",
+      "predicted": "shopping"
+    },
+    {
+      "text": "Nạp xèng gắp thú bông",
+      "actual": "entertainment",
+      "predicted": "shopping"
+    },
+    {
+      "text": "Đổi xu ở máy gắp thú",
+      "actual": "entertainment",
+      "predicted": "other"
+    },
+    {
+      "text": "Tiền tô tượng",
+      "actual": "entertainment",
+      "predicted": "other"
+    },
+    {
+      "text": "Tô màu tượng thạch cao",
+      "actual": "entertainment",
+      "predicted": "shopping"
+    },
+    {
+      "text": "Trả tiền thuê phòng",
+      "actual": "housing",
+      "predicted": "other"
+    },
+    {
+      "text": "Mua bóng đèn cho phòng",
+      "actual": "housing",
+      "predicted": "shopping"
+    },
+    {
+      "text": "Mua nệm để ngủ",
+      "actual": "housing",
+      "predicted": "shopping"
+    },
+    {
+      "text": "Đi viếng đám tang",
+      "actual": "other",
+      "predicted": "shopping"
+    },
+    {
+      "text": "Góp học bổng cho trẻ vùng cao",
+      "actual": "other",
+      "predicted": "education"
+    }
+  ]
+}
