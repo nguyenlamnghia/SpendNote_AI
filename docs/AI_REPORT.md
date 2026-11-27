@@ -84,3 +84,5 @@ Từ chối quyền trong hộp thoại Android vẫn mở được form nhập 
 H05 chép “đo mắt” thành “đo mất”. H08 chép “mừng tân gia” thành “mừng tân ra” và “bánh giò” thành “bánh dò”. Đây là lỗi STT ở mô tả. Chạy parser và classifier trên cả bản chép của model lẫn câu tham chiếu đều cho đúng tiền và danh mục trong hai trường hợp này. Tám WAV không tham gia train hay chọn C. Câu nhắc trong manifest đã được xem khi khảo sát repo, và classifier có đặc trưng từ khóa do người triển khai biên soạn. Vì vậy kết quả trên tám bản thu chưa ước lượng được độ chính xác cho người nói mới hoặc câu chưa từng thấy.
 
 Trên tám WAV, giải mã mất 736–1.015 ms/câu. Parser và classifier mất 280 ms ở câu đầu và 4–14 ms/câu ở bảy câu tiếp theo, với một recognizer và một interpreter trong lượt đo. Kết quả này đo đường xử lý trong phép đánh giá, chưa gồm thời gian vẽ màn hình.
+
+Chi tiết thiết kế tầng xử lý ngữ nghĩa (phân định use case chính, trường hợp mơ hồ đánh dấu xác nhận và phạm vi ngoài v1.0) được trình bày riêng tại [docs/SEMANTIC_PIPELINE.md](SEMANTIC_PIPELINE.md).
