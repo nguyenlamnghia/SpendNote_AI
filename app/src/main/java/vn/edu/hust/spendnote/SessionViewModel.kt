@@ -5,6 +5,7 @@ import android.util.Patterns
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.FirebaseApp
+import com.google.firebase.FirebaseOptions
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.Timestamp
@@ -60,6 +61,20 @@ data class SessionState(
 class SessionViewModel(app: Application) : AndroidViewModel(app) {
     private val auth = FirebaseApp.getApps(app)
         .find { it.name == FirebaseApp.DEFAULT_APP_NAME }?.let { FirebaseAuth.getInstance(it) }
+    // Keep the browser reset flow separate from the signed-in Android session.
+    private val resetAuth by lazy {
+        val primary = FirebaseApp.getInstance()
+        val browserKey = app.getString(R.string.firebase_browser_api_key)
+        if (browserKey.isBlank()) {
+            FirebaseAuth.getInstance(primary)
+        } else {
+            val name = "password-reset"
+            val resetApp = FirebaseApp.getApps(app).find { it.name == name }
+                ?: FirebaseApp.initializeApp(app, FirebaseOptions.Builder(primary.options)
+                    .setApiKey(browserKey).build(), name)
+            FirebaseAuth.getInstance(resetApp).apply { setLanguageCode("vi") }
+        }
+    }
     val configured = auth != null
     private val current = MutableStateFlow(SessionState())
     val state = current.asStateFlow()
@@ -311,7 +326,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         val task = when (atStart.form) {
             AuthForm.LOGIN -> service.signInWithEmailAndPassword(email, password)
             AuthForm.REGISTER -> service.createUserWithEmailAndPassword(email, password)
-            AuthForm.RESET -> service.sendPasswordResetEmail(email)
+            AuthForm.RESET -> resetAuth.sendPasswordResetEmail(email)
         }
         task.addOnCompleteListener {
             if (request != generation) return@addOnCompleteListener

@@ -70,6 +70,10 @@ flowchart TD
 ### Build APK
 ```powershell
 # Bản Debug kết nối Firebase project (cần app/google-services.json)
+# Để liên kết đặt lại mật khẩu mở trực tiếp trong trình duyệt, thêm
+# firebase.browserApiKey=<Browser key cùng dự án Firebase> vào local.properties
+# hoặc đặt biến môi trường FIREBASE_BROWSER_API_KEY trước khi build.
+# Nếu thiếu khóa này, ứng dụng dùng cấu hình Firebase mặc định.
 .\gradlew.bat :app:assembleDebug
 
 # Bản Release v1.0 tối ưu R8 (đóng gói arm64-v8a và x86_64)

@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("com.google.gms.google-services") apply false
@@ -18,6 +20,14 @@ android {
         applicationId = "vn.edu.hust.spendnote"
         minSdk = 26
         targetSdk = 34
+        val browserKey = if (localAuthTest) "" else providers.environmentVariable("FIREBASE_BROWSER_API_KEY")
+            .orElse(providers.provider {
+                val local = rootProject.file("local.properties")
+                val properties = Properties()
+                if (local.isFile) local.inputStream().use { properties.load(it) }
+                properties.getProperty("firebase.browserApiKey", "")
+            }).get()
+        resValue("string", "firebase_browser_api_key", browserKey)
         versionCode = 4
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -36,6 +46,7 @@ android {
     }
 
     sourceSets["androidTest"].assets.srcDir(rootProject.file("datasets"))
+    buildFeatures.resValues = true
     buildFeatures.viewBinding = true
     if (localAuthTest) {
         buildTypes.getByName("debug").applicationIdSuffix = ".authtest"
